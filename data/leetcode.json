@@ -1,10 +1,10 @@
 {
  "username": "soumya-chk101",
- "ranking": 288798,
+ "ranking": 284098,
  "solved": {
-  "All": 434,
-  "Easy": 152,
-  "Medium": 194,
+  "All": 438,
+  "Easy": 155,
+  "Medium": 195,
   "Hard": 88
  },
  "totals": {
@@ -37,6 +37,12 @@
    "displayName": "50 Days Badge 2026",
    "icon": "https://assets.leetcode.com/static_assets/others/50_1080_1080.png",
    "creationDate": "2026-06-08"
+  },
+  {
+   "name": "Daily Coding Challenge",
+   "displayName": "Nov LeetCoding Challenge",
+   "icon": "/static/images/badges/dcc-2026-11.png",
+   "creationDate": "2026-11-30"
   },
   {
    "name": "Daily Coding Challenge",
