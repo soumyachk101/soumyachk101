@@ -23,7 +23,7 @@ LEFT_COL = [
     ("Seeking", "Systems & DevTools roles"),
     ("Focus", "AI agent runtimes & engines"),
     ("Winner", "FusioniX'26 Joint Winner"),
-    ("Hackathons", "15+ shipped · Hacktoberfest '26"),
+    ("Hackathons", "17x · Google Startup Buildathon"),
     ("Web", "soumyachakraborty.dev"),
 ]
 
@@ -61,7 +61,12 @@ def main() -> None:
     ]
 
     rows = max(len(LEFT_COL), len(right_col)) + 2
-    height = round(BAR_H + 16 + rows * LH + 32)
+    cols_end_y = BAR_H + 16 + LH * 0.75 + (rows - 1) * LH + 10
+    feat_y = round(cols_end_y + 10)
+    feat_h = 30
+    bar_y = feat_y + feat_h + 13
+    bar_h = 10
+    height = bar_y + bar_h + 14
 
     ACCENT = P("gold")
 
@@ -127,7 +132,7 @@ def main() -> None:
     ]
 
     div_top = BAR_H + 16
-    div_bot = height - 36
+    div_bot = round(cols_end_y)
     parts.append(
         f'<line x1="425" y1="{div_top}" x2="425" y2="{div_bot}" stroke="{P("border")}" stroke-dasharray="3 3"/>'
     )
@@ -179,7 +184,22 @@ def main() -> None:
         step += 1
 
     bar_x, bar_w = 36, W - 36 * 2
-    bar_y, bar_h = height - 23, 10
+    parts.append(
+        f'<g opacity="{op}">'
+        f'<rect x="{bar_x}" y="{feat_y}" width="{bar_w}" height="{feat_h}" rx="6" fill="{P("surface")}" stroke="{P("border")}" stroke-width="0.9"/>'
+        f'<rect x="{bar_x}" y="{feat_y + 5}" width="3" height="{feat_h - 10}" rx="1.5" fill="url(#gKeyline)"/>'
+        f'<rect x="{bar_x + 12}" y="{feat_y + 5}" width="74" height="20" rx="4" fill="#1c1218" stroke="{P("crim")}" stroke-width="0.9"/>'
+        f'<circle cx="{bar_x + 22}" cy="{feat_y + 15}" r="2.5" fill="{P("gold")}"/>'
+        f'<text x="{bar_x + 30}" y="{feat_y + 18.5}" font-family="{FONT}" font-size="10" font-weight="bold" letter-spacing="0.5" fill="{P("gold_hi")}">FINALIST</text>'
+        f'<text x="{bar_x + 98}" y="{feat_y + 19.0}" font-family="{FONT}" font-size="12.0">'
+        f'<tspan fill="{P("text")}">Google DeepMind × Google Cloud Startup Buildathon &#x2019;26</tspan>'
+        f'<tspan fill="{P("dim")}"> &#x2013; </tspan>'
+        f'<tspan fill="{P("gold_hi")}" font-weight="bold">Regional Finalist</tspan></text>'
+        f'<text x="{bar_x + bar_w - 12}" y="{feat_y + 18.5}" text-anchor="end" font-family="{FONT}" font-size="10.5" fill="{P("steel_hi")}">NOV 28, 2026</text>'
+        f'{anim(step)}</g>'
+    )
+    step += 1
+
     orb_anim = "" if static else (
         f'<circle cy="{bar_y + bar_h / 2:.1f}" r="4" fill="{P("gold")}">'
         f'<animate attributeName="cx" values="{bar_x + 8};{bar_x + bar_w - 8};{bar_x + 8}" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>'

@@ -19,7 +19,7 @@
 <a id="whoami"></a>
 <h3><code>soumyachk101@github:~$ whoami</code></h3>
 
-<img src="https://soumya-leetcode.vercel.app/info-card.svg" width="860" alt="whoami: Soumya Chakraborty, B.Tech CSE — systems, AI runtimes, devtools" />
+<img src="https://soumya-leetcode.vercel.app/info-card.svg" width="860" alt="whoami: Soumya Chakraborty, B.Tech CSE — systems, AI runtimes, devtools, Google DeepMind × Google Cloud Startup Buildathon ’26 – Regional Finalist, 17x hackathons" />
 <br><br>
 <img src="./divider.svg" width="860" alt="cinematic section divider" />
 <br><br>
@@ -35,7 +35,7 @@
 <br><br>
 <a href="https://github.com/soumyachk101/Credow"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand, x402, FusioniX'26 winner." /></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/DrishtiNet"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: network attack-path graph risk engine, Python, Innofusion 3.0." /></a><br><a href="https://dhristi-demo.vercel.app"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+<a href="https://github.com/soumyachk101/DrishtiNet"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: network attack-path graph risk engine, Python, Innofusion 3.0 & Google DeepMind × Cloud Buildathon '26 Regional Finalist." /></a><br><a href="https://dhristi-demo.vercel.app"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="cinematic section divider" />
@@ -44,9 +44,11 @@
 <a id="hackathons"></a>
 <h3><code>soumyachk101@github:~$ cat hackathons.txt</code></h3>
 
-<img src="./hackathons-card.svg" width="860" alt="Hackathons: FusioniX'26 Joint Winner, Innofusion 3.0 DRISHTI, ISRO BAH'26, AKI HACKS × Hacktoberfest '26, SWOC Season 7, 15+ shipped in 2026" />
+<img src="./hackathons-card.svg" width="860" alt="Hackathons: FusioniX'26 Joint Winner, Google DeepMind × Cloud Buildathon India '26 Regional Finalist, Innofusion 3.0 DRISHTI, ISRO BAH'26, AKI HACKS × Hacktoberfest '26, SWOC Season 7, 17x shipped in 2026" />
 <br><br>
-<a href="https://ensembyte.vercel.app"><img src="./badges/ensembyte.svg" alt="Ensembyte live app" /></a>&nbsp;<a href="https://veylqorix.vercel.app"><img src="./badges/veylqorix.svg" alt="Veylqorix live app" /></a><br><a href="./ISRO_Hackathon_Certificate.png"><img src="./badges/isro-cert.svg" alt="ISRO Bharatiya Antariksh Hackathon certificate" /></a>&nbsp;<a href="./Hacktoberfest_Certificate.png"><img src="./badges/hacktoberfest-cert.svg" alt="AKI HACKS × Hacktoberfest '26 participation certificate" /></a>&nbsp;<a href="./SWOC_Season_7_Badge.png"><img src="./badges/swoc-cert.svg" alt="Social Winter of Code Season 7 Contributor badge" /></a>&nbsp;<a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a>
+<a href="https://ensembyte.vercel.app"><img src="./badges/ensembyte.svg" alt="Ensembyte live app" /></a>&nbsp;<a href="https://veylqorix.vercel.app"><img src="./badges/veylqorix.svg" alt="Veylqorix live app" /></a>&nbsp;<a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a><br><a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>&nbsp;<a href="./ISRO_Hackathon_Certificate.png"><img src="./badges/isro-cert.svg" alt="ISRO Bharatiya Antariksh Hackathon certificate" /></a>&nbsp;<a href="./Hacktoberfest_Certificate.png"><img src="./badges/hacktoberfest-cert.svg" alt="AKI HACKS × Hacktoberfest '26 participation certificate" /></a>&nbsp;<a href="./SWOC_Season_7_Badge.png"><img src="./badges/swoc-cert.svg" alt="Social Winter of Code Season 7 Contributor badge" /></a>
+<br><br>
+<a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./Google_DeepMind_Buildathon_Card.png" width="860" alt="Google DeepMind x Cloud Startup Buildathon India 2026 — Regional Finalist Achievement — Soumya Chakraborty (@soumyachk101)" /></a>
 <br><br>
 <a href="./SWOC_Season_7_Badge_Card.png"><img src="./SWOC_Season_7_Badge_Card.png" width="860" alt="Social Winter of Code Season 7 Contributor Badge Pass — Soumya Chakraborty (@soumyachk101)" /></a>
 
@@ -73,7 +75,7 @@
 <br><br>
 
 <a id="highlights"></a>
-<img src="https://soumya-leetcode.vercel.app/highlights.svg" width="860" alt="Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, contributions & LeetCode top tier" />
+<img src="https://soumya-leetcode.vercel.app/highlights.svg" width="860" alt="Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, Google DeepMind × Cloud Buildathon '26 Regional Finalist, contributions & LeetCode top tier" />
 
 <br><br>
 <img src="./divider.svg" width="860" alt="cinematic section divider" />
