@@ -31,6 +31,7 @@ BADGES = [
     ("credow", "credow app ↗"),
     ("innofusion", "innofusion 3.0"),
     ("drishti", "drishti demo ↗"),
+    ("deepmind-buildathon", "google deepmind '26 ↗"),
     ("isro-cert", "isro cert ↗"),
     ("hacktoberfest-cert", "hacktoberfest '26 ↗"),
     ("swoc-cert", "swoc season 7 ↗"),

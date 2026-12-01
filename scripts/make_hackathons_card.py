@@ -23,11 +23,12 @@ TITLE = "soumyachk101@github:~/hackathons.txt"
 # tag color: winner=gold, security=crimson, space=steel, shipped=ember
 ENTRIES = [
     ("WINNER", P("gold_hi"), "FusioniX'26 · Joint Winner", "Credow: corporate credit on Algorand with x402 vault"),
+    ("FINALIST", P("gold"), "Google DeepMind × Cloud Buildathon", "DrishtiNet: Regional Finalist · 10 City Buildathons"),
     ("SECURITY", P("crim_hi"), "Innofusion 3.0 · Cybersecurity", "DRISHTI: graphs network attack paths by dollar impact"),
     ("ISRO BAH", P("steel_hi"), "Bharatiya Antariksh '26 (ISRO)", "National space tech hackathon idea submission & cert"),
     ("HACKFEST", P("gold"), "AKI HACKS × Hacktoberfest '26", "MLH · DEV · Diversion 2K27 — Kolkata (Oct 31, 2026)"),
     ("SWOC S7", P("steel_hi"), "Social Winter of Code Season 7", "Open source contributor badge · build together"),
-    ("TRACK", P("ember"), "15+ Shipped Hackathons in 2026", "FusioniX, Innofusion, Citadel, HackTropica, etc."),
+    ("TRACK", P("ember"), "17x Shipped Hackathons in 2026", "FusioniX, Innofusion, Citadel, HackTropica, etc."),
 ]
 
 
@@ -68,7 +69,7 @@ def main() -> None:
     y = BAR_H + 20 + LH * 0.65
     for i, (tag, color, title, desc) in enumerate(ENTRIES):
         tag_str = f"[{tag}]".ljust(11)
-        title_str = title.ljust(34)
+        title_str = title.ljust(36)
         parts.append(
             f'<g opacity="{op}">'
             f'<text x="{PAD_X}" y="{y:.1f}">'

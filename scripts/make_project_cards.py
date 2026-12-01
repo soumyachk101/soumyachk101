@@ -60,10 +60,10 @@ REPOS = [
     (
         "card-drishtinet.svg",
         "soumyachk101/DrishtiNet",
-        "Maps a network as a graph of real attack paths and ranks vulnerable nodes by financial impact instead of CVSS alone. Graph-based risk prioritization engine.",
+        "Maps a network as a graph of real attack paths and ranks vulnerable nodes by financial impact instead of CVSS alone. Google DeepMind × Cloud Buildathon '26 Regional Finalist.",
         "Python",
-        ["Cybersecurity", "Graph Analysis", "Innofusion 3.0"],
-        None,
+        ["Cybersecurity", "Graph Analysis", "Innofusion 3.0", "Google DeepMind '26"],
+        "GOOGLE DEEPMIND FINALIST",
     ),
 ]
 
@@ -133,7 +133,7 @@ def repo_card(name, repo, desc, lang, meta, award=None) -> None:
     # award (crimson pill, on the same row — left of the Public pill)
     if award:
         aw_w = round(len(award) * 6.6 + 38)
-        ax = w - pad - 48 - 14 - aw_w  # award ends 14px left of the Public pill (x = w-pad-48)
+        ax = w - pad - 66 - 12 - aw_w  # award ends 12px left of the Public pill (x = w-pad-66)
         p.append(
             f'<g><rect x="{ax}" y="{ry - 13}" width="{aw_w}" height="20" rx="5" fill="{P("surface")}" stroke="{P("crim")}" stroke-width="1"/>'
             f'<circle cx="{ax + 12}" cy="{ry - 3}" r="2.6" fill="{P("gold")}"/>'
