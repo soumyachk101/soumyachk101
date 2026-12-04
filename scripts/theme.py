@@ -1,59 +1,83 @@
-"""Cinematic 'Noir · Gold & Crimson' theme — the single source of truth for every
-generated SVG in this profile.
+"""Anodized Graphite, Titanium & Champagne/Nordic-Pine theme.
 
-Design intent (so the whole page reads as ONE film, not a collage):
-  * warm near-black canvas, champagne-gold primary, oxblood-crimson secondary,
-    cool steel-blue tertiary. No green, no saturated neon, no rainbow.
-  * a recurring "film slate" chrome (three muted dots + a gold hairline + a
-    centered mono title) so every card feels like a frame from the same movie.
-  * motion is slow, low-contrast and restrained: sheen sweeps, gentle reveals.
-All assets are self-contained (inline SMIL/CSS, no external refs, no JS).
+Single source of truth for every SVG instrument plate in Soumya Chakraborty's profile.
+Palette architecture:
+  - Cool brushed graphite grounds (#0c0e12 / #151820) and crisp 1px hairlines (#242936).
+  - Satin alabaster ink (#f3f4f6), brushed titanium (#a1a9b8), pewter (#757f91).
+  - Precious/mineral muted accents: Warm Champagne (#e0cfb4), Nordic Pine (#64a382),
+    Glacier Steel (#7c9cb8), Satin Bronze (#c79263), and Tuscan Garnet (#c2706d).
+  - Zero neon hexes, zero muddy brown saturation, zero fake terminal chrome,
+    zero side-stripe bars, zero opacity:0 reveal traps.
 """
 
+from html import escape
+
 PAL = {
-    "base":     "#0a0a0f",  # noir black canvas
-    "base2":    "#0e0e14",
-    "surface":  "#14141b",  # raised panel
-    "surface2": "#1c1c26",  # raised panel 2 / tracks
-    "track":    "#191921",
-    "border":   "#2a2a34",
-    "hair":     "#3a3a46",  # hairline / dividers
-    "text":     "#ece4d4",  # champagne / warm off-white
-    "dim":      "#9a9488",  # smoke
-    "faint":    "#6a6a75",
-    "gold":     "#d8a63f",  # champagne gold (primary accent)
-    "gold_hi":  "#f2d489",
-    "gold_lo":  "#7c5f24",
-    "crim":     "#b03a45",  # oxblood crimson (secondary accent)
-    "crim_hi":  "#d4606c",
-    "steel":    "#6b7f9c",  # cool steel-blue (tertiary accent)
-    "steel_hi": "#93a7c4",
-    "ember":    "#c07a3a",  # warm amber, used sparingly
+    "chassis":   "#0c0e12",
+    "chassis2":  "#12151c",
+    "surface":   "#151820",
+    "surface2":  "#1b202b",
+    "well":      "#080a0d",
+    "track":     "#1c212c",
+    "rule":      "#242936",
+    "rule_hi":   "#373f52",
+    "ink":       "#f3f4f6",
+    "muted":     "#a1a9b8",
+    "subtle":    "#7d8799",
+    "champagne": "#e0cfb4",
+    "champ_hi":  "#efe3cf",
+    "champ_lo":  "#595043",
+    "champ_bg":  "#191612",
+    "sage":      "#64a382",
+    "sage_hi":   "#80bd9c",
+    "sage_lo":   "#2c4e3f",
+    "sage_bg":   "#121d18",
+    "steel":     "#7c9cb8",
+    "steel_hi":  "#9cb8d1",
+    "steel_lo":  "#344659",
+    "steel_bg":  "#131922",
+    "bronze":    "#c79263",
+    "garnet":    "#c2706d",
+    "garnet_hi": "#d88b88",
+    "garnet_lo": "#573131",
+    "garnet_bg": "#1c1314",
 }
 
-MONO = "ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace"
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+MONO = "'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace"
+SANS = "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 
 def P(key: str) -> str:
     return PAL[key]
 
 
-def style() -> str:
-    """Global text-smoothing <style> block, unique-safe when duplicated per doc."""
-    return (
-        "<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}"
-        "</style>"
+def crisp_style(extra: str = "") -> str:
+    base = (
+        "text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}"
+        "@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}"
     )
+    return f"<style>{base}{extra}</style>"
 
 
-def open_svg(w: int, h: int, title: str = "") -> str:
-    aria = f' role="img" aria-label="{title}"' if title else ""
-    ttl = f"<title>{title}</title>" if title else ""
+def open_svg(w: int, h: int, title: str = "", extra_css: str = "", extra_defs: str = "") -> str:
+    aria = f' role="img" aria-label="{escape(title)}"' if title else ""
+    ttl = f"<title>{escape(title)}</title>\n" if title else ""
+    defs = (
+        "<defs>\n"
+        '  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{P("chassis2")}"/>'
+        f'<stop offset="100%" stop-color="{P("chassis")}"/>'
+        "</linearGradient>\n"
+        '  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="#191d27"/>'
+        f'<stop offset="100%" stop-color="{P("surface")}"/>'
+        "</linearGradient>\n"
+        f"{extra_defs}</defs>"
+    )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}"{aria} text-rendering="geometricPrecision" '
-        f'shape-rendering="geometricPrecision">\n{ttl}{style()}\n'
+        f'shape-rendering="geometricPrecision">\n{ttl}{crisp_style(extra_css)}\n{defs}\n'
     )
 
 
@@ -61,122 +85,47 @@ def close_svg() -> str:
     return "</svg>\n"
 
 
-def canvas(w: int, h: int, rx: int = 10) -> str:
-    """Noir rounded canvas + 1px hairline border. The film 'frame'."""
+def chassis_rect(w: int, h: int, rx: int = 6, fill: str | None = None, stroke: str | None = None) -> str:
+    f = fill or "url(#gPlate)"
+    s = stroke or P("rule")
     return (
         f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx}" '
-        f'fill="url(#gBase)" stroke="{P("border")}" stroke-width="1"/>'
+        f'fill="{f}" stroke="{s}" stroke-width="1"/>'
+        f'<line x1="{rx}" y1="1.5" x2="{w - rx}" y2="1.5" stroke="{P("rule_hi")}" stroke-opacity="0.4" stroke-width="1"/>'
     )
 
 
-def g_base(id_="gBase") -> str:
-    """Warm near-black vertical base gradient (subtle, not flat)."""
-    return (
-        f'<linearGradient id="{id_}" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{P("base2")}"/>'
-        f'<stop offset="1" stop-color="{P("base")}"/>'
-        f"</linearGradient>"
-    )
+def plate_header(w: int, left_label: str, right_label: str = "", h: int = 34, rx: int = 6, accent: str | None = None) -> str:
+    """Machined hardware bezel header strip with dual square index."""
+    dot_col = accent or P("champagne")
+    parts = [
+        f'<path d="M1 {rx + 0.5} a{rx - 0.5} {rx - 0.5} 0 0 1 {rx - 0.5}-{rx - 0.5} '
+        f'h{w - 2 * rx} a{rx - 0.5} {rx - 0.5} 0 0 1 {rx - 0.5} {rx - 0.5} '
+        f'v{h - rx} h-{w - 2} z" fill="url(#gBar)"/>',
+        f'<line x1="1" y1="{h}" x2="{w - 1}" y2="{h}" stroke="{P("rule")}" stroke-width="1"/>',
+        f'<rect x="20" y="{h / 2 - 3:.1f}" width="6" height="6" rx="1" fill="{dot_col}"/>',
+        f'<text x="34" y="{h / 2 + 4:.1f}" font-family="{MONO}" font-size="11" '
+        f'font-weight="600" letter-spacing="0.8" fill="{P("ink")}">{escape(left_label)}</text>',
+    ]
+    if right_label:
+        parts.append(
+            f'<text x="{w - 20}" y="{h / 2 + 4:.1f}" text-anchor="end" font-family="{MONO}" '
+            f'font-size="10.5" letter-spacing="0.5" fill="{P("muted")}">{escape(right_label)}</text>'
+        )
+    return "\n".join(parts)
 
 
-def g_gold(id_="gGold", vertical=True) -> str:
-    axis = "x1=0 y1=0 x2=0 y2=1" if vertical else "x1=0 y1=0 x2=1 y2=0"
-    return (
-        f'<linearGradient id="{id_}" {axis}>'
-        f'<stop offset="0" stop-color="{P("gold_hi")}"/>'
-        f'<stop offset="1" stop-color="{P("gold")}"/>'
-        f"</linearGradient>"
-    )
-
-
-def g_goldline(id_="gGoldline") -> str:
-    """Horizontal gold rule that fades at both ends."""
-    return (
-        f'<linearGradient id="{id_}" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{P("gold")}" stop-opacity="0"/>'
-        f'<stop offset="0.5" stop-color="{P("gold_hi")}"/>'
-        f'<stop offset="1" stop-color="{P("gold")}" stop-opacity="0"/>'
-        f"</linearGradient>"
-    )
-
-
-def g_crimline(id_="gCrimline") -> str:
-    return (
-        f'<linearGradient id="{id_}" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{P("crim")}" stop-opacity="0"/>'
-        f'<stop offset="0.5" stop-color="{P("crim_hi")}"/>'
-        f'<stop offset="1" stop-color="{P("crim")}" stop-opacity="0"/>'
-        f"</linearGradient>"
-    )
-
-
-def g_keyline(id_="gKeyline") -> str:
-    """Left-edge 'color grade' keyline: crimson -> gold, top to bottom."""
-    return (
-        f'<linearGradient id="{id_}" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{P("crim")}"/>'
-        f'<stop offset="0.55" stop-color="{P("gold")}"/>'
-        f'<stop offset="1" stop-color="{P("gold_lo")}"/>'
-        f"</linearGradient>"
-    )
-
-
-def glow(id_, color, opacity=0.35, blur=5) -> str:
-    return (
-        f'<filter id="{id_}" x="-50%" y="-50%" width="200%" height="200%">'
-        f'<feDropShadow dx="0" dy="0" stdDeviation="{blur}" '
-        f'flood-color="{color}" flood-opacity="{opacity}"/>'
-        f"</filter>"
-    )
-
-
-def slate_bar(w: int, label: str, h: int = 34) -> str:
-    """The recurring 'film slate' title bar: three muted dots + a centered mono
-    title + a gold hairline. Reads as a frame, not a browser."""
-    cx = w / 2
-    L = 20
-    return (
-        f'<g>'
-        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 0.5}" fill="{P("surface")}"/>'
-        f'<line x1="1" y1="{h}" x2="{w - 1}" y2="{h}" stroke="{P("hair")}" stroke-width="1"/>'
-        f'<circle cx="{L + 6}" cy="{h / 2}" r="3" fill="{P("gold")}"/>'
-        f'<circle cx="{L + 18}" cy="{h / 2}" r="3" fill="{P("crim")}"/>'
-        f'<circle cx="{L + 30}" cy="{h / 2}" r="3" fill="{P("steel")}"/>'
-        f'<text x="{L + 42}" y="{h / 2 + 3.5}" font-family="{MONO}" font-size="10" '
-        f'letter-spacing="0.4" fill="{P("faint")}">{label}</text>'
-        f'<text x="{cx}" y="{h / 2 + 4}" text-anchor="middle" font-family="{MONO}" '
-        f'font-size="11.5" letter-spacing="0.6" fill="{P("text")}">{label}</text>'
-        f"</g>"
-    )
-
-
-def sheen(id_, w: int, color, dur="5.5s", op_hi="0.5", h=1) -> str:
-    """A slow, low-contrast light band sweeping left-to-right across a hairline.
-    Wrap the returned <g> inside a <g clip-path=...> for edge-clean stops."""
-    gid = f"{id_}G"
-    return (
-        f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{color}" stop-opacity="0"/>'
-        f'<stop offset="0.5" stop-color="{color}" stop-opacity="{op_hi}"/>'
-        f'<stop offset="1" stop-color="{color}" stop-opacity="0"/>'
-        f'</linearGradient>'
-        f'<g><rect x="-200" y="0" width="200" height="{h}" fill="url(#{gid})">'
-        f'<animateTransform attributeName="transform" type="translate" '
-        f'from="0 0" to="{w + 40} 0" dur="{dur}" repeatCount="indefinite" '
-        f'calcMode="spline" keySplines="0.4 0 0.6 1"/></rect></g>'
-    )
-
-
-def pulse_dot(cx: int, cy: int, color=None, r: int = 3) -> str:
-    """A slow, muted 'live' indicator (crimson by default) — calm, not blinking fast."""
-    c = color or P("crim")
-    return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c}">'
-        f'<animate attributeName="opacity" values="0.55;1;0.55" keyTimes="0;0.5;1" '
-        f'dur="2.6s" repeatCount="indefinite" calcMode="spline" '
-        f'keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>'
-    )
-
-
-def defs_block(*entries) -> str:
-    return "<defs>\n" + "".join(entries) + "\n</defs>\n"
+def corner_ticks(w: int, h: int, inset: int = 12, color: str | None = None) -> str:
+    """Subtle optical alignment hairlines inside instrument wells."""
+    c = color or P("rule_hi")
+    L = 6
+    coords = [
+        (inset, inset, inset + L, inset, inset, inset + L),
+        (w - inset, inset, w - inset - L, inset, w - inset, inset + L),
+        (inset, h - inset, inset + L, h - inset, inset, h - inset - L),
+        (w - inset, h - inset, w - inset - L, h - inset, w - inset, h - inset - L),
+    ]
+    lines = []
+    for x0, y0, x1, y1, x2, y2 in coords:
+        lines.append(f'<path d="M{x1} {y1} L{x0} {y0} L{x2} {y2}" fill="none" stroke="{c}" stroke-width="1"/>')
+    return "\n".join(lines)

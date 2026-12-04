@@ -1,89 +1,105 @@
-"""Hand-author the hackathons card, re-themed to 'Noir · Gold & Crimson'.
+"""Generate the 2-Tier Editorial Honors & Ship Log plate (hackathons-card.svg).
 
-    python scripts/make_hackathons_card.py            # hackathons-card.svg
-    STATIC=1 python scripts/make_hackathons_card.py   # frozen frame
+Replaces stacked bordered pill badges with an asymmetric podium for top
+distinctions (FusioniX '26 Joint Winner + DeepMind x Cloud '26 Regional Finalist)
+over a clean 2x2 architectural credentials ledger.
+
+    python scripts/make_hackathons_card.py
 """
 
 import os
 from html import escape
 
-from theme import P, MONO
-
-FONT = MONO
-FS = 13.0
-LH = 32.0
-PAD_X = 24.0
-BAR_H = 34.0
-STAGGER = 0.20
-FADE = 0.45
+from theme import P, MONO, SANS, open_svg, close_svg, chassis_rect, plate_header
 
 W = 860
-TITLE = "soumyachk101@github:~/hackathons.txt"
-
-# tag color: winner=gold, security=crimson, space=steel, shipped=ember
-ENTRIES = [
-    ("WINNER", P("gold_hi"), "FusioniX'26 · Joint Winner", "Credow: corporate credit on Algorand with x402 vault"),
-    ("FINALIST", P("gold"), "Google DeepMind × Cloud Buildathon", "DrishtiNet: Regional Finalist · 10 City Buildathons"),
-    ("SECURITY", P("crim_hi"), "Innofusion 3.0 · Cybersecurity", "DRISHTI: graphs network attack paths by dollar impact"),
-    ("ISRO BAH", P("steel_hi"), "Bharatiya Antariksh '26 (ISRO)", "National space tech hackathon idea submission & cert"),
-    ("HACKFEST", P("gold"), "AKI HACKS × Hacktoberfest '26", "MLH · DEV · Diversion 2K27 — Kolkata (Oct 31, 2026)"),
-    ("SWOC S7", P("steel_hi"), "Social Winter of Code Season 7", "Open source contributor badge · build together"),
-    ("TRACK", P("ember"), "17x Shipped Hackathons in 2026", "FusioniX, Innofusion, Citadel, HackTropica, etc."),
-]
 
 
 def main() -> None:
-    static = os.environ.get("STATIC") == "1"
-    height = round(BAR_H + 20 + len(ENTRIES) * LH + 14)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.dirname(script_dir)
 
-    def anim(i: int) -> str:
-        if static:
-            return ""
-        begin = 0.2 + i * STAGGER
-        return f'<animate attributeName="opacity" from="0" to="1" begin="{begin:.2f}s" dur="{FADE}s" fill="freeze"/>'
+    bar_h = 34
+    height = 294
 
-    op = "1" if static else "0"
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">',
-        "<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}</style>",
-        "<defs>",
-        '  <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0e14"/><stop offset="1" stop-color="#0a0a0f"/></linearGradient>',
-        '  <linearGradient id="gKeyline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03a45"/><stop offset="0.55" stop-color="#d8a63f"/><stop offset="1" stop-color="#7c5f24"/></linearGradient>',
-        "  <linearGradient id=\"gSheen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f2d489\" stop-opacity=\"0\"/><stop offset=\"0.5\" stop-color=\"#f2d489\" stop-opacity=\"0.4\"/><stop offset=\"1\" stop-color=\"#f2d489\" stop-opacity=\"0\"/></linearGradient>",
-        "</defs>",
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{height - 1}" rx="10" fill="url(#gBase)" stroke="{P("border")}" stroke-width="1"/>',
-        f'<rect x="0.5" y="8.5" width="3.5" height="{height - 17}" fill="url(#gKeyline)"/>',
-        # film-slate chrome bar
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{BAR_H - 0.5}" fill="{P("surface")}"/>',
-        f'<line x1="1" y1="{BAR_H}" x2="{W - 1}" y2="{BAR_H}" stroke="{P("hair")}" stroke-width="1"/>',
-        f'<circle cx="20" cy="{BAR_H / 2}" r="4" fill="{P("gold")}"/>',
-        f'<circle cx="36" cy="{BAR_H / 2}" r="4" fill="{P("crim")}"/>',
-        f'<circle cx="52" cy="{BAR_H / 2}" r="4" fill="{P("steel")}"/>',
-        f'<text x="{W / 2}" y="{BAR_H / 2 + 4}" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{P("dim")}">{escape(TITLE)}</text>',
-        # slow top sheen
-        f'<g><rect x="-200" y="9.5" width="200" height="1.4" fill="url(#gSheen)">'
-        f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{W + 40} 0" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/></rect></g>',
-        f'<g font-family="{FONT}" font-size="{FS}">',
+    parts = [open_svg(W, height, "Honors & Ship Log: 17x Hackathons in 2026")]
+    parts.append(chassis_rect(W, height, rx=6))
+    parts.append(plate_header(W, "HONORS & SHIP LOG", "17x SHIPPED IN 2026", h=bar_h))
+
+    # Tier 1: Flagship Distinction Podium (two 398px bays side-by-side)
+    podiums = [
+        (
+            22, P("champ_lo"), P("champ_bg"), P("champagne"),
+            "JOINT WINNER  ·  FUSIONIX '26",
+            "Credow",
+            "On-chain corporate credit claimed via x402 payments; unspent balances earn yield in an Algorand vault.",
+            "ALGORAND  ·  VERIFIED WIN",
+        ),
+        (
+            440, P("garnet_lo"), P("garnet_bg"), P("garnet_hi"),
+            "REGIONAL FINALIST  ·  DEEPMIND × CLOUD '26",
+            "DrishtiNet",
+            "Selected from 10 City Buildathons to pitch an attack-path graph security engine to VC showcases.",
+            "NOV 28, 2026  ·  FINALS",
+        ),
     ]
-
-    y = BAR_H + 20 + LH * 0.65
-    for i, (tag, color, title, desc) in enumerate(ENTRIES):
-        tag_str = f"[{tag}]".ljust(11)
-        title_str = title.ljust(36)
+    py, pw, ph = 48, 398, 114
+    for px, border_c, top_bg, acc_c, kicker, title, desc, foot in podiums:
+        parts.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="4" fill="{P("surface")}" stroke="{border_c}" stroke-width="1"/>')
+        # Subtle recessed top distinction header rule (horizontal plate accent, never left stripe)
         parts.append(
-            f'<g opacity="{op}">'
-            f'<text x="{PAD_X}" y="{y:.1f}">'
-            f'<tspan fill="{color}" font-weight="bold">{escape(tag_str)}</tspan>'
-            f'<tspan fill="{P("text")}" font-weight="bold">{escape(title_str)}</tspan>'
-            f'<tspan fill="{P("dim")}">·  {escape(desc)}</tspan>'
-            f'</text>{anim(i)}</g>'
+            f'<path d="M{px + 1} {py + 4} a3 3 0 0 1 3-3 h{pw - 8} a3 3 0 0 1 3 3 v22 h-{pw - 2} z" fill="{top_bg}"/>'
+            f'<line x1="{px + 1}" y1="{py + 26}" x2="{px + pw - 1}" y2="{py + 26}" stroke="{border_c}" stroke-width="0.8"/>'
+            f'<text x="{px + 14}" y="{py + 17.5}" font-family="{MONO}" font-size="9.2" font-weight="700" '
+            f'letter-spacing="0.6" fill="{acc_c}">{escape(kicker)}</text>'
+            f'<text x="{px + 14}" y="{py + 52}" font-family="{SANS}" font-size="18.5" font-weight="700" '
+            f'fill="{P("ink")}">{escape(title)}</text>'
         )
-        y += LH
+        # Clean 2-line wrap
+        words = desc.split()
+        mid = len(words) // 2 + 1
+        line1 = " ".join(words[:mid])
+        line2 = " ".join(words[mid:])
+        # Safe width check for crisp alignment (~54 chars per line)
+        if len(line1) > 56:
+            line1 = " ".join(words[:mid - 1])
+            line2 = " ".join(words[mid - 1:])
+        parts.append(
+            f'<text x="{px + 14}" y="{py + 72}" font-family="{SANS}" font-size="12" fill="{P("muted")}">{escape(line1)}</text>'
+            f'<text x="{px + 14}" y="{py + 88}" font-family="{SANS}" font-size="12" fill="{P("muted")}">{escape(line2)}</text>'
+            f'<text x="{px + pw - 14}" y="{py + 104}" text-anchor="end" font-family="{MONO}" font-size="8.8" '
+            f'letter-spacing="0.5" fill="{P("subtle")}">{escape(foot)}</text>'
+        )
 
-    parts.append("</g></svg>")
-    with open("hackathons-card.svg", "w", encoding="utf-8") as f:
+    # Tier 2: 2x2 Architectural Ledger (zero pill borders)
+    ledger = [
+        ("Innofusion 3.0", "CYBERSECURITY", P("garnet"), "DrishtiNet graphs network attack paths by dollar impact"),
+        ("Bharatiya Antariksh '26", "ISRO SPACE TECH", P("steel_hi"), "National space technology hackathon submission & verified cert"),
+        ("AKI HACKS × Hacktoberfest '26", "MLH · DEV", P("champagne"), "Diversion 2K27 community hackathon in Kolkata (Oct 31, 2026)"),
+        ("SWOC S7 & 17x in 2026", "OPEN SOURCE + SHIP LOG", P("sage_hi"), "Social Winter of Code Season 7 · Citadel, HackTropica & more"),
+    ]
+    ly0 = 176
+    lw = 398
+    lh = 48
+    for idx, (name, meta, pip_c, detail) in enumerate(ledger):
+        col = idx % 2
+        row = idx // 2
+        lx = 22 if col == 0 else 440
+        ly = ly0 + row * (lh + 8)
+        parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" fill="{P("well")}" stroke="{P("rule")}" stroke-width="1"/>')
+        parts.append(
+            f'<rect x="{lx + 12}" y="{ly + 13}" width="5" height="5" rx="1" fill="{pip_c}"/>'
+            f'<text x="{lx + 24}" y="{ly + 19}" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{P("ink")}">{escape(name)}</text>'
+            f'<text x="{lx + lw - 12}" y="{ly + 19}" text-anchor="end" font-family="{MONO}" font-size="8.8" '
+            f'letter-spacing="0.5" fill="{P("subtle")}">{escape(meta)}</text>'
+            f'<text x="{lx + 24}" y="{ly + 37}" font-family="{SANS}" font-size="11.5" fill="{P("muted")}">{escape(detail)}</text>'
+        )
+
+    parts.append(close_svg())
+    out_path = os.path.join(root_dir, "hackathons-card.svg")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
-    print(f"wrote hackathons-card.svg ({W}x{height}, {'static' if static else 'animated'})")
+    print(f"wrote hackathons-card.svg ({W}x{height})")
 
 
 if __name__ == "__main__":

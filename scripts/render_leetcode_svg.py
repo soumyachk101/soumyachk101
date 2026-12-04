@@ -1,36 +1,24 @@
-"""Render data/leetcode.json as an animated stats card SVG for soumya-chk101.
+"""Render data/leetcode.json as a Titanium & Mineral telemetry instrument (leetcode-card.svg).
 
-Layout mirrors leetcode.com's own progress widget: a segmented donut
-(steel-teal Easy, gold Medium, crimson Hard arcs, proportional to solved counts)
-around the total, difficulty bars in the middle, and streak / ranking stats on the
-right. Arcs draw themselves once (SMIL stroke-dashoffset), then freeze.
+All numerals render cleanly separated and visible at rest (zero opacity:0 traps).
 
-    python scripts/render_leetcode_svg.py           # writes leetcode-card.svg
-    STATIC=1 python scripts/render_leetcode_svg.py  # frozen frame
+    python scripts/render_leetcode_svg.py
+    STATIC=1 python scripts/render_leetcode_svg.py
 """
 
 import json
 import math
 import os
 import re
+from html import escape
 
-BG = "#0a0a0f"
-TRACK = "#191921"
-BORDER = "#2a2a34"
-INK = "#ece4d4"
-DIM = "#9a9488"
-ACCENT = "#d8a63f"
+from theme import P, MONO, SANS, open_svg, close_svg, chassis_rect, plate_header
 
-# LeetCode difficulty colors
-LC = {"Easy": "#5e7d8a", "Medium": "#d8a63f", "Hard": "#b03a45"}
-
-FONT = "ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace"
-
-W = 860
-H = 200
-CX, CY, R = 128.0, 100.0, 62.0   # donut center and radius
-STROKE = 11.0
-GAP_DEG = 8.0                     # gap between arc segments
+LC = {"Easy": P("steel"), "Medium": P("bronze"), "Hard": P("garnet")}
+W, H = 860, 214
+CX, CY, R = 114.0, 124.0, 56.0
+STROKE = 9.5
+GAP_DEG = 7.0
 
 
 def pick_badge_label(d: dict) -> str:
@@ -52,8 +40,10 @@ def pick_badge_label(d: dict) -> str:
 
 def main() -> None:
     static = os.environ.get("STATIC") == "1"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.dirname(script_dir)
 
-    with open("data/leetcode.json", encoding="utf-8") as f:
+    with open(os.path.join(root_dir, "data", "leetcode.json"), encoding="utf-8") as f:
         d = json.load(f)
 
     solved, totals = d["solved"], d["totals"]
@@ -61,49 +51,27 @@ def main() -> None:
     cal = d.get("calendar", {})
     streak = cal.get("max_streak", 0)
     active_days = cal.get("active_days", 0)
+    username = d.get("username", "soumya-chk101")
 
     circ = 2 * math.pi * R
+    parts = [open_svg(W, H, f"LeetCode Stats: {solved['All']} solved ({solved['Hard']} Hard)")]
+    parts.append(chassis_rect(W, H, rx=6))
+    parts.append(plate_header(W, "LEETCODE TELEMETRY", f"leetcode.com/u/{username}", accent=P("steel_hi")))
 
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}">',
-        f'<rect width="100%" height="100%" rx="8" fill="{BG}" '
-        f'stroke="{BORDER}" stroke-width="1"/>',
-    ]
-    if not static:
-        parts.append(
-            "<style>"
-            ".f{opacity:0;animation:fi .5s ease-out forwards}"
-            ".b{transform:scaleX(0);transform-origin:left;"
-            "animation:gr .9s ease-out forwards}"
-            "@keyframes fi{to{opacity:1}}"
-            "@keyframes gr{to{transform:scaleX(1)}}"
-            "</style>"
-        )
-
-    def cls(name: str, delay: float) -> str:
-        if static:
-            return ""
-        return f' class="{name}" style="animation-delay:{delay:.2f}s"'
-
-    parts.append(f'<g font-family="{FONT}">')
-
-    # --- Donut: track ring, then one arc per difficulty. ---
-    parts.append(
-        f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" '
-        f'stroke="{TRACK}" stroke-width="{STROKE}"/>'
-    )
+    # Left: Calibrated Donut dial inside subtle inner bezel ring
+    parts.append(f'<circle cx="{CX}" cy="{CY}" r="{R - 9:.1f}" fill="none" stroke="{P("rule")}" stroke-width="0.8"/>')
+    parts.append(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="{P("track")}" stroke-width="{STROKE}"/>')
     start_deg = -90.0
     order = ["Easy", "Medium", "Hard"]
+    total_solved = max(solved["All"], 1)
     for i, name in enumerate(order):
-        frac = solved[name] / max(solved["All"], 1)
+        frac = solved[name] / total_solved
         sweep_deg = max(frac * 360.0 - GAP_DEG, 2.0)
         seg = circ * sweep_deg / 360.0
         rot = start_deg + GAP_DEG / 2.0
         arc = (
-            f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" '
-            f'stroke="{LC[name]}" stroke-width="{STROKE}" '
-            f'stroke-linecap="round" '
+            f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="{LC[name]}" '
+            f'stroke-width="{STROKE}" stroke-linecap="butt" '
             f'stroke-dasharray="{seg:.1f} {circ - seg:.1f}" '
             f'transform="rotate({rot:.1f} {CX} {CY})"'
         )
@@ -112,85 +80,60 @@ def main() -> None:
         else:
             parts.append(
                 arc + f' stroke-dashoffset="{seg:.1f}">'
-                f'<animate attributeName="stroke-dashoffset" '
-                f'from="{seg:.1f}" to="0" begin="{0.2 + i * 0.35:.2f}s" '
-                f'dur="0.7s" fill="freeze"/></circle>'
+                f'<animate attributeName="stroke-dashoffset" from="{seg:.1f}" to="0" '
+                f'begin="{0.1 + i * 0.2:.2f}s" dur="0.65s" fill="freeze"/></circle>'
             )
         start_deg += frac * 360.0
 
     parts.append(
-        f'<g text-anchor="middle"{cls("f", 0.4)}>'
-        f'<text x="{CX}" y="{CY + 2}" font-size="30" font-weight="bold" '
-        f'fill="{INK}">{solved["All"]}</text>'
-        f'<text x="{CX}" y="{CY + 24}" font-size="11" '
-        f'fill="{DIM}">solved</text>'
-        f"</g>"
+        f'<g text-anchor="middle">'
+        f'<text x="{CX}" y="{CY + 4}" font-family="{MONO}" font-size="28" font-weight="700" fill="{P("ink")}">{solved["All"]}</text>'
+        f'<text x="{CX}" y="{CY + 23}" font-family="{MONO}" font-size="10" letter-spacing="0.8" fill="{P("muted")}">SOLVED</text>'
+        f'</g>'
     )
 
-    # --- Middle: difficulty rows with colored bars. ---
-    bx = 236.0
-    bar_w = 186.0
-    count_x = bx + 60 + bar_w + 102
-    y = 62.0
-    for i, name in enumerate(order):
-        frac = solved[name] / max(totals[name], 1)
+    # Middle: 3 calibrated horizontal meters with collision-free numerator/denominator spacing
+    bx = 216.0
+    bar_x = bx + 78.0
+    bar_w = 184.0
+    num_x = bar_x + bar_w + 48.0   # end-anchored (526)
+    den_x = num_x + 7.0            # start-anchored (533 -> up to ~585)
+    y = 82.0
+    for name in order:
+        s_val = solved[name]
+        t_val = max(totals[name], 1)
+        frac = s_val / t_val
         parts.append(
-            f'<g{cls("f", 0.3 + i * 0.15)}>'
-            f'<circle cx="{bx + 5}" cy="{y - 4}" r="5" fill="{LC[name]}"/>'
-            f'<text x="{bx + 18}" y="{y}" font-size="12" '
-            f'fill="{DIM}">{name}</text>'
-            f'<text x="{count_x}" y="{y}" font-size="12" fill="{INK}" '
-            f'text-anchor="end">{solved[name]} / {totals[name]}</text>'
-            f"</g>"
-        )
-        parts.append(
-            f'<rect x="{bx + 78}" y="{y - 12}" width="{bar_w}" height="10" '
-            f'rx="5" fill="{TRACK}"/>'
-            f'<rect x="{bx + 78}" y="{y - 12}" '
-            f'width="{max(bar_w * frac, 10):.1f}" height="10" rx="5" '
-            f'fill="{LC[name]}"{cls("b", 0.35 + i * 0.15)}/>'
+            f'<rect x="{bx}" y="{y - 8}" width="7" height="7" rx="1.5" fill="{LC[name]}"/>'
+            f'<text x="{bx + 15}" y="{y}" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{P("ink")}">{name}</text>'
+            f'<rect x="{bar_x}" y="{y - 8}" width="{bar_w}" height="6" rx="2" fill="{P("track")}"/>'
+            f'<rect x="{bar_x}" y="{y - 8}" width="{max(bar_w * frac, 8):.1f}" height="6" rx="2" fill="{LC[name]}"/>'
+            f'<text x="{num_x}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{P("ink")}">{s_val}</text>'
+            f'<text x="{den_x}" y="{y}" text-anchor="start" font-family="{MONO}" font-size="11.5" fill="{P("muted")}">/ {t_val}</text>'
         )
         y += 42
 
-    # --- Divider + right block: streak / rating stats. ---
-    rx = count_x + 36
+    # Right: Streak & Rank bay cleanly separated at x=614
+    rx = 636.0
+    parts.append(f'<line x1="{rx - 22}" y1="52" x2="{rx - 22}" y2="{H - 22}" stroke="{P("rule")}" stroke-width="1"/>')
     parts.append(
-        f'<line x1="{rx - 18}" y1="34" x2="{rx - 18}" y2="{H - 34}" '
-        f'stroke="{BORDER}" stroke-width="1"/>'
+        f'<text x="{rx}" y="94" font-family="{MONO}" font-size="34" font-weight="700" fill="{P("champ_hi")}">{streak}</text>'
+        f'<text x="{rx}" y="114" font-family="{MONO}" font-size="10.5" letter-spacing="0.5" fill="{P("muted")}">DAY MAX STREAK</text>'
     )
-    
-    parts.append(
-        f'<g{cls("f", 0.55)}>'
-        f'<text x="{rx}" y="72" font-size="32" font-weight="bold" '
-        f'fill="{ACCENT}">{streak}</text>'
-        f'<text x="{rx}" y="94" font-size="12" fill="{DIM}">day max streak</text>'
-    )
-    
     badge_label = pick_badge_label(d)
-    bw = 9 * len(badge_label) + 24
+    bw = round(len(badge_label) * 7.2 + 22)
     parts.append(
-        f'<rect x="{rx}" y="112" width="{bw}" height="26" rx="13" '
-        f'fill="none" stroke="{ACCENT}" stroke-width="1.2"/>'
-        f'<text x="{rx + bw / 2}" y="{129}" font-size="12" '
-        f'font-weight="bold" fill="{ACCENT}" '
-        f'text-anchor="middle">{badge_label}</text>'
-    )
-    parts.append(
-        f'<text x="{rx}" y="{166}" font-size="11" fill="{DIM}">'
-        f'rank #{ranking:,} &#183; {active_days} active days</text>'
-        f"</g>"
+        f'<rect x="{rx}" y="130" width="{bw}" height="24" rx="3" fill="{P("champ_bg")}" stroke="{P("champ_lo")}" stroke-width="1"/>'
+        f'<text x="{rx + bw / 2:.1f}" y="146" text-anchor="middle" font-family="{MONO}" font-size="11" '
+        f'font-weight="600" fill="{P("champ_hi")}">{escape(badge_label)}</text>'
+        f'<text x="{rx}" y="180" font-family="{MONO}" font-size="11" fill="{P("muted")}">'
+        f'Rank #{ranking:,}  ·  {active_days} active days</text>'
     )
 
-    parts.append(
-        f'<text x="{W - 20}" y="{H - 14}" font-size="10" fill="{DIM}" '
-        f'text-anchor="end">leetcode.com/u/{d["username"]}</text>'
-    )
-    parts.append("</g></svg>")
-
-    with open("leetcode-card.svg", "w", encoding="utf-8") as f:
+    parts.append(close_svg())
+    with open(os.path.join(root_dir, "leetcode-card.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
-    print(f"wrote leetcode-card.svg ({W}x{H}, "
-          f"{'static' if static else 'animated'})")
+    print(f"wrote leetcode-card.svg ({W}x{H})")
 
 
 if __name__ == "__main__":

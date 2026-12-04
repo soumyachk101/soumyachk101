@@ -43,7 +43,7 @@ def generate_swoc_showcase():
 
     # 3. Canvas setup: 860 width x 1120 height
     cw, ch = 860, 1140
-    canvas = Image.new("RGBA", (cw, ch), (10, 10, 15, 255))
+    canvas = Image.new("RGBA", (cw, ch), (12, 14, 18, 255))
     draw = ImageDraw.Draw(canvas)
 
     # Base vertical gradient
@@ -142,22 +142,17 @@ def generate_swoc_showcase():
     canvas.paste(badge_scaled, (badge_x, badge_y), badge_scaled)
     draw = ImageDraw.Draw(canvas)
 
-    # 8. Chrome Top Bar (Slate style)
+    # 8. Instrument Plate Top Bar (no fake OS window dots)
     top_bar_h = 44
-    draw.rectangle([0, 0, cw, top_bar_h], fill=(18, 20, 27, 255))
-    draw.line([(0, top_bar_h), (cw, top_bar_h)], fill=(45, 52, 68, 255), width=1)
-    # Gold hairline under top bar
-    draw.line([(cw // 4, top_bar_h), (3 * cw // 4, top_bar_h)], fill=(216, 166, 63, 180), width=1)
+    draw.rectangle([0, 0, cw, top_bar_h], fill=(21, 24, 32, 255))
+    draw.line([(0, top_bar_h), (cw, top_bar_h)], fill=(36, 41, 54, 255), width=1)
 
-    # 3 dots
     dot_y = top_bar_h // 2
-    draw.ellipse([24, dot_y - 4, 32, dot_y + 4], fill=(216, 166, 63, 255))  # gold
-    draw.ellipse([40, dot_y - 4, 48, dot_y + 4], fill=(176, 58, 69, 255))   # crimson
-    draw.ellipse([56, dot_y - 4, 64, dot_y + 4], fill=(107, 127, 156, 255)) # steel
+    draw.rounded_rectangle([22, dot_y - 3, 28, dot_y + 3], radius=1, fill=(156, 184, 209, 255))
 
     # Fonts
     try:
-        font_mono = ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", 13)
+        font_mono = ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", 12)
         font_mono_sm = ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", 11)
         font_sans_bold = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 13)
     except:
@@ -165,35 +160,33 @@ def generate_swoc_showcase():
         font_mono_sm = ImageFont.load_default()
         font_sans_bold = ImageFont.load_default()
 
-    # Top title
-    title_text = "SWOC SEASON 7 · OPEN SOURCE CONTRIBUTOR PASS"
-    bbox = draw.textbbox((0, 0), title_text, font=font_mono)
-    tw = bbox[2] - bbox[0]
-    draw.text(((cw - tw) // 2, dot_y - 7), title_text, fill=(236, 228, 212, 255), font=font_mono)
+    # Left-aligned plate title & right-aligned status
+    title_text = "CONTRIBUTOR PASS  //  SWOC SEASON 7"
+    draw.text((38, dot_y - 7), title_text, fill=(243, 244, 246, 255), font=font_mono)
 
-    # Status tag at right of top bar
-    status_text = "● VERIFIED"
-    draw.text((cw - 120, dot_y - 7), status_text, fill=(147, 167, 196, 255), font=font_mono)
+    status_text = "VERIFIED CONTRIBUTOR"
+    sb_st = draw.textbbox((0, 0), status_text, font=font_mono)
+    draw.text((cw - (sb_st[2] - sb_st[0]) - 24, dot_y - 7), status_text, fill=(156, 184, 209, 255), font=font_mono)
 
     # 9. Chrome Bottom Bar
     bottom_bar_h = 48
     bottom_y = ch - bottom_bar_h
-    draw.rectangle([0, bottom_y, cw, ch], fill=(14, 16, 22, 255))
-    draw.line([(0, bottom_y), (cw, bottom_y)], fill=(38, 46, 60, 255), width=1)
+    draw.rectangle([0, bottom_y, cw, ch], fill=(21, 24, 32, 255))
+    draw.line([(0, bottom_y), (cw, bottom_y)], fill=(36, 41, 54, 255), width=1)
 
     left_meta = "ID // @soumyachk101"
-    draw.text((28, bottom_y + 16), left_meta, fill=(154, 148, 136, 255), font=font_mono_sm)
+    draw.text((28, bottom_y + 16), left_meta, fill=(161, 169, 184, 255), font=font_mono_sm)
 
     center_meta = "SOCIAL WINTER OF CODE 2026 · BUILD TOGETHER"
     bbox_cm = draw.textbbox((0, 0), center_meta, font=font_mono_sm)
     cm_w = bbox_cm[2] - bbox_cm[0]
-    draw.text(((cw - cm_w) // 2, bottom_y + 16), center_meta, fill=(216, 166, 63, 220), font=font_mono_sm)
+    draw.text(((cw - cm_w) // 2, bottom_y + 16), center_meta, fill=(224, 207, 180, 255), font=font_mono_sm)
 
     right_meta = "ROLE: CONTRIBUTOR"
-    draw.text((cw - 170, bottom_y + 16), right_meta, fill=(147, 167, 196, 255), font=font_mono_sm)
+    draw.text((cw - 170, bottom_y + 16), right_meta, fill=(156, 184, 209, 255), font=font_mono_sm)
 
     # 10. Outer border (1px hairline)
-    draw.rounded_rectangle([0.5, 0.5, cw - 1.5, ch - 1.5], radius=14, outline=(42, 54, 75, 255), width=1)
+    draw.rounded_rectangle([0.5, 0.5, cw - 1.5, ch - 1.5], radius=6, outline=(36, 41, 54, 255), width=1)
 
     # Save output
     out_path = "/Users/soumyachakraborty/Documents/Github profile/soumyachk101/SWOC_Season_7_Badge_Card.png"

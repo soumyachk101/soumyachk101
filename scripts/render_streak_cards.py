@@ -1,124 +1,113 @@
-"""Render the LeetCode streak card SVG for soumya-chk101.
+"""Render Titanium & Nordic-Pine / Champagne streak instrumentation cards.
 
-Reads data/leetcode.json and writes:
-  leetcode-streak.svg - active days, max streak (ring), problems solved
-
-The center stat sits in a gold ring that draws itself once (SMIL stroke-dashoffset).
+Writes:
+  - streak-card.svg      (GitHub Shipping Velocity: Nordic Pine dial)
+  - leetcode-streak.svg  (LeetCode Cadence: Warm Champagne dial)
 
     python scripts/render_streak_cards.py
-    STATIC=1 python scripts/render_streak_cards.py   # frozen frame
+    STATIC=1 python scripts/render_streak_cards.py
 """
 
 import json
 import math
 import os
+from html import escape
 
-BG = "#0a0a0f"
-BORDER = "#2a2a34"
-INK = "#ece4d4"
-DIM = "#9a9488"
-ACCENT = "#d8a63f"
+from theme import P, MONO, open_svg, close_svg, chassis_rect, plate_header
 
-FONT = "ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace"
 W = 860
-H = 170
-R = 46.0  # ring radius
+H = 188
+R = 40.0
 
 
-def card(out: str, left: tuple, center: tuple, right: tuple,
-         static: bool) -> None:
-    """Each stat is (big_value, label, sublabel)."""
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}">',
-        f'<rect width="100%" height="100%" rx="8" fill="{BG}" '
-        f'stroke="{BORDER}" stroke-width="1"/>',
-    ]
-    if not static:
+def render_card(
+    out_path: str,
+    hdr_left: str,
+    hdr_right: str,
+    left: tuple,
+    center: tuple,
+    right: tuple,
+    accent: str,
+    accent_hi: str,
+    static: bool,
+) -> None:
+    parts = [open_svg(W, H, f"{hdr_left}: {center[0]} {center[1]}")]
+    parts.append(chassis_rect(W, H, rx=6))
+    parts.append(plate_header(W, hdr_left, hdr_right, accent=accent))
+
+    for cx, (val, lbl, sub) in ((144.0, left), (W - 144.0, right)):
         parts.append(
-            "<style>.f{opacity:0;animation:fi .6s ease-out forwards}"
-            "@keyframes fi{to{opacity:1}}</style>"
+            f'<g text-anchor="middle">'
+            f'<text x="{cx}" y="102" font-family="{MONO}" font-size="30" font-weight="700" fill="{P("ink")}">{escape(val)}</text>'
+            f'<text x="{cx}" y="126" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="{P("muted")}">{escape(lbl.upper())}</text>'
+            f'<text x="{cx}" y="145" font-family="{MONO}" font-size="10.5" fill="{P("subtle")}">{sub}</text>'
+            f'</g>'
         )
 
-    def fade(delay: float) -> str:
-        return "" if static else (
-            f' class="f" style="animation-delay:{delay:.2f}s"'
-        )
+    for x in (290, W - 290):
+        parts.append(f'<line x1="{x}" y1="50" x2="{x}" y2="{H - 18}" stroke="{P("rule")}" stroke-width="1"/>')
 
-    parts.append(f'<g font-family="{FONT}">')
-
-    # Side columns
-    for cx, (value, label, sub), delay in (
-        (150.0, left, 0.15),
-        (W - 150.0, right, 0.35),
-    ):
-        parts.append(
-            f'<g text-anchor="middle"{fade(delay)}>'
-            f'<text x="{cx}" y="76" font-size="30" font-weight="bold" '
-            f'fill="{INK}">{value}</text>'
-            f'<text x="{cx}" y="100" font-size="12" fill="{DIM}">{label}</text>'
-            f'<text x="{cx}" y="120" font-size="11" fill="{DIM}">{sub}</text>'
-            f"</g>"
-        )
-
-    # Faint separators
-    for x in (300, W - 300):
-        parts.append(
-            f'<line x1="{x}" y1="30" x2="{x}" y2="{H - 30}" '
-            f'stroke="{BORDER}" stroke-width="1"/>'
-        )
-
-    # Center ring + stat
-    cx, cy = W / 2, H / 2 - 8
+    # Center precision calibrated dial ring + cardinal hairlines
+    cx, cy = W / 2, 98.0
     circumference = 2 * math.pi * R
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 6:.1f}" fill="none" stroke="{P("rule")}" stroke-width="0.8"/>')
+    for deg in (0, 90, 180, 270):
+        rad = math.radians(deg)
+        x1, y1 = cx + (R + 4) * math.cos(rad), cy + (R + 4) * math.sin(rad)
+        x2, y2 = cx + (R + 9) * math.cos(rad), cy + (R + 9) * math.sin(rad)
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{P("rule_hi")}" stroke-width="1"/>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{P("track")}" stroke-width="3.5"/>')
+
     ring = (
-        f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" '
-        f'stroke="{ACCENT}" stroke-width="3" stroke-linecap="round" '
-        f'transform="rotate(-90 {cx} {cy})"'
+        f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{accent}" '
+        f'stroke-width="3.5" stroke-linecap="butt" transform="rotate(-90 {cx} {cy})"'
     )
     if static:
         parts.append(ring + "/>")
     else:
         parts.append(
-            ring + f' stroke-dasharray="{circumference:.1f}" '
-            f'stroke-dashoffset="{circumference:.1f}">'
-            f'<animate attributeName="stroke-dashoffset" '
-            f'from="{circumference:.1f}" to="0" begin="0.2s" dur="1.1s" '
-            f'fill="freeze"/></circle>'
+            ring + f' stroke-dasharray="{circumference:.1f}" stroke-dashoffset="0">'
+            f'<animate attributeName="stroke-dashoffset" from="{circumference:.1f}" to="0" '
+            f'begin="0.1s" dur="0.9s" fill="freeze"/></circle>'
         )
-    value, label, sub = center
+
+    val, lbl, sub = center
     parts.append(
-        f'<g text-anchor="middle"{fade(0.5)}>'
-        f'<text x="{cx}" y="{cy + 10}" font-size="34" font-weight="bold" '
-        f'fill="{ACCENT}">{value}</text>'
-        f'<text x="{cx}" y="{cy + R + 24}" font-size="12" '
-        f'fill="{DIM}">{label}</text>'
-        f'<text x="{cx}" y="{cy + R + 42}" font-size="11" '
-        f'fill="{DIM}">{sub}</text>'
-        f"</g>"
+        f'<g text-anchor="middle">'
+        f'<text x="{cx}" y="{cy + 10}" font-family="{MONO}" font-size="30" font-weight="700" fill="{accent_hi}">{escape(val)}</text>'
+        f'<text x="{cx}" y="{cy + R + 21}" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="{P("muted")}">{escape(lbl.upper())}</text>'
+        f'<text x="{cx}" y="{cy + R + 38}" font-family="{MONO}" font-size="10.5" fill="{P("subtle")}">{sub}</text>'
+        f'</g>'
     )
 
-    parts.append("</g></svg>")
-    with open(out, "w", encoding="utf-8") as f:
+    parts.append(close_svg())
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
-    print(f"wrote {out}")
+    print(f"wrote {os.path.basename(out_path)} ({W}x{H})")
 
 
 def main() -> None:
     static = os.environ.get("STATIC") == "1"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.dirname(script_dir)
 
-    if os.path.exists("data/contributions.json"):
-        with open("data/contributions.json", encoding="utf-8") as f:
+    contrib_path = os.path.join(root_dir, "data", "contributions.json")
+    if os.path.exists(contrib_path):
+        with open(contrib_path, encoding="utf-8") as f:
             gh = json.load(f)
-        card(
-            "streak-card.svg",
+        render_card(
+            os.path.join(root_dir, "streak-card.svg"),
+            "GITHUB SHIPPING VELOCITY",
+            f"@{gh.get('username', 'soumyachk101')}",
             (f"{gh['total']:,}", "total contributions", "last 12 months"),
             (str(gh["current_streak"]), "day current streak", "daily active shipping"),
             (str(gh["longest_streak"]), "day longest streak", f"best day {gh['best_day']['count']} commits"),
+            P("sage"),
+            P("sage_hi"),
             static,
         )
 
-    with open("data/leetcode.json", encoding="utf-8") as f:
+    with open(os.path.join(root_dir, "data", "leetcode.json"), encoding="utf-8") as f:
         lc = json.load(f)
 
     active_days = lc["calendar"]["active_days"]
@@ -127,11 +116,15 @@ def main() -> None:
     hard_solved = lc["solved"]["Hard"]
     med_solved = lc["solved"]["Medium"]
 
-    card(
-        "leetcode-streak.svg",
+    render_card(
+        os.path.join(root_dir, "leetcode-streak.svg"),
+        "LEETCODE CADENCE",
+        f"leetcode.com/u/{lc.get('username', 'soumya-chk101')}",
         (str(active_days), "total active days", "on leetcode"),
         (str(max_streak), "day max streak", "consistent problem solving"),
-        (f"{solved_all}", "problems solved", f"{hard_solved} hard &#183; {med_solved} med"),
+        (str(solved_all), "problems solved", f"{hard_solved} hard · {med_solved} med"),
+        P("champagne"),
+        P("champ_hi"),
         static,
     )
 

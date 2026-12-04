@@ -1,19 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="134" viewBox="0 0 860 134">
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}</style>
-<defs><linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0e14"/><stop offset="1" stop-color="#0a0a0f"/></linearGradient><linearGradient id="gKeyline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03a45"/><stop offset="0.55" stop-color="#d8a63f"/><stop offset="1" stop-color="#7c5f24"/></linearGradient><linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2d489" stop-opacity="0"/><stop offset="0.5" stop-color="#f2d489" stop-opacity="0.35"/><stop offset="1" stop-color="#f2d489" stop-opacity="0"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="859" height="133" rx="10" fill="url(#gBase)" stroke="#2a2a34" stroke-width="1"/>
-<rect x="0.5" y="8.5" width="3.5" height="117" fill="url(#gKeyline)"/>
-<line x1="12" y1="10.5" x2="848" y2="10.5" stroke="#3a3a46" stroke-width="1"/>
-<g><rect x="-220" y="10" width="220" height="1.4" fill="url(#gSheen)"><animateTransform attributeName="transform" type="translate" from="0 0" to="900 0" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1"/></rect></g>
-<path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" fill="#9a9488" transform="translate(26,22) scale(1.05)"/>
-<text x="54" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#ece4d4"><tspan fill="#9a9488">soumyachk101/</tspan><tspan fill="#f2d489">Ensembyte</tspan></text>
-<rect x="768" y="21" width="66" height="20" rx="5" fill="#14141b" stroke="#2a2a34" stroke-width="0.8"/>
-<text x="801" y="34" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#9a9488" text-anchor="middle">Public</text>
-<text x="26" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#9a9488">Open-source multi-agent coding client. macOS runs Hydra delegating to up to ∞ parallel heads in isolated</text>
-<text x="26" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#9a9488">worktrees; Windows and Linux run on GPUI with CRDT sync.</text>
-<circle cx="32" cy="102" r="5" fill="#c98a5e"/>
-<text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#ece4d4">Swift</text>
-<rect x="104" y="93" width="102" height="18" rx="4" fill="#14141b" stroke="#3a3a46" stroke-width="0.8"/><text x="155" y="106" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#9a9488" text-anchor="middle">Swift ∞ Hydra</text>
-<rect x="215" y="93" width="42" height="18" rx="4" fill="#14141b" stroke="#3a3a46" stroke-width="0.8"/><text x="236" y="106" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#9a9488" text-anchor="middle">GPUI</text>
-<rect x="266" y="93" width="75" height="18" rx="4" fill="#14141b" stroke="#3a3a46" stroke-width="0.8"/><text x="304" y="106" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#9a9488" text-anchor="middle">Loro CRDT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="228" viewBox="0 0 860 228" role="img" aria-label="soumyachk101/Ensembyte: Multi-Agent Coding Client" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>soumyachk101/Ensembyte: Multi-Agent Coding Client</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
+  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+</defs>
+
+<rect x="0.5" y="0.5" width="859" height="227" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
+<text x="28" y="34" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#e0cfb4">FLAGSHIP SYSTEM  ·  SWIFT &amp; RUST</text>
+<path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" fill="#a1a9b8" transform="translate(28,49) scale(1.15)"/><text x="54" y="65" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#f3f4f6">Ensembyte</text>
+<text x="28" y="96" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a1a9b8">Open-source multi-agent coding client. macOS runs Hydra</text>
+<text x="28" y="116" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a1a9b8">delegating parallel heads across isolated Git worktrees;</text>
+<text x="28" y="136" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a1a9b8">Windows and Linux run on GPUI with Loro CRDT sync.</text>
+<rect x="28" y="176" width="102" height="22" rx="3" fill="#151820" stroke="#242936" stroke-width="1"/><text x="79.0" y="190.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" fill="#f3f4f6">Swift ∞ Hydra</text>
+<rect x="138" y="176" width="44" height="22" rx="3" fill="#151820" stroke="#242936" stroke-width="1"/><text x="160.0" y="190.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" fill="#f3f4f6">GPUI</text>
+<rect x="190" y="176" width="76" height="22" rx="3" fill="#151820" stroke="#242936" stroke-width="1"/><text x="228.0" y="190.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" fill="#f3f4f6">Loro CRDT</text>
+<rect x="274" y="176" width="102" height="22" rx="3" fill="#151820" stroke="#242936" stroke-width="1"/><text x="325.0" y="190.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" fill="#f3f4f6">Git Worktrees</text>
+<rect x="496" y="18" width="344" height="192" rx="4" fill="#080a0d" stroke="#242936" stroke-width="1"/>
+<text x="510" y="38" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.6" fill="#7d8799">HYDRA TOPOLOGY  //  WORKTREE GRAPH</text>
+<line x1="510" y1="46" x2="826" y2="46" stroke="#242936" stroke-width="1"/>
+<path d="M588 122 C608 122, 602 84, 622 84" fill="none" stroke="#e0cfb4" stroke-width="1.2" opacity="0.85"/><path d="M712 84 C732 84, 720 122, 740 122" fill="none" stroke="#373f52" stroke-width="1.2"/>
+<path d="M588 122 C608 122, 602 126, 622 126" fill="none" stroke="#9cb8d1" stroke-width="1.2" opacity="0.85"/><path d="M712 126 C732 126, 720 122, 740 122" fill="none" stroke="#373f52" stroke-width="1.2"/>
+<path d="M588 122 C608 122, 602 168, 622 168" fill="none" stroke="#64a382" stroke-width="1.2" opacity="0.85"/><path d="M712 168 C732 168, 720 122, 740 122" fill="none" stroke="#373f52" stroke-width="1.2"/>
+<rect x="514" y="104" width="74" height="36" rx="3" fill="#191612" stroke="#595043" stroke-width="1"/>
+<text x="551.0" y="120.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#efe3cf">HYDRA</text><text x="551.0" y="132.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#a1a9b8">dispatcher</text>
+<rect x="622" y="70" width="90" height="28" rx="3" fill="#151820" stroke="#595043" stroke-width="1"/>
+<text x="667.0" y="87.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#f3f4f6">wt/head-01</text>
+<rect x="622" y="112" width="90" height="28" rx="3" fill="#151820" stroke="#344659" stroke-width="1"/>
+<text x="667.0" y="129.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#f3f4f6">wt/head-02</text>
+<rect x="622" y="154" width="90" height="28" rx="3" fill="#151820" stroke="#2c4e3f" stroke-width="1"/>
+<text x="667.0" y="171.5" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#f3f4f6">wt/head-∞</text>
+<rect x="740" y="104" width="82" height="36" rx="3" fill="#131922" stroke="#344659" stroke-width="1"/>
+<text x="781.0" y="120.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9cb8d1">LORO CRDT</text><text x="781.0" y="132.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#a1a9b8">state sync</text>
 </svg>
