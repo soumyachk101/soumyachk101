@@ -35,7 +35,7 @@
 <br><br>
 <a href="https://github.com/soumyachk101/Credow"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand, x402, FusioniX'26 winner." /></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/DrishtiNet"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: network attack-path graph risk engine, Python, Innofusion 3.0 & Google DeepMind × Cloud Buildathon '26 Regional Finalist." /></a><br><a href="https://dhristi-demo.vercel.app"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+<a href="https://github.com/soumyachk101/DrishtiNet"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: network attack-path graph risk engine, Python, Innofusion 3.0 & Google DeepMind × Cloud Buildathon '26 Regional Finalist." /></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="cinematic section divider" />
