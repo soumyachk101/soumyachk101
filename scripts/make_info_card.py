@@ -1,222 +1,128 @@
-"""Hand-author the neofetch-style 2-column whoami card SVG, re-themed to the
-cinematic 'Noir · Gold & Crimson' system. Data logic (live activity read + STATIC
-mode) is unchanged; only the palette / chrome / motion were re-styled."""
+"""Generate the Titanium & Champagne Asymmetric Engineering Dossier (info-card.svg).
 
+Replaces uniform two-column tables with a structured 2-zone studio layout:
+  - Left column: Core identity, focus, portal, and featured Buildathon distinction bay
+  - Right 2x2 grid: Languages, Runtimes, Systems Focus, and Verified Ship Log
+
+    python scripts/make_info_card.py
+    STATIC=1 python scripts/make_info_card.py
+"""
+
+import json
 import os
 from html import escape
 
-from theme import PAL, P, MONO, SANS
-
-FONT = MONO
-FS = 12.5
-LH = 23.0
-BAR_H = 32.0
-STAGGER = 0.12
-FADE = 0.40
+from theme import P, SANS, MONO, open_svg, close_svg, chassis_rect, plate_header
 
 W = 860
-TITLE = "soumyachk101@github:~/whoami"
-
-LEFT_COL = [
-    ("Name", "Soumya Chakraborty"),
-    ("Education", "B.Tech CSE · 3rd Year"),
-    ("Seeking", "Systems & DevTools roles"),
-    ("Focus", "AI agent runtimes & engines"),
-    ("Winner", "FusioniX'26 Joint Winner"),
-    ("Hackathons", "17x · Google Startup Buildathon"),
-    ("Web", "soumyachakraborty.dev"),
-]
 
 
-def get_live_activity() -> str:
-    try:
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        root_dir = os.path.dirname(script_dir)
-        contrib_path = os.path.join(root_dir, "data", "contributions.json")
-        if os.path.exists(contrib_path):
-            import json
+def get_live_activity(root_dir: str) -> tuple[int, int]:
+    contrib_path = os.path.join(root_dir, "data", "contributions.json")
+    if os.path.exists(contrib_path):
+        try:
             with open(contrib_path, "r", encoding="utf-8") as f:
                 cdata = json.load(f)
-            total = cdata.get("total")
-            streak = cdata.get("current_streak", cdata.get("longest_streak"))
-            if total and streak:
-                return f"{total:,} commits · {streak}d streak"
-    except Exception:
-        pass
-    return "9,626+ commits · 208d streak"
+            total = int(cdata.get("total", 12354))
+            streak = int(cdata.get("current_streak", cdata.get("longest_streak", 247)))
+            return total, streak
+        except Exception:
+            pass
+    return 12354, 247
 
 
 def main() -> None:
     static = os.environ.get("STATIC") == "1"
-    activity = get_live_activity()
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.dirname(script_dir)
+    gh_total, gh_streak = get_live_activity(root_dir)
 
-    right_col = [
-        ("OS", "MacOS · Linux · Windows"),
-        ("Languages", "Rust · TypeScript · Swift · Python"),
-        ("Engines", "Hydra · GPUI · Tauri v2 · CRDT"),
-        ("Storage", "SQLite · Local-First"),
-        ("Workflow", "Parallel Git Worktrees"),
-        ("Activity", activity),
-        ("Telemetry", "Kolkata, IN · UTC+5:30"),
-    ]
+    bar_h = 34
+    height = 286
 
-    rows = max(len(LEFT_COL), len(right_col)) + 2
-    cols_end_y = BAR_H + 16 + LH * 0.75 + (rows - 1) * LH + 10
-    feat_y = round(cols_end_y + 10)
-    feat_h = 30
-    bar_y = feat_y + feat_h + 13
-    bar_h = 10
-    height = bar_y + bar_h + 14
-
-    ACCENT = P("gold")
-
-    def anim(i: int) -> str:
-        if static:
-            return ""
-        begin = 0.15 + i * STAGGER
-        return (
-            f'<animate attributeName="opacity" from="0" to="1" '
-            f'begin="{begin:.2f}s" dur="{FADE}s" fill="freeze"/>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'from="-8 0" to="0 0" begin="{begin:.2f}s" dur="{FADE}s" fill="freeze"/>'
-        )
-
-    op = "1" if static else "0"
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" '
-        f'height="{height}" viewBox="0 0 {W} {height}" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">',
-        "<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}</style>",
-        "<defs>",
-        '  <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">',
-        f'    <stop offset="0" stop-color="{P("surface")}"/>',
-        f'    <stop offset="1" stop-color="{P("base")}"/>',
-        "  </linearGradient>",
-        # cinematic grade: crimson -> gold -> steel (no green)
-        '  <linearGradient id="spectrumBar" x1="0" y1="0" x2="1" y2="0">',
-        f'    <stop offset="0%" stop-color="{P("base")}"/>',
-        f'    <stop offset="12%" stop-color="{P("crim")}"/>',
-        f'    <stop offset="38%" stop-color="{P("gold")}"/>',
-        f'    <stop offset="62%" stop-color="{P("gold_hi")}"/>',
-        f'    <stop offset="85%" stop-color="{P("steel")}"/>',
-        f'    <stop offset="100%" stop-color="{P("steel_hi")}"/>',
-        "  </linearGradient>",
-        '  <linearGradient id="cuteBeam" x1="0" y1="0" x2="1" y2="0">',
-        f'    <stop offset="0%" stop-color="{P("gold_hi")}" stop-opacity="0"/>',
-        f'    <stop offset="50%" stop-color="{P("gold_hi")}" stop-opacity="0.5"/>',
-        f'    <stop offset="100%" stop-color="{P("gold_hi")}" stop-opacity="0"/>',
-        '  </linearGradient>',
-        '  <linearGradient id="gKeyline" x1="0" y1="0" x2="0" y2="1">',
-        f'    <stop offset="0" stop-color="{P("crim")}"/>',
-        f'    <stop offset="0.55" stop-color="{P("gold")}"/>',
-        f'    <stop offset="1" stop-color="{P("gold_lo")}"/>',
-        "  </linearGradient>",
-        "</defs>",
-        f'<rect width="100%" height="100%" rx="10" fill="{P("base")}" stroke="{P("border")}" stroke-width="1"/>',
-        f'<rect x="0.5" y="8.5" width="3.5" height="{height - 17}" fill="url(#gKeyline)"/>',
-        f'<path d="M1 11 a10 10 0 0 1 10-10 h{W - 22} a10 10 0 0 1 10 10 v{BAR_H - 11} h-{W - 2} z" fill="url(#barGrad)"/>',
-        f'<line x1="1" y1="{BAR_H}" x2="{W - 1}" y2="{BAR_H}" stroke="{P("hair")}" stroke-width="1"/>',
-        # film-slate trio (gold / crimson / steel) — NOT traffic lights
-        f'<circle cx="20" cy="{BAR_H / 2}" r="4" fill="{P("gold")}"/>',
-        f'<circle cx="36" cy="{BAR_H / 2}" r="4" fill="{P("crim")}"/>',
-        f'<circle cx="52" cy="{BAR_H / 2}" r="4" fill="{P("steel")}"/>',
-        f'<text x="70" y="{BAR_H / 2 + 3.5}" fill="{P("faint")}" font-family="{FONT}" font-size="10.5">~/whoami</text>',
-        f'<text x="{W / 2}" y="{BAR_H / 2 + 4.5}" fill="{P("dim")}" font-family="{FONT}" font-size="12" text-anchor="middle">{escape(TITLE)}</text>',
-        (
-            f'<circle cx="735" cy="{BAR_H / 2}" r="3.5" fill="{ACCENT}">'
-            f'<animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>'
-        ) if not static else (
-            f'<circle cx="735" cy="{BAR_H / 2}" r="3.5" fill="{ACCENT}"/>'
-        ),
-        f'<text x="746" y="{BAR_H / 2 + 4.2}" fill="{P("dim")}" font-family="{FONT}" font-size="11">status: <tspan fill="{P("text")}">active</tspan></text>',
-        f'<g font-family="{FONT}" font-size="{FS}" xml:space="preserve">',
+        open_svg(W, height, "Soumya Chakraborty: Engineering Dossier"),
+        chassis_rect(W, height, rx=6),
+        plate_header(W, "ENGINEERING DOSSIER", "PROFILE & ARCHITECTURE SPEC", h=bar_h),
     ]
 
-    div_top = BAR_H + 16
-    div_bot = round(cols_end_y)
+    # Left Zone: Identity & Featured Recognition Bay (x=22..314)
+    lx, ly, lw, lh = 22, 48, 292, height - 66
+    parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" fill="{P("surface")}" stroke="{P("rule")}" stroke-width="1"/>')
     parts.append(
-        f'<line x1="425" y1="{div_top}" x2="425" y2="{div_bot}" stroke="{P("border")}" stroke-dasharray="3 3"/>'
+        f'<text x="{lx + 16}" y="{ly + 24}" font-family="{MONO}" font-size="9.5" font-weight="600" '
+        f'letter-spacing="0.8" fill="{P("subtle")}">IDENTITY</text>'
+        f'<text x="{lx + 16}" y="{ly + 48}" font-family="{SANS}" font-size="18.5" font-weight="700" '
+        f'fill="{P("ink")}">Soumya Chakraborty</text>'
+        f'<text x="{lx + 16}" y="{ly + 68}" font-family="{SANS}" font-size="12.5" '
+        f'fill="{P("muted")}">B.Tech CSE, 3rd Year · Kolkata, IN</text>'
+        f'<text x="{lx + 16}" y="{ly + 88}" font-family="{MONO}" font-size="11" '
+        f'fill="{P("steel_hi")}">soumyachakraborty.dev</text>'
+    )
+    parts.append(f'<line x1="{lx + 16}" y1="{ly + 104}" x2="{lx + lw - 16}" y2="{ly + 104}" stroke="{P("rule")}" stroke-width="1"/>')
+
+    # Recessed featured honor sub-panel inside left column
+    fx, fy, fw, fh = lx + 12, ly + 116, lw - 24, lh - 128
+    parts.append(f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="4" fill="{P("well")}" stroke="{P("champ_lo")}" stroke-width="1"/>')
+    parts.append(
+        f'<text x="{fx + 12}" y="{fy + 20}" font-family="{MONO}" font-size="9" font-weight="700" '
+        f'letter-spacing="0.6" fill="{P("champagne")}">DEEPMIND × CLOUD &#x27;26</text>'
+        f'<text x="{fx + 12}" y="{fy + 41}" font-family="{SANS}" font-size="15" font-weight="700" '
+        f'fill="{P("champ_hi")}">Regional Finalist</text>'
+        f'<text x="{fx + 12}" y="{fy + 61}" font-family="{SANS}" font-size="12" '
+        f'fill="{P("muted")}">DrishtiNet · 10 City Buildathons</text>'
+        f'<text x="{fx + 12}" y="{fy + 80}" font-family="{MONO}" font-size="10" '
+        f'fill="{P("subtle")}">Nov 28, 2026 · Pitch Showcase</text>'
     )
 
-    y_start = BAR_H + 16 + LH * 0.75
-    y = y_start
-    step = 0
-    parts.append(
-        f'<g opacity="{op}"><text x="36.0" y="{y:.1f}" fill="{ACCENT}" font-weight="bold">soumyachk101@github</text>{anim(step)}</g>'
-    )
-    y += LH
-    step += 1
-    parts.append(
-        f'<g opacity="{op}"><text x="36.0" y="{y:.1f}" fill="{P("faint")}">-------------------</text>{anim(step)}</g>'
-    )
-    y += LH
-    step += 1
-    for k, v in LEFT_COL:
-        pad = " " * (12 - len(k))
+    # Right Zone: 2x2 Architectural Spec Grid (x=328..838)
+    gx0 = 328
+    cw = 248
+    ch = 104
+    cgap = 12
+    tiles = [
+        (
+            "LANGUAGES", P("champagne"),
+            "Rust · TypeScript · Swift",
+            "Python · Go / C++ · SQL",
+            "macOS · Linux · Windows",
+        ),
+        (
+            "RUNTIMES & SYNC", P("steel_hi"),
+            "Hydra · GPUI · Tauri v2",
+            "Loro CRDT · SQLite Local-First",
+            "Parallel Git Worktree Isolation",
+        ),
+        (
+            "ENGINEERING FOCUS", P("sage_hi"),
+            "Multi-Agent Orchestration",
+            "Deterministic Static Analysis",
+            "Attack-Path Risk & x402 Vaults",
+        ),
+        (
+            "SHIP LOG & TELEMETRY", P("bronze"),
+            "FusioniX '26 Joint Winner",
+            "17x Shipped Hackathons in 2026",
+            f"{gh_total:,} commits · {gh_streak}d streak",
+        ),
+    ]
+    for idx, (lbl, accent, l1, l2, l3) in enumerate(tiles):
+        col = idx % 2
+        row = idx // 2
+        tx = gx0 + col * (cw + cgap)
+        ty = ly + row * (ch + cgap)
+        parts.append(f'<rect x="{tx}" y="{ty}" width="{cw}" height="{ch}" rx="4" fill="{P("surface")}" stroke="{P("rule")}" stroke-width="1"/>')
         parts.append(
-            f'<g opacity="{op}"><text x="36.0" y="{y:.1f}">'
-            f'<tspan fill="{ACCENT}" font-weight="bold">{escape(k)}</tspan>'
-            f'<tspan fill="{P("dim")}">:</tspan>{pad}'
-            f'<tspan fill="{P("text")}">{escape(v)}</tspan></text>{anim(step)}</g>'
+            f'<rect x="{tx + 14}" y="{ty + 15}" width="5" height="5" rx="1" fill="{accent}"/>'
+            f'<text x="{tx + 25}" y="{ty + 21}" font-family="{MONO}" font-size="9.5" font-weight="600" '
+            f'letter-spacing="0.8" fill="{P("subtle")}">{escape(lbl)}</text>'
+            f'<text x="{tx + 14}" y="{ty + 46}" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{P("ink")}">{escape(l1)}</text>'
+            f'<text x="{tx + 14}" y="{ty + 67}" font-family="{SANS}" font-size="12.5" fill="{P("muted")}">{escape(l2)}</text>'
+            f'<text x="{tx + 14}" y="{ty + 87}" font-family="{MONO}" font-size="10.5" fill="{P("subtle")}">{escape(l3)}</text>'
         )
-        y += LH
-        step += 1
 
-    y = y_start
-    parts.append(
-        f'<g opacity="{op}"><text x="445.0" y="{y:.1f}" fill="{ACCENT}" font-weight="bold">runtime &amp; sys specs</text>{anim(step)}</g>'
-    )
-    y += LH
-    step += 1
-    parts.append(
-        f'<g opacity="{op}"><text x="445.0" y="{y:.1f}" fill="{P("faint")}">---------------------</text>{anim(step)}</g>'
-    )
-    y += LH
-    step += 1
-    for k, v in right_col:
-        pad = " " * (12 - len(k))
-        parts.append(
-            f'<g opacity="{op}"><text x="445.0" y="{y:.1f}">'
-            f'<tspan fill="{ACCENT}" font-weight="bold">{escape(k)}</tspan>'
-            f'<tspan fill="{P("dim")}">:</tspan>{pad}'
-            f'<tspan fill="{P("text")}">{escape(v)}</tspan></text>{anim(step)}</g>'
-        )
-        y += LH
-        step += 1
-
-    bar_x, bar_w = 36, W - 36 * 2
-    parts.append(
-        f'<g opacity="{op}">'
-        f'<rect x="{bar_x}" y="{feat_y}" width="{bar_w}" height="{feat_h}" rx="6" fill="{P("surface")}" stroke="{P("border")}" stroke-width="0.9"/>'
-        f'<rect x="{bar_x}" y="{feat_y + 5}" width="3" height="{feat_h - 10}" rx="1.5" fill="url(#gKeyline)"/>'
-        f'<rect x="{bar_x + 12}" y="{feat_y + 5}" width="74" height="20" rx="4" fill="#1c1218" stroke="{P("crim")}" stroke-width="0.9"/>'
-        f'<circle cx="{bar_x + 22}" cy="{feat_y + 15}" r="2.5" fill="{P("gold")}"/>'
-        f'<text x="{bar_x + 30}" y="{feat_y + 18.5}" font-family="{FONT}" font-size="10" font-weight="bold" letter-spacing="0.5" fill="{P("gold_hi")}">FINALIST</text>'
-        f'<text x="{bar_x + 98}" y="{feat_y + 19.0}" font-family="{FONT}" font-size="12.0">'
-        f'<tspan fill="{P("text")}">Google DeepMind × Google Cloud Startup Buildathon &#x2019;26</tspan>'
-        f'<tspan fill="{P("dim")}"> &#x2013; </tspan>'
-        f'<tspan fill="{P("gold_hi")}" font-weight="bold">Regional Finalist</tspan></text>'
-        f'<text x="{bar_x + bar_w - 12}" y="{feat_y + 18.5}" text-anchor="end" font-family="{FONT}" font-size="10.5" fill="{P("steel_hi")}">NOV 28, 2026</text>'
-        f'{anim(step)}</g>'
-    )
-    step += 1
-
-    orb_anim = "" if static else (
-        f'<circle cy="{bar_y + bar_h / 2:.1f}" r="4" fill="{P("gold")}">'
-        f'<animate attributeName="cx" values="{bar_x + 8};{bar_x + bar_w - 8};{bar_x + 8}" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>'
-        f'<animate attributeName="fill" values="{P("crim_hi")};{P("gold_hi")};{P("steel_hi")};{P("crim_hi")}" dur="4s" repeatCount="indefinite"/>'
-        f'<animate attributeName="r" values="3.5;5;3.5" dur="1.2s" repeatCount="indefinite"/></circle>'
-    )
-    beam_layer = f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="url(#cuteBeam)"/>' if not static else ""
-    parts.append(
-        f'<g opacity="{op}">'
-        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{P("track")}" stroke="{P("border")}" stroke-width="0.8"/>'
-        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="url(#spectrumBar)" opacity="0.9"/>'
-        f'{beam_layer}{orb_anim}{anim(step)}</g>'
-    )
-    parts.append("</g></svg>")
-
-    out_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    with open(os.path.join(out_dir, "info-card.svg"), "w", encoding="utf-8") as f:
+    parts.append(close_svg())
+    with open(os.path.join(root_dir, "info-card.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
     print(f"wrote info-card.svg ({W}x{height}, {'static' if static else 'animated'})")
 
