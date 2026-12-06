@@ -10,6 +10,8 @@
 <a href="#whoami">[&nbsp;whoami&nbsp;]</a> &middot; <a href="#projects">[&nbsp;projects&nbsp;]</a> &middot; <a href="#hackathons">[&nbsp;hackathons&nbsp;]</a> &middot; <a href="#metrics">[&nbsp;metrics&nbsp;]</a> &middot; <a href="#languages">[&nbsp;languages&nbsp;]</a> &middot; <a href="#contact">[&nbsp;contact&nbsp;]</a>
 </code>
 <br><br>
+<img src="https://soumya-leetcode.vercel.app/visitor.svg?gh_user=soumyachk101" alt="Profile views" />
+<br><br>
 
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
