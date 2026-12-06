@@ -1,16 +1,23 @@
 """Fetch public LeetCode stats for soumya-chk101. No auth needed.
 
 Queries LeetCode's public GraphQL endpoint for solved counts, ranking,
-calendar streak, and badges, and writes data/leetcode.json:
+badges, and submissionCalendar (computing streak & active days directly since
+userCalendar now requires session auth), writing data/leetcode.json:
 
     python scripts/fetch_leetcode.py
 """
 
+from datetime import datetime, timezone
 import json
 import os
 import re
 import sys
-import requests
+import urllib.request
+
+try:
+    import requests
+except ImportError:
+    requests = None
 
 USERNAME = "soumya-chk101"
 OUT = "data/leetcode.json"
@@ -23,6 +30,7 @@ query ($user: String!) {
     profile { ranking }
     submitStatsGlobal { acSubmissionNum { difficulty count } }
     badges { name displayName icon creationDate }
+    submissionCalendar
   }
   userContestRanking(username: $user) {
     rating
@@ -48,6 +56,26 @@ HEADERS = {
 }
 
 
+def post_graphql(query: str, variables: dict, timeout: int = 20) -> dict:
+    payload = {"query": query, "variables": variables}
+    if requests is not None:
+        resp = requests.post(
+            "https://leetcode.com/graphql",
+            json=payload,
+            headers=HEADERS,
+            timeout=timeout,
+        )
+        resp.raise_for_status()
+        return resp.json()
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=json.dumps(payload).encode("utf-8"),
+        headers=HEADERS,
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 def load_previous_calendar() -> dict:
     if os.path.exists(OUT):
         try:
@@ -65,16 +93,43 @@ def load_previous_calendar() -> dict:
     return {"max_streak": 0, "active_days": 0, "active_years": []}
 
 
-def fetch_calendar() -> dict | None:
+def parse_submission_calendar(raw_cal) -> dict | None:
+    if not raw_cal:
+        return None
     try:
-        resp = requests.post(
-            "https://leetcode.com/graphql",
-            json={"query": CALENDAR_QUERY, "variables": {"user": USERNAME}},
-            headers=HEADERS,
-            timeout=20,
+        mapping = json.loads(raw_cal) if isinstance(raw_cal, str) else raw_cal
+        if not isinstance(mapping, dict):
+            return None
+        active_dates = sorted(
+            {
+                datetime.fromtimestamp(int(ts), tz=timezone.utc).date()
+                for ts, cnt in mapping.items()
+                if int(cnt) > 0
+            }
         )
-        resp.raise_for_status()
-        payload = resp.json()
+        if not active_dates:
+            return None
+        max_streak = 0
+        run = 0
+        prev = None
+        for d in active_dates:
+            run = (run + 1) if (prev is not None and (d - prev).days == 1) else 1
+            if run > max_streak:
+                max_streak = run
+            prev = d
+        return {
+            "max_streak": max_streak,
+            "active_days": len(active_dates),
+            "active_years": sorted({d.year for d in active_dates}),
+        }
+    except Exception as exc:
+        print(f"warning: failed to parse submissionCalendar ({exc})")
+        return None
+
+
+def fetch_user_calendar() -> dict | None:
+    try:
+        payload = post_graphql(CALENDAR_QUERY, {"user": USERNAME}, timeout=15)
         matched = (payload.get("data") or {}).get("matchedUser")
         if matched and matched.get("userCalendar"):
             cal = matched["userCalendar"]
@@ -83,34 +138,41 @@ def fetch_calendar() -> dict | None:
                 "active_days": cal.get("totalActiveDays", 0),
                 "active_years": cal.get("activeYears", []),
             }
-        errs = [e.get("message", "") for e in payload.get("errors", [])]
-        print(f"warning: userCalendar unavailable ({'; '.join(errs) or 'null'}); preserving previous calendar stats")
-    except Exception as exc:
-        print(f"warning: userCalendar fetch failed ({exc}); preserving previous calendar stats")
+    except Exception:
+        pass
     return None
 
 
 def main() -> None:
-    resp = requests.post(
-        "https://leetcode.com/graphql",
-        json={"query": CORE_QUERY, "variables": {"user": USERNAME}},
-        headers=HEADERS,
-        timeout=30,
-    )
-    resp.raise_for_status()
-    data = resp.json().get("data", {})
-    if not data.get("matchedUser"):
+    payload = post_graphql(CORE_QUERY, {"user": USERNAME}, timeout=30)
+    data = payload.get("data", {})
+    matched = data.get("matchedUser")
+    if not matched:
         sys.exit(f"LeetCode user {USERNAME} not found in response")
 
     totals = {q["difficulty"]: q["count"] for q in data.get("allQuestionsCount", [])}
     solved = {
         s["difficulty"]: s["count"]
-        for s in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
+        for s in matched["submitStatsGlobal"]["acSubmissionNum"]
     }
     contest = data.get("userContestRanking") or {}
-    badges = data["matchedUser"].get("badges") or []
+    badges = matched.get("badges") or []
 
-    calendar = fetch_calendar() or load_previous_calendar()
+    prev_cal = load_previous_calendar()
+    sub_cal = parse_submission_calendar(matched.get("submissionCalendar"))
+    gql_cal = fetch_user_calendar()
+
+    if gql_cal:
+        calendar = gql_cal
+    elif sub_cal:
+        calendar = {
+            "max_streak": max(sub_cal["max_streak"], prev_cal.get("max_streak", 0)),
+            "active_days": sub_cal["active_days"],
+            "active_years": sorted(set(sub_cal["active_years"]) | set(prev_cal.get("active_years", []))),
+        }
+    else:
+        calendar = prev_cal
+
     for b in badges:
         m = re.search(r"(\d+)\s+Days\s+Badge", b.get("displayName", ""))
         if m and calendar.get("active_days", 0) < int(m.group(1)):
@@ -118,7 +180,7 @@ def main() -> None:
 
     out = {
         "username": USERNAME,
-        "ranking": data["matchedUser"]["profile"]["ranking"],
+        "ranking": matched["profile"]["ranking"],
         "solved": {
             "All": solved.get("All", 0),
             "Easy": solved.get("Easy", 0),
@@ -142,7 +204,11 @@ def main() -> None:
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
-    print(f"wrote {OUT}: {out['solved']['All']} solved (E:{out['solved']['Easy']} M:{out['solved']['Medium']} H:{out['solved']['Hard']}), rank #{out['ranking']:,}, streak {out['calendar']['max_streak']}")
+    print(
+        f"wrote {OUT}: {out['solved']['All']} solved (E:{out['solved']['Easy']} "
+        f"M:{out['solved']['Medium']} H:{out['solved']['Hard']}), rank #{out['ranking']:,}, "
+        f"streak {out['calendar']['max_streak']}, active {out['calendar']['active_days']}"
+    )
 
 
 if __name__ == "__main__":

@@ -57,11 +57,11 @@
 <a id="metrics"></a><a id="leetcode"></a>
 <h3>Telemetry</h3>
 
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: 454 solved, 89 Hard, 200 Medium, 165 Easy" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: 460 solved, 90 Hard, 203 Medium, 167 Easy" /></a>
 <br><br>
 <a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-badges.svg" width="860" alt="LeetCode badges: 200 Days, 100 Days, 50 Days, monthly challenges and Quest" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: 202 active days, 180 day max streak, 454 solved" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: 231 active days, 209 day max streak, 460 solved" /></a>
 <br><br>
 <a id="contributions"></a>
 <a href="https://github.com/soumyachk101"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: 12,354 contributions, 247 day current streak" /></a>
