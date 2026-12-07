@@ -19,7 +19,7 @@
 <a id="whoami"></a>
 <h3>Who Am I</h3>
 
-<img src="./info-card.svg" width="860" alt="Soumya Chakraborty engineering dossier: B.Tech CSE, Rust/TypeScript/Swift/Python, Hydra & GPUI CRDT runtimes, Google DeepMind x Google Cloud Startup Buildathon '26 Regional Finalist, 17x hackathons" />
+<img src="https://soumya-leetcode.vercel.app/info-card.svg" width="860" alt="Soumya Chakraborty engineering dossier: B.Tech CSE, Rust/TypeScript/Swift/Python, Hydra & GPUI CRDT runtimes, Google DeepMind x Google Cloud Startup Buildathon '26 Regional Finalist, 17x hackathons" />
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
@@ -59,23 +59,23 @@
 <a id="metrics"></a><a id="leetcode"></a>
 <h3>Telemetry</h3>
 
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: 460 solved, 90 Hard, 203 Medium, 167 Easy" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/card.svg" width="860" alt="LeetCode: live solved count, difficulty split, ranking and max streak" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-badges.svg" width="860" alt="LeetCode badges: 200 Days, 100 Days, 50 Days, monthly challenges and Quest" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/badges.svg" width="860" alt="LeetCode badges: 200 Days, 100 Days, 50 Days, monthly challenges and Quest" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: 231 active days, 209 day max streak, 460 solved" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/streak.svg" width="860" alt="LeetCode cadence: live active days, max streak and problems solved" /></a>
 <br><br>
 <a id="contributions"></a>
-<a href="https://github.com/soumyachk101"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: 12,354 contributions, 247 day current streak" /></a>
+<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-streak.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></a>
+<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
 
 <a id="highlights"></a>
-<img src="./highlights-card.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" />
+<img src="https://soumya-leetcode.vercel.app/highlights.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" />
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
