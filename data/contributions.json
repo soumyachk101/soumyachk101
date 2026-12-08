@@ -1,14 +1,14 @@
 {
  "username": "soumyachk101",
  "fetched": "2026-12-08",
- "total": 12754,
+ "total": 12772,
  "best_day": {
   "date": "2026-11-02",
   "level": 4,
   "count": 769
  },
- "longest_streak": 250,
- "current_streak": 250,
+ "longest_streak": 251,
+ "current_streak": 251,
  "days": [
   {
    "date": "2025-12-07",
@@ -883,12 +883,12 @@
   {
    "date": "2026-05-30",
    "level": 1,
-   "count": 39
+   "count": 37
   },
   {
    "date": "2026-05-31",
    "level": 1,
-   "count": 15
+   "count": 14
   },
   {
    "date": "2026-06-01",
@@ -1842,8 +1842,8 @@
   },
   {
    "date": "2026-12-08",
-   "level": 0,
-   "count": 0
+   "level": 1,
+   "count": 21
   }
  ]
 }

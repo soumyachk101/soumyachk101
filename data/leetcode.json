@@ -1,17 +1,17 @@
 {
  "username": "soumya-chk101",
- "ranking": 259325,
+ "ranking": 258468,
  "solved": {
-  "All": 461,
+  "All": 462,
   "Easy": 167,
-  "Medium": 204,
+  "Medium": 205,
   "Hard": 90
  },
  "totals": {
-  "All": 4137,
+  "All": 4138,
   "Easy": 979,
   "Medium": 2160,
-  "Hard": 998
+  "Hard": 999
  },
  "contest": {
   "rating": 0,
@@ -82,8 +82,8 @@
   }
  ],
  "calendar": {
-  "max_streak": 210,
-  "active_days": 232,
+  "max_streak": 211,
+  "active_days": 233,
   "active_years": [
    2026
   ]
