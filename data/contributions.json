@@ -1,14 +1,14 @@
 {
  "username": "soumyachk101",
  "fetched": "2026-12-09",
- "total": 12804,
+ "total": 12836,
  "best_day": {
   "date": "2026-11-02",
   "level": 4,
   "count": 769
  },
- "longest_streak": 251,
- "current_streak": 251,
+ "longest_streak": 252,
+ "current_streak": 252,
  "days": [
   {
    "date": "2025-12-07",
@@ -1847,8 +1847,8 @@
   },
   {
    "date": "2026-12-09",
-   "level": 0,
-   "count": 0
+   "level": 1,
+   "count": 32
   }
  ]
 }
