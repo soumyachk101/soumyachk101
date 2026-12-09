@@ -1,7 +1,7 @@
 {
  "username": "soumyachk101",
- "fetched": "2026-12-08",
- "total": 12772,
+ "fetched": "2026-12-09",
+ "total": 12804,
  "best_day": {
   "date": "2026-11-02",
   "level": 4,
@@ -1843,7 +1843,12 @@
   {
    "date": "2026-12-08",
    "level": 1,
-   "count": 21
+   "count": 53
+  },
+  {
+   "date": "2026-12-09",
+   "level": 0,
+   "count": 0
   }
  ]
 }
