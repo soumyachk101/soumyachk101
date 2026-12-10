@@ -1,105 +1,71 @@
-"""Generate the 2-Tier Editorial Honors & Ship Log plate (hackathons-card.svg).
+"""Draw the medal distinctions and the four-entry 2026 ship log.
 
-Replaces stacked bordered pill badges with an asymmetric podium for top
-distinctions (FusioniX '26 Joint Winner + DeepMind x Cloud '26 Regional Finalist)
-over a clean 2x2 architectural credentials ledger.
-
-    python scripts/make_hackathons_card.py
+[INPUT]: Uses editorial award descriptions and hackathon entries.
+[OUTPUT]: Writes hackathons-card.svg in the profile directory.
+[POS]: The profile-art workflow runs this standalone generator.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
-import os
-from html import escape
+from pathlib import Path
 
-from theme import P, MONO, SANS, open_svg, close_svg, chassis_rect, plate_header
 
-W = 860
+SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="294" viewBox="0 0 860 294" role="img" aria-label="Honors &amp; Ship Log: 2026 highlights" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title>Honors &amp; Ship Log: 2026 highlights</title>
+  <desc>Two project distinctions and four entries from the 2026 ship log.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #f3f4f6; }
+    .heading { font-size: 22px; font-weight: 650; }
+    .mono { font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace; }
+    .rank { fill: #f2ce92; font-size: 10px; font-weight: bold; letter-spacing: .65px; }
+    .award { font-size: 27px; font-weight: 650; letter-spacing: -.7px; }
+    .body { fill: #c9ced6; font-size: 13px; }
+    .meta { fill: #abb3c0; font-size: 9px; letter-spacing: .45px; }
+    .event { font-size: 14px; font-weight: 650; }
+    .detail { fill: #c9ced6; font-size: 12px; }
+  </style>
+  <rect x=".5" y=".5" width="859" height="293" rx="8" fill="#101318" stroke="#363d49"/>
+  <path d="M24 46.5H836 M24 173.5H836 M24 232.5H414 M446 232.5H836 M430 62V159 M430 187V276" fill="none" stroke="#343b46"/>
+  <text class="heading" x="24" y="33">Honors &amp; Ship Log</text>
+  <text class="mono" x="836" y="29" text-anchor="end" fill="#f3f4f6" font-size="11">SELECTED HONORS · 2026</text>
+  <g transform="translate(26 60)" aria-hidden="true">
+    <path d="m2 0 5 8 5-8m-1 0 5 8 5-8" fill="none" stroke="#a6afbb" stroke-width="1.4"/>
+    <path d="m11.5 6 6 4.5-2.3 7.1H7.8l-2.3-7.1z" fill="#f2ce92"/>
+    <path d="m11.5 9 2.7 2-.9 3.2H9.7l-.9-3.2z" fill="#504539"/>
+  </g>
+  <text class="rank mono" x="56" y="73">JOINT WINNER · FUSIONIX '26</text>
+  <text class="award" x="24" y="106">Credow</text>
+  <text class="body" x="24" y="127">On-chain corporate credit claimed via x402 payments;</text>
+  <text class="body" x="24" y="145">unspent balances earn yield in an Algorand vault.</text>
+  <text class="meta mono" x="24" y="163">ALGORAND · VERIFIED WIN</text>
+  <g transform="translate(446 60)" aria-hidden="true">
+    <path d="m2 0 5 8 5-8m-1 0 5 8 5-8" fill="none" stroke="#a6afbb" stroke-width="1.4"/>
+    <path d="m11.5 6 6 4.5-2.3 7.1H7.8l-2.3-7.1z" fill="none" stroke="#f2ce92" stroke-width="1.6"/>
+  </g>
+  <text class="rank mono" x="477" y="73">REGIONAL FINALIST · DEEPMIND × CLOUD '26</text>
+  <text class="award" x="446" y="106">DrishtiNet</text>
+  <text class="body" x="446" y="127">Selected from 10 City Buildathons to pitch an</text>
+  <text class="body" x="446" y="145">attack-path graph security engine to VC showcases.</text>
+  <text class="meta mono" x="446" y="163">NOV 28, 2026 · FINALS</text>
+  <text class="event" x="24" y="198">Innofusion 3.0</text>
+  <text class="meta mono" x="414" y="198" text-anchor="end">CYBERSECURITY</text>
+  <text class="detail" x="24" y="218">DrishtiNet graphs network attack paths by dollar impact</text>
+  <text class="event" x="446" y="198">Bharatiya Antariksh '26</text>
+  <text class="meta mono" x="836" y="198" text-anchor="end">ISRO SPACE TECH</text>
+  <text class="detail" x="446" y="218">National space technology hackathon submission &amp; verified cert</text>
+  <text class="event" x="24" y="257">AKI HACKS × Hacktoberfest '26</text>
+  <text class="meta mono" x="414" y="257" text-anchor="end">MLH · DEV</text>
+  <text class="detail" x="24" y="277">Diversion 2K27 community hackathon in Kolkata (Oct 31, 2026)</text>
+  <text class="event" x="446" y="257">Social Winter of Code</text>
+  <text class="meta mono" x="836" y="257" text-anchor="end">OPEN SOURCE + SHIP LOG</text>
+  <text class="detail" x="446" y="277">Social Winter of Code Season 7 · Citadel, HackTropica &amp; more</text>
+</svg>
+"""
 
 
 def main() -> None:
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    root_dir = os.path.dirname(script_dir)
-
-    bar_h = 34
-    height = 294
-
-    parts = [open_svg(W, height, "Honors & Ship Log: 17x Hackathons in 2026")]
-    parts.append(chassis_rect(W, height, rx=6))
-    parts.append(plate_header(W, "HONORS & SHIP LOG", "17x SHIPPED IN 2026", h=bar_h))
-
-    # Tier 1: Flagship Distinction Podium (two 398px bays side-by-side)
-    podiums = [
-        (
-            22, P("champ_lo"), P("champ_bg"), P("champagne"),
-            "JOINT WINNER  ·  FUSIONIX '26",
-            "Credow",
-            "On-chain corporate credit claimed via x402 payments; unspent balances earn yield in an Algorand vault.",
-            "ALGORAND  ·  VERIFIED WIN",
-        ),
-        (
-            440, P("garnet_lo"), P("garnet_bg"), P("garnet_hi"),
-            "REGIONAL FINALIST  ·  DEEPMIND × CLOUD '26",
-            "DrishtiNet",
-            "Selected from 10 City Buildathons to pitch an attack-path graph security engine to VC showcases.",
-            "NOV 28, 2026  ·  FINALS",
-        ),
-    ]
-    py, pw, ph = 48, 398, 114
-    for px, border_c, top_bg, acc_c, kicker, title, desc, foot in podiums:
-        parts.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="4" fill="{P("surface")}" stroke="{border_c}" stroke-width="1"/>')
-        # Subtle recessed top distinction header rule (horizontal plate accent, never left stripe)
-        parts.append(
-            f'<path d="M{px + 1} {py + 4} a3 3 0 0 1 3-3 h{pw - 8} a3 3 0 0 1 3 3 v22 h-{pw - 2} z" fill="{top_bg}"/>'
-            f'<line x1="{px + 1}" y1="{py + 26}" x2="{px + pw - 1}" y2="{py + 26}" stroke="{border_c}" stroke-width="0.8"/>'
-            f'<text x="{px + 14}" y="{py + 17.5}" font-family="{MONO}" font-size="9.2" font-weight="700" '
-            f'letter-spacing="0.6" fill="{acc_c}">{escape(kicker)}</text>'
-            f'<text x="{px + 14}" y="{py + 52}" font-family="{SANS}" font-size="18.5" font-weight="700" '
-            f'fill="{P("ink")}">{escape(title)}</text>'
-        )
-        # Clean 2-line wrap
-        words = desc.split()
-        mid = len(words) // 2 + 1
-        line1 = " ".join(words[:mid])
-        line2 = " ".join(words[mid:])
-        # Safe width check for crisp alignment (~54 chars per line)
-        if len(line1) > 56:
-            line1 = " ".join(words[:mid - 1])
-            line2 = " ".join(words[mid - 1:])
-        parts.append(
-            f'<text x="{px + 14}" y="{py + 72}" font-family="{SANS}" font-size="12" fill="{P("muted")}">{escape(line1)}</text>'
-            f'<text x="{px + 14}" y="{py + 88}" font-family="{SANS}" font-size="12" fill="{P("muted")}">{escape(line2)}</text>'
-            f'<text x="{px + pw - 14}" y="{py + 104}" text-anchor="end" font-family="{MONO}" font-size="8.8" '
-            f'letter-spacing="0.5" fill="{P("subtle")}">{escape(foot)}</text>'
-        )
-
-    # Tier 2: 2x2 Architectural Ledger (zero pill borders)
-    ledger = [
-        ("Innofusion 3.0", "CYBERSECURITY", P("garnet"), "DrishtiNet graphs network attack paths by dollar impact"),
-        ("Bharatiya Antariksh '26", "ISRO SPACE TECH", P("steel_hi"), "National space technology hackathon submission & verified cert"),
-        ("AKI HACKS × Hacktoberfest '26", "MLH · DEV", P("champagne"), "Diversion 2K27 community hackathon in Kolkata (Oct 31, 2026)"),
-        ("SWOC S7 & 17x in 2026", "OPEN SOURCE + SHIP LOG", P("sage_hi"), "Social Winter of Code Season 7 · Citadel, HackTropica & more"),
-    ]
-    ly0 = 176
-    lw = 398
-    lh = 48
-    for idx, (name, meta, pip_c, detail) in enumerate(ledger):
-        col = idx % 2
-        row = idx // 2
-        lx = 22 if col == 0 else 440
-        ly = ly0 + row * (lh + 8)
-        parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" fill="{P("well")}" stroke="{P("rule")}" stroke-width="1"/>')
-        parts.append(
-            f'<rect x="{lx + 12}" y="{ly + 13}" width="5" height="5" rx="1" fill="{pip_c}"/>'
-            f'<text x="{lx + 24}" y="{ly + 19}" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{P("ink")}">{escape(name)}</text>'
-            f'<text x="{lx + lw - 12}" y="{ly + 19}" text-anchor="end" font-family="{MONO}" font-size="8.8" '
-            f'letter-spacing="0.5" fill="{P("subtle")}">{escape(meta)}</text>'
-            f'<text x="{lx + 24}" y="{ly + 37}" font-family="{SANS}" font-size="11.5" fill="{P("muted")}">{escape(detail)}</text>'
-        )
-
-    parts.append(close_svg())
-    out_path = os.path.join(root_dir, "hackathons-card.svg")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(parts))
-    print(f"wrote hackathons-card.svg ({W}x{height})")
+    output = Path(__file__).resolve().parent.parent / "hackathons-card.svg"
+    output.write_text(SVG, encoding="utf-8")
+    print(f"wrote {output.name} (860x294)")
 
 
 if __name__ == "__main__":

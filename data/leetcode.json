@@ -1,22 +1,23 @@
 {
  "username": "soumya-chk101",
- "ranking": 260257,
+ "fetched": "2026-12-10T14:55:38.716426+00:00",
+ "ranking": 256615,
  "solved": {
-  "All": 461,
+  "All": 464,
   "Easy": 167,
-  "Medium": 204,
-  "Hard": 90
+  "Medium": 206,
+  "Hard": 91
  },
  "totals": {
-  "All": 4137,
+  "All": 4138,
   "Easy": 979,
   "Medium": 2160,
-  "Hard": 998
+  "Hard": 999
  },
  "contest": {
-  "rating": 0,
+  "rating": null,
   "top_percent": null,
-  "attended": 0,
+  "attended": null,
   "badge": ""
  },
  "badges": [
@@ -82,8 +83,8 @@
   }
  ],
  "calendar": {
-  "max_streak": 210,
-  "active_days": 232,
+  "max_streak": 213,
+  "active_days": 235,
   "active_years": [
    2026
   ]

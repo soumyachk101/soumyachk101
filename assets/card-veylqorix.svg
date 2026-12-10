@@ -1,23 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="154" viewBox="0 0 860 154" role="img" aria-label="soumyachk101/Veylqorix" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>soumyachk101/Veylqorix</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
-<defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-</defs>
-
-<rect x="0.5" y="0.5" width="859" height="153" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<text x="28" y="34" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#e0cfb4">SECURITY &amp; QUALITY GATE</text><text x="28" y="60" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f3f4f6">Veylqorix</text><text x="470" y="59" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#a1a9b8">TypeScript · Rust Engine</text>
-<text x="28" y="88" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a1a9b8">Orchestrates real security scanners, normalizes findings into</text>
-<text x="28" y="107" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a1a9b8">one schema, and enforces deterministic gate rules.</text>
-<rect x="496" y="18" width="344" height="118" rx="4" fill="#080a0d" stroke="#242936" stroke-width="1"/>
-<text x="510" y="36" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="0.6" fill="#7d8799">SECURITY NORMALIZER  //  RUST GATE</text>
-<rect x="512" y="62" width="90" height="44" rx="3" fill="#151820" stroke="#373f52" stroke-width="1"/>
-<text x="557.0" y="82.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f3f4f6">Scanners</text><text x="557.0" y="94.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#a1a9b8">multi-tool</text>
-<line x1="602" y1="84.0" x2="622" y2="84.0" stroke="#595043" stroke-width="1.3"/>
-<rect x="622" y="62" width="90" height="44" rx="3" fill="#151820" stroke="#373f52" stroke-width="1"/>
-<text x="667.0" y="82.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f3f4f6">Schema</text><text x="667.0" y="94.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#a1a9b8">normalized</text>
-<line x1="712" y1="84.0" x2="732" y2="84.0" stroke="#595043" stroke-width="1.3"/>
-<rect x="732" y="62" width="90" height="44" rx="3" fill="#191612" stroke="#595043" stroke-width="1"/>
-<text x="777.0" y="82.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#efe3cf">Rust Gate</text><text x="777.0" y="94.0" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#a1a9b8">pass / block</text>
+  <title>soumyachk101/Veylqorix</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+    .title { fill: #F2F3F5; font-size: 29px; font-weight: 700; letter-spacing: -.8px; }
+    .flagship { font-size: 38px; letter-spacing: -1.4px; }
+    .copy { fill: #C5CAD2; font-size: 14px; }
+    .mono, .index, .label, .note { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    .index { fill: #F2CE92; font-size: 10px; font-weight: 600; letter-spacing: .8px; }
+    .mono { fill: #C1C7D0; font-size: 10.5px; }
+    .label { fill: #E6E9EE; font-weight: 600; font-size: 11px; }
+    .note { fill: #A5ADBB; font-size: 10px; }
+    .wire, .hot { fill: none; stroke: #778190; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .hot { stroke: #F2CE92; }
+  </style>
+  <defs><pattern id="points" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#414955"/></pattern></defs>
+  <rect x=".5" y=".5" width="859" height="153" rx="3" fill="#101318" stroke="#343A43"/>
+  <path d="M476 0h383v153H498l-22 -22Z" fill="#0C0F13"/>
+  <path d="M476 0h383v153H498l-22 -22Z" fill="url(#points)" opacity=".6"/>
+  <path d="M476 1V131l22 22" fill="none" stroke="#353D48"/>
+  <path d="M24 22l4 -4 4 4 -4 4Z" fill="#F2CE92"/>
+  <text x="43" y="26" class="index">SECURITY &amp; QUALITY GATE</text>
+  <text x="24" y="65" class="title">Veylqorix</text>
+  <text x="450" y="64" class="mono" text-anchor="end">TypeScript · Rust Engine</text>
+  <text x="24" y="100" class="copy">Orchestrates real security scanners, normalizes findings into</text>
+  <text x="24" y="121" class="copy">one schema, and enforces deterministic gate rules.</text>
+  <text x="501" y="26" class="note" letter-spacing=".4">SECURITY NORMALIZER  //  RUST GATE</text>
+  <path class="wire" d="M579 70h59m-4 -3l4 3 -4 3m66 -3h60m-4 -3l4 3 -4 3"/>
+  <g transform="translate(553 70)" class="wire"><path d="M-17 -14h16l10 8h8m-34 6H17m-34 14h16l10 -8h8"/><circle cx="-19" cy="-14" r="2.5"/><circle cx="-19" cy="0" r="2.5"/><circle cx="-19" cy="14" r="2.5"/></g>
+  <text x="553" y="107" class="label" text-anchor="middle">Scanners</text>
+  <text x="553" y="123" class="note" text-anchor="middle">multi-tool</text>
+  <g transform="translate(669 70)" class="wire"><path d="M-20 -15h40l-14 13v12l-12 6V-2Z M-10 -10h20"/></g>
+  <text x="669" y="107" class="label" text-anchor="middle">Schema</text>
+  <text x="669" y="123" class="note" text-anchor="middle">normalized</text>
+  <g transform="translate(785 70)" class="hot"><path d="M0 -19l18 6v12q0 10 -18 20Q-18 8 -18 -1v-12Z M-8 0l6 6 11 -13"/></g>
+  <text x="785" y="107" class="label" text-anchor="middle">Rust Gate</text>
+  <text x="785" y="123" class="note" text-anchor="middle">pass / block</text>
 </svg>

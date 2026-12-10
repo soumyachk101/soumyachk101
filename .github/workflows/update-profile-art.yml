@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "data/*.json"
       - "scripts/**"
       - ".github/workflows/update-profile-art.yml"
   schedule:
@@ -35,11 +36,17 @@ jobs:
       - run: python scripts/make_hero.py
       - run: python scripts/make_hackathons_card.py
       - run: python scripts/make_highlights_card.py
+      - run: python scripts/fetch_languages.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        continue-on-error: true
       - run: python scripts/make_languages_card.py
       - run: python scripts/make_info_card.py
       - run: python scripts/make_footer_card.py
+      - run: python scripts/make_project_cards.py
+      - run: python scripts/make_badges.py
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh profile art [skip ci]"
           commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
-          file_pattern: "data/contributions.json contrib-heatmap.svg streak-card.svg hero-sc.svg languages-card.svg footer-card.svg data/leetcode.json leetcode-card.svg leetcode-badges.svg leetcode-streak.svg hackathons-card.svg highlights-card.svg info-card.svg"
+          file_pattern: "data/*.json contrib-heatmap.svg streak-card.svg hero-sc.svg languages-card.svg footer-card.svg leetcode-card.svg leetcode-badges.svg leetcode-streak.svg hackathons-card.svg highlights-card.svg info-card.svg assets/*.svg badges/*.svg"
