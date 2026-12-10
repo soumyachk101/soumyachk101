@@ -2,7 +2,7 @@
      role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer"
      text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
   <title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
-  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: 12,898 contributions in 12 months, a 253-day active streak, 464 LeetCode problems including 91 Hard, 235 active LeetCode days.</desc>
+  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: 12,904 contributions in 12 months, a 253-day active streak, 464 LeetCode problems including 91 Hard, 235 active LeetCode days.</desc>
   <defs>
     <linearGradient id="ground" x2="1" y2="0.3">
       <stop stop-color="#101318"/>
@@ -45,7 +45,7 @@
 
   <path d="M36 204H523" stroke="#414753"/>
   <g class="mono">
-    <text x="34" y="246" class="count" style="fill:#f2ce92">12,898</text>
+    <text x="34" y="246" class="count" style="fill:#f2ce92">12,904</text>
     <text x="172" y="246" class="count">253d</text>
     <text x="287" y="246" class="count">464</text>
     <text x="406" y="246" class="count">235</text>
