@@ -1,34 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="288" viewBox="0 0 860 288" role="img" aria-label="Core Language Stack: Rust, TypeScript, Swift, Python, Go / C++" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Core Language Stack: Rust, TypeScript, Swift, Python, Go / C++</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
-<defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-<clipPath id="stackClip"><rect x="28" y="56" width="804" height="10" rx="3"/></clipPath>
-</defs>
-
-<rect x="0.5" y="0.5" width="859" height="287" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M1 6.5 a5.5 5.5 0 0 1 5.5-5.5 h848 a5.5 5.5 0 0 1 5.5 5.5 v28 h-858 z" fill="url(#gBar)"/>
-<line x1="1" y1="34" x2="859" y2="34" stroke="#242936" stroke-width="1"/>
-<rect x="20" y="14.0" width="6" height="6" rx="1" fill="#e0cfb4"/>
-<text x="34" y="21.0" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f3f4f6">CORE LANGUAGE STACK</text>
-<text x="840" y="21.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5" fill="#a1a9b8">PRODUCTION DISTRIBUTION</text>
-<rect x="28" y="56" width="804" height="10" rx="3" fill="#1c212c"/>
-<g clip-path="url(#stackClip)">
-<rect x="28.0" y="56" width="287.4" height="10" fill="#c79263"/>
-<rect x="317.4" y="56" width="207.0" height="10" fill="#7c9cb8"/>
-<rect x="526.5" y="56" width="142.7" height="10" fill="#e0cfb4"/>
-<rect x="671.2" y="56" width="94.5" height="10" fill="#64a382"/>
-<rect x="767.7" y="56" width="64.3" height="10" fill="#7d8799"/>
-</g>
-<rect x="28" y="88" width="7" height="7" rx="1.5" fill="#c79263"/><text x="44" y="96" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">Rust</text><rect x="152" y="88" width="184" height="6" rx="2" fill="#1c212c"/><rect x="152" y="88" width="66.2" height="6" rx="2" fill="#c79263"/><text x="354" y="96" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#efe3cf">36%</text><text x="400" y="96" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Systems agent runtimes, Tauri v2 desktop, thread pools</text>
-<line x1="28" y1="109" x2="832" y2="109" stroke="#181c24" stroke-width="1"/>
-<rect x="28" y="120" width="7" height="7" rx="1.5" fill="#7c9cb8"/><text x="44" y="128" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">TypeScript</text><rect x="152" y="120" width="184" height="6" rx="2" fill="#1c212c"/><rect x="152" y="120" width="47.8" height="6" rx="2" fill="#7c9cb8"/><text x="354" y="128" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#efe3cf">26%</text><text x="400" y="128" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Algorand x402 contracts, React, client engines</text>
-<line x1="28" y1="141" x2="832" y2="141" stroke="#181c24" stroke-width="1"/>
-<rect x="28" y="152" width="7" height="7" rx="1.5" fill="#e0cfb4"/><text x="44" y="160" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">Swift</text><rect x="152" y="152" width="184" height="6" rx="2" fill="#1c212c"/><rect x="152" y="152" width="33.1" height="6" rx="2" fill="#e0cfb4"/><text x="354" y="160" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#efe3cf">18%</text><text x="400" y="160" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Ensembyte Hydra agent heads, macOS worktrees</text>
-<line x1="28" y1="173" x2="832" y2="173" stroke="#181c24" stroke-width="1"/>
-<rect x="28" y="184" width="7" height="7" rx="1.5" fill="#64a382"/><text x="44" y="192" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">Python</text><rect x="152" y="184" width="184" height="6" rx="2" fill="#1c212c"/><rect x="152" y="184" width="22.1" height="6" rx="2" fill="#64a382"/><text x="354" y="192" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#efe3cf">12%</text><text x="400" y="192" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">DrishtiNet attack graphs, ML pipelines, automation</text>
-<line x1="28" y1="205" x2="832" y2="205" stroke="#181c24" stroke-width="1"/>
-<rect x="28" y="216" width="7" height="7" rx="1.5" fill="#7d8799"/><text x="44" y="224" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">Go / C++</text><rect x="152" y="216" width="184" height="6" rx="2" fill="#1c212c"/><rect x="152" y="216" width="14.7" height="6" rx="2" fill="#7d8799"/><text x="354" y="224" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#efe3cf"> 8%</text><text x="400" y="224" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Low-level IPC, socket protocols, system probes</text>
-<text x="28" y="270" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7d8799">Production systems across macOS, Linux, and bare-metal devices  ·  Zero framework bloat</text>
+  <title>Core Language Stack: Rust, TypeScript, Swift, Python, Go / C++</title>
+  <desc>Each square represents one percentage point. Rust 56%, TypeScript 15%, Swift 18%, Python 11%, Go / C++ 0%.</desc>
+  <defs>
+    <pattern id="cells" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0H16V16H0Z" fill="none" stroke="#101318" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #f3f4f6; }
+  .heading { font-size: 22px; font-weight: 650; }
+  .mono { font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace; }
+  .measure { font-size: 17px; font-weight: 600; }
+  .language { font-size: 16px; font-weight: 650; }
+  .work { fill: #c9ced6; font-size: 13px; }
+  .note { fill: #abb3c0; font-size: 11px; }
+</style>
+  <rect x=".5" y=".5" width="859" height="287" rx="8" fill="#101318" stroke="#363d49"/>
+  <text class="heading" x="24" y="33">Core Language Stack</text>
+  <text class="mono note" x="836" y="29" text-anchor="end" letter-spacing=".65">SELECTED PROJECTS</text>
+  <path d="M24 46.5H836 M24 244.5H836" fill="none" stroke="#343b46"/>
+  <g transform="translate(32 67)" aria-hidden="true">
+    <rect x="0" y="0" width="160" height="16" fill="#f2ce92"/>
+<rect x="0" y="16" width="160" height="16" fill="#f2ce92"/>
+<rect x="0" y="32" width="160" height="16" fill="#f2ce92"/>
+<rect x="0" y="48" width="160" height="16" fill="#f2ce92"/>
+<rect x="0" y="64" width="160" height="16" fill="#f2ce92"/>
+<rect x="0" y="80" width="96" height="16" fill="#f2ce92"/>
+<rect x="96" y="80" width="64" height="16" fill="#d1d6df"/>
+<rect x="0" y="96" width="160" height="16" fill="#d1d6df"/>
+<rect x="0" y="112" width="16" height="16" fill="#d1d6df"/>
+<rect x="16" y="112" width="144" height="16" fill="#a5aebb"/>
+<rect x="0" y="128" width="144" height="16" fill="#a5aebb"/>
+<rect x="144" y="128" width="16" height="16" fill="#7b8798"/>
+<rect x="0" y="144" width="160" height="16" fill="#7b8798"/>
+    <rect width="160" height="160" fill="url(#cells)"/>
+    <path d="M-6 7V-6H7 M153 166h13v-13" fill="none" stroke="#939eab"/>
+  </g>
+  <path d="M222 93.5H836 M222 129.5H836 M222 165.5H836 M222 201.5H836" fill="none" stroke="#343b46"/>
+  <g>
+    <path d="M223 70h10v10h-10Z" fill="#f2ce92"/>
+    <text class="language" x="246" y="81">Rust</text>
+    <text class="measure mono" x="412" y="81" text-anchor="end" style="fill:#f2ce92">56%</text>
+    <text class="work" x="438" y="80">Systems agent runtimes, Tauri v2 desktop, thread pools</text>
+  </g>
+  <g>
+    <path d="M223 106h10v10h-10Z" fill="#d1d6df"/>
+    <text class="language" x="246" y="117">TypeScript</text>
+    <text class="measure mono" x="412" y="117" text-anchor="end">15%</text>
+    <text class="work" x="438" y="116">Algorand x402 contracts, React, client engines</text>
+  </g>
+  <g>
+    <path d="M223 142h10v10h-10Z" fill="#a5aebb"/>
+    <text class="language" x="246" y="153">Swift</text>
+    <text class="measure mono" x="412" y="153" text-anchor="end">18%</text>
+    <text class="work" x="438" y="152">Ensembyte Hydra agent heads, macOS worktrees</text>
+  </g>
+  <g>
+    <path d="M223 178h10v10h-10Z" fill="#7b8798"/>
+    <text class="language" x="246" y="189">Python</text>
+    <text class="measure mono" x="412" y="189" text-anchor="end">11%</text>
+    <text class="work" x="438" y="188">DrishtiNet attack graphs, ML pipelines, automation</text>
+  </g>
+  <g>
+    <path d="M223 214h10v10h-10Z" fill="#566273"/>
+    <text class="language" x="246" y="225">Go / C++</text>
+    <text class="measure mono" x="412" y="225" text-anchor="end">0%</text>
+    <text class="work" x="438" y="224">Low-level IPC, socket protocols, system probes</text>
+  </g>
+  <text class="mono note" x="24" y="271">Source: GitHub Linguist · Share of bytes among the listed languages in Selected Systems</text>
 </svg>

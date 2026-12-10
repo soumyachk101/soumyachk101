@@ -1,17 +1,17 @@
-"""Fetch public LeetCode stats for soumya-chk101. No auth needed.
+"""Collect the profile's public LeetCode snapshot.
 
-Queries LeetCode's public GraphQL endpoint for solved counts, ranking,
-badges, and submissionCalendar (computing streak & active days directly since
-userCalendar now requires session auth), writing data/leetcode.json:
-
-    python scripts/fetch_leetcode.py
+[INPUT]: LeetCode GraphQL supplies account statistics, badges and calendar records.
+[OUTPUT]: build_snapshot normalizes the responses. main replaces data/leetcode.json.
+[POS]: The profile workflow fetches this snapshot before generating the profile cards.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
 from datetime import datetime, timezone
 import json
+import math
 import os
-import re
-import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 import urllib.request
 
 try:
@@ -76,139 +76,131 @@ def post_graphql(query: str, variables: dict, timeout: int = 20) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def load_previous_calendar() -> dict:
-    if os.path.exists(OUT):
-        try:
-            with open(OUT, encoding="utf-8") as f:
-                prev = json.load(f)
-            cal = prev.get("calendar") or {}
-            if cal:
-                return {
-                    "max_streak": cal.get("max_streak", 0),
-                    "active_days": cal.get("active_days", 0),
-                    "active_years": cal.get("active_years", []),
-                }
-        except Exception:
-            pass
-    return {"max_streak": 0, "active_days": 0, "active_years": []}
+def count(value: object) -> int:
+    if type(value) is not int or value < 0:
+        raise ValueError("Expected a nonnegative LeetCode count")
+    return value
 
 
-def parse_submission_calendar(raw_cal) -> dict | None:
-    if not raw_cal:
+def difficulty_counts(rows: list) -> dict:
+    levels = ("Easy", "Medium", "Hard")
+    counts = {}
+    for row in rows:
+        level = row["difficulty"]
+        if level in levels:
+            if level in counts:
+                raise ValueError(f"Duplicate {level} count")
+            counts[level] = count(row["count"])
+    if counts.keys() != set(levels):
+        raise ValueError("Incomplete LeetCode difficulty counts")
+    return {"All": sum(counts.values()), **counts}
+
+
+def parse_submission_calendar(raw_calendar) -> dict:
+    records = json.loads(raw_calendar) if isinstance(raw_calendar, str) else raw_calendar
+    if not isinstance(records, dict):
+        raise ValueError("LeetCode submission calendar unavailable")
+    active = set()
+    for timestamp, submissions in records.items():
+        if not isinstance(timestamp, str) or not timestamp.isascii() or not timestamp.isdecimal():
+            raise ValueError("Invalid LeetCode calendar timestamp")
+        day = datetime.fromtimestamp(int(timestamp), tz=timezone.utc).date()
+        if count(submissions) > 0:
+            active.add(day)
+    previous = None
+    longest = run = 0
+    for day in sorted(active):
+        run = run + 1 if previous and (day - previous).days == 1 else 1
+        longest = max(run, longest)
+        previous = day
+    return {
+        "max_streak": longest,
+        "active_days": len(active),
+        "active_years": sorted({day.year for day in active}),
+    }
+
+
+def user_calendar(payload: dict | None) -> dict | None:
+    if not payload or payload.get("errors"):
         return None
     try:
-        mapping = json.loads(raw_cal) if isinstance(raw_cal, str) else raw_cal
-        if not isinstance(mapping, dict):
+        record = payload["data"]["matchedUser"]["userCalendar"]
+        streak = count(record["streak"])
+        days = count(record["totalActiveDays"])
+        years = record["activeYears"]
+        if streak > days or not isinstance(years, list):
             return None
-        active_dates = sorted(
-            {
-                datetime.fromtimestamp(int(ts), tz=timezone.utc).date()
-                for ts, cnt in mapping.items()
-                if int(cnt) > 0
-            }
-        )
-        if not active_dates:
-            return None
-        max_streak = 0
-        run = 0
-        prev = None
-        for d in active_dates:
-            run = (run + 1) if (prev is not None and (d - prev).days == 1) else 1
-            if run > max_streak:
-                max_streak = run
-            prev = d
-        return {
-            "max_streak": max_streak,
-            "active_days": len(active_dates),
-            "active_years": sorted({d.year for d in active_dates}),
-        }
-    except Exception as exc:
-        print(f"warning: failed to parse submissionCalendar ({exc})")
+        return {"max_streak": streak, "active_days": days,
+                "active_years": sorted({count(year) for year in years})}
+    except (KeyError, TypeError, ValueError):
         return None
 
 
-def fetch_user_calendar() -> dict | None:
-    try:
-        payload = post_graphql(CALENDAR_QUERY, {"user": USERNAME}, timeout=15)
-        matched = (payload.get("data") or {}).get("matchedUser")
-        if matched and matched.get("userCalendar"):
-            cal = matched["userCalendar"]
-            return {
-                "max_streak": cal.get("streak", 0),
-                "active_days": cal.get("totalActiveDays", 0),
-                "active_years": cal.get("activeYears", []),
-            }
-    except Exception:
-        pass
-    return None
+def contest_stats(record: dict | None) -> dict:
+    if record is None:
+        return {"rating": None, "top_percent": None, "attended": None, "badge": ""}
+    rating, percent = record["rating"], record["topPercentage"]
+    for value in (rating, percent):
+        if value is not None and (type(value) not in (int, float) or not math.isfinite(value) or value < 0):
+            raise ValueError("Invalid LeetCode contest score")
+    attended = record["attendedContestsCount"]
+    badge = record["badge"]
+    return {
+        "rating": round(rating) if rating is not None else None,
+        "top_percent": percent,
+        "attended": count(attended) if attended is not None else None,
+        "badge": badge["name"] if badge else "",
+    }
+
+
+def build_snapshot(payload: dict, calendar_payload: dict | None, fetched: str) -> dict:
+    calendar = user_calendar(calendar_payload)
+    errors = payload.get("errors") or []
+    if errors and (calendar is None or any(
+        error.get("path") != ["matchedUser", "submissionCalendar"] for error in errors
+    )):
+        raise ValueError("Incomplete LeetCode GraphQL response")
+    data = payload["data"]
+    matched = data["matchedUser"]
+    if not matched or matched["username"].casefold() != USERNAME.casefold():
+        raise ValueError(f"LeetCode account {USERNAME} unavailable")
+    if calendar is None:
+        calendar = parse_submission_calendar(matched.get("submissionCalendar"))
+    badges = matched["badges"]
+    if not isinstance(badges, list) or any(
+        not isinstance(badge, dict) or not (badge.get("displayName") or badge.get("name"))
+        for badge in badges
+    ):
+        raise ValueError("Incomplete LeetCode badges")
+    return {
+        "username": matched["username"],
+        "fetched": fetched,
+        "ranking": count(matched["profile"]["ranking"]),
+        "solved": difficulty_counts(matched["submitStatsGlobal"]["acSubmissionNum"]),
+        "totals": difficulty_counts(data["allQuestionsCount"]),
+        "contest": contest_stats(data["userContestRanking"]),
+        "badges": badges,
+        "calendar": calendar,
+    }
 
 
 def main() -> None:
     payload = post_graphql(CORE_QUERY, {"user": USERNAME}, timeout=30)
-    data = payload.get("data", {})
-    matched = data.get("matchedUser")
-    if not matched:
-        sys.exit(f"LeetCode user {USERNAME} not found in response")
-
-    totals = {q["difficulty"]: q["count"] for q in data.get("allQuestionsCount", [])}
-    solved = {
-        s["difficulty"]: s["count"]
-        for s in matched["submitStatsGlobal"]["acSubmissionNum"]
-    }
-    contest = data.get("userContestRanking") or {}
-    badges = matched.get("badges") or []
-
-    prev_cal = load_previous_calendar()
-    sub_cal = parse_submission_calendar(matched.get("submissionCalendar"))
-    gql_cal = fetch_user_calendar()
-
-    if gql_cal:
-        calendar = gql_cal
-    elif sub_cal:
-        calendar = {
-            "max_streak": max(sub_cal["max_streak"], prev_cal.get("max_streak", 0)),
-            "active_days": sub_cal["active_days"],
-            "active_years": sorted(set(sub_cal["active_years"]) | set(prev_cal.get("active_years", []))),
-        }
-    else:
-        calendar = prev_cal
-
-    for b in badges:
-        m = re.search(r"(\d+)\s+Days\s+Badge", b.get("displayName", ""))
-        if m and calendar.get("active_days", 0) < int(m.group(1)):
-            calendar["active_days"] = int(m.group(1))
-
-    out = {
-        "username": USERNAME,
-        "ranking": matched["profile"]["ranking"],
-        "solved": {
-            "All": solved.get("All", 0),
-            "Easy": solved.get("Easy", 0),
-            "Medium": solved.get("Medium", 0),
-            "Hard": solved.get("Hard", 0),
-        },
-        "totals": {
-            "All": totals.get("All", 3400),
-            "Easy": totals.get("Easy", 850),
-            "Medium": totals.get("Medium", 1750),
-            "Hard": totals.get("Hard", 800),
-        },
-        "contest": {
-            "rating": round(contest.get("rating") or 0),
-            "top_percent": contest.get("topPercentage"),
-            "attended": contest.get("attendedContestsCount") or 0,
-            "badge": (contest.get("badge") or {}).get("name") or "",
-        },
-        "badges": badges,
-        "calendar": calendar,
-    }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=1)
-    print(
-        f"wrote {OUT}: {out['solved']['All']} solved (E:{out['solved']['Easy']} "
-        f"M:{out['solved']['Medium']} H:{out['solved']['Hard']}), rank #{out['ranking']:,}, "
-        f"streak {out['calendar']['max_streak']}, active {out['calendar']['active_days']}"
-    )
+    try:
+        calendar_payload = post_graphql(CALENDAR_QUERY, {"user": USERNAME}, timeout=15)
+    except (OSError, ValueError):
+        calendar_payload = None
+    snapshot = build_snapshot(payload, calendar_payload, datetime.now(timezone.utc).isoformat())
+    output = Path(OUT)
+    stream = NamedTemporaryFile("w", dir=output.parent, encoding="utf-8", delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream:
+            json.dump(snapshot, stream, indent=1)
+        os.replace(temporary, output)
+    finally:
+        temporary.unlink(missing_ok=True)
+    print(f"Wrote {output}: {snapshot['solved']['All']} solved, rank #{snapshot['ranking']:,}")
 
 
 if __name__ == "__main__":

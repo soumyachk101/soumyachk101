@@ -1,27 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="LeetCode Stats: 463 solved (91 Hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>LeetCode Stats: 463 solved (91 Hard)</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="LeetCode Stats: 464 solved (91 Hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>LeetCode Stats: 464 solved (91 Hard)</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+    text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
+    .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
+    .tier { fill: #f3f4f6; font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+    .note { fill: #a1a9b8; font-size: 12px; }
+    .count { fill: #f3f4f6; font-size: 14px; font-weight: 600; }
+    
+        @media (prefers-reduced-motion: no-preference) {
+          .segment { animation: draw .65s both; }
+          .medium { animation-delay: .2s; } .hard { animation-delay: .4s; }
+        }
+        @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+        </style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-</defs>
 
-<rect x="0.5" y="0.5" width="859" height="213" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M1 6.5 a5.5 5.5 0 0 1 5.5-5.5 h848 a5.5 5.5 0 0 1 5.5 5.5 v28 h-858 z" fill="url(#gBar)"/>
-<line x1="1" y1="34" x2="859" y2="34" stroke="#242936" stroke-width="1"/>
-<rect x="20" y="14.0" width="6" height="6" rx="1" fill="#9cb8d1"/>
-<text x="34" y="21.0" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f3f4f6">LEETCODE TELEMETRY</text>
-<text x="840" y="21.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5" fill="#a1a9b8">leetcode.com/u/soumya-chk101</text>
-<circle cx="114.0" cy="124.0" r="47.0" fill="none" stroke="#242936" stroke-width="0.8"/>
-<circle cx="114.0" cy="124.0" r="56.0" fill="none" stroke="#1c212c" stroke-width="9.5"/>
-<circle cx="114.0" cy="124.0" r="56.0" fill="none" stroke="#7c9cb8" stroke-width="9.5" stroke-linecap="butt" stroke-dasharray="120.1 231.8" transform="rotate(-86.5 114.0 124.0)" stroke-dashoffset="120.1"><animate attributeName="stroke-dashoffset" from="120.1" to="0" begin="0.10s" dur="0.65s" fill="freeze"/></circle>
-<circle cx="114.0" cy="124.0" r="56.0" fill="none" stroke="#c79263" stroke-width="9.5" stroke-linecap="butt" stroke-dasharray="148.9 202.9" transform="rotate(43.3 114.0 124.0)" stroke-dashoffset="148.9"><animate attributeName="stroke-dashoffset" from="148.9" to="0" begin="0.30s" dur="0.65s" fill="freeze"/></circle>
-<circle cx="114.0" cy="124.0" r="56.0" fill="none" stroke="#c2706d" stroke-width="9.5" stroke-linecap="butt" stroke-dasharray="62.3 289.5" transform="rotate(202.7 114.0 124.0)" stroke-dashoffset="62.3"><animate attributeName="stroke-dashoffset" from="62.3" to="0" begin="0.50s" dur="0.65s" fill="freeze"/></circle>
-<g text-anchor="middle"><text x="114.0" y="128.0" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#f3f4f6">463</text><text x="114.0" y="147.0" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#a1a9b8">SOLVED</text></g>
-<rect x="216.0" y="74.0" width="7" height="7" rx="1.5" fill="#7c9cb8"/><text x="231.0" y="82.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f3f4f6">Easy</text><rect x="294.0" y="74.0" width="184.0" height="6" rx="2" fill="#1c212c"/><rect x="294.0" y="74.0" width="31.4" height="6" rx="2" fill="#7c9cb8"/><text x="526.0" y="82.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f3f4f6">167</text><text x="533.0" y="82.0" text-anchor="start" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a1a9b8">/ 979</text>
-<rect x="216.0" y="116.0" width="7" height="7" rx="1.5" fill="#c79263"/><text x="231.0" y="124.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f3f4f6">Medium</text><rect x="294.0" y="116.0" width="184.0" height="6" rx="2" fill="#1c212c"/><rect x="294.0" y="116.0" width="17.5" height="6" rx="2" fill="#c79263"/><text x="526.0" y="124.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f3f4f6">205</text><text x="533.0" y="124.0" text-anchor="start" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a1a9b8">/ 2160</text>
-<rect x="216.0" y="158.0" width="7" height="7" rx="1.5" fill="#c2706d"/><text x="231.0" y="166.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f3f4f6">Hard</text><rect x="294.0" y="158.0" width="184.0" height="6" rx="2" fill="#1c212c"/><rect x="294.0" y="158.0" width="16.8" height="6" rx="2" fill="#c2706d"/><text x="526.0" y="166.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f3f4f6">91</text><text x="533.0" y="166.0" text-anchor="start" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a1a9b8">/ 999</text>
-<line x1="614.0" y1="52" x2="614.0" y2="192" stroke="#242936" stroke-width="1"/>
-<text x="636.0" y="94" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="34" font-weight="700" fill="#efe3cf">212</text><text x="636.0" y="114" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5" fill="#a1a9b8">DAY MAX STREAK</text>
-<rect x="636.0" y="130" width="123" height="24" rx="3" fill="#191612" stroke="#595043" stroke-width="1"/><text x="697.5" y="146" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#efe3cf">200 Days Badge</text><text x="636.0" y="180" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#a1a9b8">Rank #257,606  ·  234 active days</text>
+    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
+    <linearGradient id="well" x2="1" y2="0"><stop stop-color="#191d27"/><stop offset="1" stop-color="#12151c"/></linearGradient>
+    <clipPath id="plot"><rect x="40" y="151" width="200" height="14" rx="2"/></clipPath>
+    </defs>
+
+<rect x=".5" y=".5" width="859" height="213" rx="6" fill="url(#plate)" stroke="#373f52"/>
+<path d="M1 38.5H859" stroke="#242936"/>
+<path d="M21 26V16h3v10zm5 0V12h3v14zm5 0v-7h3v7z" fill="#9cb8d1"/>
+<text x="44" y="24" class="label" style="fill:#f3f4f6">LEETCODE TELEMETRY</text>
+<text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/soumya-chk101</text>
+<path d="M19 56H244L259 71V195H19Z" fill="url(#well)" stroke="#373f52"/>
+<text x="39" y="75" class="label">SOLVED</text>
+<text x="36" y="136" font-size="58" font-weight="700" letter-spacing="-3.5" fill="#f3f4f6">464</text>
+<g clip-path="url(#plot)" fill="none" stroke-width="14">
+<path d="M40 158h200" stroke="#242936"/>
+<path class="segment easy" pathLength="100" stroke-dasharray="100 100" d="M40.00 158h71.98" stroke="#7c9cb8"/>
+<path class="segment medium" pathLength="100" stroke-dasharray="100 100" d="M111.98 158h88.79" stroke="#c79263"/>
+<path class="segment hard" pathLength="100" stroke-dasharray="100 100" d="M200.78 158h39.22" stroke="#c2706d"/>
+<path d="M111.98 151v14 M200.78 151v14" stroke="#12151c" stroke-width="2"/>
+</g>
+<path d="M40.5 171v6m50-6v3m50-3v6m50-6v3m49-3v6" stroke="#7d8799"/>
+<path d="M280.5 96.5H588m-307.5 49H588" stroke="#242936"/>
+<text x="281" y="72" class="tier">Easy</text>
+<text x="585" y="72" text-anchor="end" class="count">167<tspan class="note"> / 979</tspan></text>
+<path d="M281 83.5H585" stroke="#242936" stroke-width="5"/>
+<path d="M281 83.5h51.86" stroke="#7c9cb8" stroke-width="5"/>
+<text x="281" y="121" class="tier">Medium</text>
+<text x="585" y="121" text-anchor="end" class="count">206<tspan class="note"> / 2160</tspan></text>
+<path d="M281 132.5H585" stroke="#242936" stroke-width="5"/>
+<path d="M281 132.5h28.99" stroke="#c79263" stroke-width="5"/>
+<text x="281" y="170" class="tier">Hard</text>
+<text x="585" y="170" text-anchor="end" class="count">91<tspan class="note"> / 999</tspan></text>
+<path d="M281 181.5H585" stroke="#242936" stroke-width="5"/>
+<path d="M281 181.5h27.69" stroke="#c2706d" stroke-width="5"/>
+<path d="M611.5 56V195" stroke="#373f52"/>
+<text x="636" y="73" class="label">DAY MAX STREAK</text>
+<text x="633" y="115" font-size="44" font-weight="600" letter-spacing="-2" fill="#efe3cf">213</text>
+<g stroke="#e0cfb4" stroke-linejoin="round">
+<path d="M640 137l-1 8 5-3 4 3 1-8" fill="#25221e"/>
+<path d="M644 126l6 3v6l-6 4-6-4v-6z" fill="#595043"/>
+<path d="m641 132 2 2 4-4" fill="none" stroke-width="1.3"/>
+</g>
+<g><title>200 Days Badge</title><text x="659" y="139" font-size="12" fill="#e0cfb4">200 Days Badge</text></g>
+<path d="M635 152.5h201" stroke="#242936"/>
+<text x="636" y="172" class="note">Rank #256,615</text>
+<text x="636" y="189" class="note">235 active days</text>
 </svg>

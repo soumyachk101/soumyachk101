@@ -1,0 +1,74 @@
+{
+  "repositories": {
+    "soumyachk101/Ensembyte": {
+      "Rust": 21954507,
+      "Swift": 8123223,
+      "Python": 323703,
+      "TypeScript": 307433,
+      "JavaScript": 177461,
+      "Shell": 67650,
+      "HTML": 63081,
+      "C": 30967,
+      "PowerShell": 28174,
+      "Objective-C": 14668,
+      "Metal": 2506,
+      "GLSL": 1906,
+      "Luau": 1839,
+      "Mermaid": 1386
+    },
+    "soumyachk101/Veylqorix": {
+      "TypeScript": 501837,
+      "Rust": 196217,
+      "HTML": 175027,
+      "CSS": 7135,
+      "JavaScript": 1545
+    },
+    "soumyachk101/VERCODE": {
+      "TypeScript": 1167222,
+      "HTML": 1024723,
+      "JavaScript": 45001,
+      "CSS": 21996,
+      "Shell": 14241,
+      "Makefile": 10860,
+      "Python": 5929
+    },
+    "soumyachk101/Credow": {
+      "TypeScript": 544084,
+      "HTML": 99563,
+      "PLpgSQL": 11396,
+      "CSS": 5221,
+      "Python": 2730
+    },
+    "soumyachk101/DrishtiNet": {
+      "Python": 4630390,
+      "TypeScript": 4319679,
+      "Rust": 2554082,
+      "JavaScript": 930145,
+      "CSS": 911623,
+      "Shell": 43396,
+      "PowerShell": 21103,
+      "Batchfile": 16064,
+      "Objective-C": 7342,
+      "HTML": 3611,
+      "Makefile": 2924,
+      "Dockerfile": 1461
+    }
+  },
+  "total_bytes": 48375051,
+  "core_bytes": 44631036,
+  "group_bytes": {
+    "Rust": 24704806,
+    "TypeScript": 6840255,
+    "Swift": 8123223,
+    "Python": 4962752,
+    "Go / C++": 0
+  },
+  "percentages": {
+    "Rust": 56,
+    "TypeScript": 15,
+    "Swift": 18,
+    "Python": 11,
+    "Go / C++": 0
+  },
+  "fetched": "2026-12-10T14:55:28+00:00"
+}

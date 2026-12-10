@@ -1,6 +1,5 @@
-<!-- Anodized Graphite, Titanium & Champagne/Nordic-Pine architectural profile.
-     Every visual card is a self-hosted SVG built by scripts/ (theme.py as the
-     single source of truth) and refreshed hourly by .github/workflows/update-profile-art.yml. -->
+<!-- The profile art workflow refreshes the local telemetry cards hourly.
+     The visitor badge uses the soumya-leetcode service. -->
 
 <div align="center">
 
@@ -19,7 +18,7 @@
 <a id="whoami"></a>
 <h3>Who Am I</h3>
 
-<img src="https://soumya-leetcode.vercel.app/info-card.svg" width="860" alt="Soumya Chakraborty engineering dossier: B.Tech CSE, Rust/TypeScript/Swift/Python, Hydra & GPUI CRDT runtimes, Google DeepMind x Google Cloud Startup Buildathon '26 Regional Finalist, 17x hackathons" />
+<img src="./info-card.svg" width="860" alt="Soumya Chakraborty's engineering profile, languages, projects and hackathon achievements" />
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
@@ -44,7 +43,9 @@
 <a id="hackathons"></a>
 <h3>Honors &amp; Ship Log</h3>
 
-<img src="./hackathons-card.svg" width="860" alt="Honors & Ship Log: FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26, SWOC Season 7, 17x shipped in 2026" />
+<p>Reached the 17-hackathon milestone in 2026.</p>
+
+<img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" />
 <br><br>
 <a href="https://ensembyte.vercel.app"><img src="./badges/ensembyte.svg" alt="Ensembyte live app" /></a>&nbsp;<a href="https://veylqorix.vercel.app"><img src="./badges/veylqorix.svg" alt="Veylqorix live app" /></a>&nbsp;<a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a><br><a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>&nbsp;<a href="./ISRO_Hackathon_Certificate.png"><img src="./badges/isro-cert.svg" alt="ISRO Bharatiya Antariksh Hackathon certificate" /></a>&nbsp;<a href="./Hacktoberfest_Certificate.png"><img src="./badges/hacktoberfest-cert.svg" alt="AKI HACKS x Hacktoberfest '26 participation certificate" /></a>&nbsp;<a href="./SWOC_Season_7_Badge.png"><img src="./badges/swoc-cert.svg" alt="Social Winter of Code Season 7 Contributor badge" /></a>
 <br><br>
@@ -59,23 +60,23 @@
 <a id="metrics"></a><a id="leetcode"></a>
 <h3>Telemetry</h3>
 
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/card.svg" width="860" alt="LeetCode: live solved count, difficulty split, ranking and max streak" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/badges.svg" width="860" alt="LeetCode badges: 200 Days, 100 Days, 50 Days, monthly challenges and Quest" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/streak.svg" width="860" alt="LeetCode cadence: live active days, max streak and problems solved" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></a>
 <br><br>
 <a id="contributions"></a>
-<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-streak.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
+<a href="https://github.com/soumyachk101"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></a>
+<a href="https://github.com/soumyachk101"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
 
 <a id="highlights"></a>
-<img src="https://soumya-leetcode.vercel.app/highlights.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" />
+<img src="./highlights-card.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" />
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />

@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
-"""Render GitHub Contribution Matrix & Weekly Velocity SVG from data/contributions.json.
+"""Render the GitHub contribution matrix and weekly velocity chart.
 
-Calibrated Nordic Pine intensity scale driven by real daily count percentiles
-(avoiding flat-color distortion on high-spike accounts), paired with a
-power-scaled Weekly Velocity curve with full header clearance.
+[INPUT]: data/contributions.json supplies the dated contribution series and summaries.
+[OUTPUT]: build_svg returns SVG text. main writes contrib-heatmap.svg.
+[POS]: Profile artwork renderer using the shared SVG theme.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
 from pathlib import Path
+from statistics import median
 from xml.sax.saxutils import escape
 
-from theme import (
-    MONO,
-    P,
-    chassis_rect,
-    close_svg,
-    corner_ticks,
-    open_svg,
-    plate_header,
-)
+from theme import MONO, P, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "contributions.json"
@@ -28,7 +22,7 @@ OUT_PATH = ROOT / "contrib-heatmap.svg"
 
 W, H = 860, 358
 LEVEL_COLORS = (
-    "#151821",  # tier 0: 0 commits
+    "#151821",  # tier 0: 0 contributions
     "#1d332a",  # tier 1: quiet active day
     "#2b5040",  # tier 2: steady daily shipping
     "#3e765c",  # tier 3: high-output sprint
@@ -45,10 +39,13 @@ def load_data() -> dict:
 
 
 def percentile_tiers(days: list[dict]) -> list[int]:
-    """Map daily commit counts to 0..4 visual tiers without losing baseline nuance."""
+    """Map daily contribution counts to 0..4 visual tiers without losing baseline nuance."""
     nz = sorted(int(d.get("count", 0)) for d in days if int(d.get("count", 0)) > 0)
     if len(nz) < 12:
-        return [max(0, min(4, int(d.get("level", 0)))) for d in days]
+        return [
+            max(0, min(4, int(d.get("level", int(d.get("count", 0)) > 0))))
+            for d in days
+        ]
     t2 = nz[int(len(nz) * 0.30)]
     t3 = nz[int(len(nz) * 0.65)]
     t4 = nz[int(len(nz) * 0.90)]
@@ -69,119 +66,94 @@ def percentile_tiers(days: list[dict]) -> list[int]:
 
 
 def build_svg(data: dict) -> str:
-    days = data.get("days", [])
+    days = sorted(data.get("days") or [], key=lambda d: d["date"])
     total = int(data.get("total", sum(int(d.get("count", 0)) for d in days)))
-    best = data.get("best_day") or {}
-    best_date = str(best.get("date", ""))
+    best = data.get("best_day") or max(days, key=lambda d: int(d.get("count", 0)), default={})
     best_count = int(best.get("count", 0))
+    best_date = str(best.get("date") or "") if best_count else ""
     cur_streak = int(data.get("current_streak", 0))
-    fetched = str(data.get("fetched", ""))
+    fetched = str(data.get("fetched") or "—")
     active_days = sum(1 for d in days if int(d.get("count", 0)) > 0)
-    mean_day = total / max(1, len(days))
+    mean_day = f"{total / len(days):.1f}" if days else "—"
 
+    cols = 0
     if days:
         first_dt = dt.date.fromisoformat(days[0]["date"])
         last_dt = dt.date.fromisoformat(days[-1]["date"])
-    else:
-        last_dt = dt.date.today()
-        first_dt = last_dt - dt.timedelta(days=364)
-
-    grid_start = first_dt - dt.timedelta(days=(first_dt.weekday() + 1) % 7)
-    cols = ((last_dt - grid_start).days // 7) + 1
+        grid_start = first_dt - dt.timedelta(days=(first_dt.weekday() + 1) % 7)
+        cols = (last_dt - grid_start).days // 7 + 1
 
     day_tiers = percentile_tiers(days)
     weekly_totals = [0] * cols
     week_month_label: dict[int, str] = {}
-    prev_month = None
-    cells: list[tuple[int, int, int, int, str]] = []
+    cells: list[tuple[int, int, int, str]] = []
 
     for d, tier in zip(days, day_tiers):
         cur = dt.date.fromisoformat(d["date"])
         col = (cur - grid_start).days // 7
         row = (cur.weekday() + 1) % 7
-        if 0 <= col < cols:
-            cnt = int(d.get("count", 0))
-            weekly_totals[col] += cnt
-            cells.append((col, row, tier, cnt, d["date"]))
-            if row == 0 and cur.month != prev_month and cur.day <= 14:
-                week_month_label[col] = MONTH_NAMES[cur.month - 1]
-                prev_month = cur.month
-            elif prev_month is None and col == 0:
-                prev_month = cur.month
+        weekly_totals[col] += int(d.get("count", 0))
+        cells.append((col, row, tier, d["date"]))
 
-    best_week = max(range(cols), key=lambda i: weekly_totals[i]) if cols else 0
-    max_week_val = max(weekly_totals) if weekly_totals else 1
-    med_week = sorted(weekly_totals)[len(weekly_totals) // 2] if weekly_totals else 0
+    prev_month = None
+    for col in range(cols):
+        week_date = max(first_dt, grid_start + dt.timedelta(weeks=col))
+        if col == 0 or week_date.month != prev_month:
+            week_month_label[col] = MONTH_NAMES[week_date.month - 1]
+        prev_month = week_date.month
 
+    max_week_val = max(weekly_totals, default=0)
+    week_summary = (
+        f"MEDIAN {median(weekly_totals):,g}/WK · PEAK {max_week_val:,}"
+        if weekly_totals else "No weekly data"
+    )
     vel_def = (
         '  <linearGradient id="velFill" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0%" stop-color="{P("sage")}" stop-opacity="0.30"/>'
-        f'<stop offset="100%" stop-color="{P("sage")}" stop-opacity="0.02"/>'
+        f'<stop stop-color="{P("sage_hi")}" stop-opacity=".38"/>'
+        f'<stop offset="1" stop-color="{P("sage")}" stop-opacity=".04"/>'
         "</linearGradient>\n"
     )
-    parts: list[str] = [
+    parts = [
         open_svg(W, H, title=f"GitHub Contribution Matrix: {total:,} contributions", extra_defs=vel_def),
-        chassis_rect(W, H, rx=6),
-        plate_header(
-            W,
-            "GITHUB CONTRIBUTION MATRIX",
-            f"{total:,} COMMITS  //  {cols} WEEKS",
-            accent=P("sage"),
-        ),
-        corner_ticks(W, H),
+        f'<rect x=".5" y=".5" width="859" height="357" rx="6" fill="{P("chassis")}" stroke="{P("rule_hi")}"/>',
+        f'<path d="M1 6a5 5 0 0 1 5-5h848a5 5 0 0 1 5 5v92H1Z" fill="{P("surface")}"/>',
+        f"""<g font-family="'SF Mono', Menlo, Consolas, monospace" fill="{P("muted")}">
+  <g fill="{P("sage_hi")}" transform="translate(23 15)">
+    <rect width="4" height="4" x="0" y="8"/><rect width="4" height="8" x="6" y="4"/><rect width="4" height="12" x="12"/>
+  </g>
+  <text x="49" y="26" font-size="13" fill="{P("ink")}" font-weight="600">GitHub contribution matrix</text>
+  <text x="838" y="25" text-anchor="end" font-size="10" letter-spacing=".7">{cols} WEEKS</text>
+  <text x="22" y="47" font-size="9.5" letter-spacing=".8">ANNUAL CONTRIBUTIONS</text>
+  <text x="20" y="85" font-size="36" letter-spacing="-2" font-weight="700" fill="{P("ink")}">{total:,}</text>
+  <text x="166" y="81" font-size="10">{len(days)}d window</text>
+  <path d="M287 45v40m191-40v40m183-40v40" fill="none" stroke="{P("rule_hi")}"/>
+  <text x="305" y="52" font-size="9.5" letter-spacing=".8">PEAK OUTPUT</text>
+  <text x="304" y="80" font-size="22" fill="{P("sage_hi")}">{best_count:,}</text>
+  <text x="354" y="80" font-size="10">{escape(best_date)}</text>
+  <text x="497" y="52" font-size="9.5" letter-spacing=".8">CURRENT STREAK</text>
+  <text x="496" y="80" font-size="22" fill="{P("ink")}">{cur_streak}d</text>
+  <text x="558" y="80" font-size="9">continuous daily</text>
+  <text x="680" y="52" font-size="9.5" letter-spacing=".8">DAILY MEAN</text>
+  <text x="679" y="80" font-size="22" fill="{P("ink")}">{mean_day}</text>
+  <text x="740" y="80" font-size="9.5">{active_days} active days</text>
+  <path d="M1 98.5h858" stroke="{P("rule_hi")}"/>
+  <text x="22" y="120" font-size="10" letter-spacing=".7" fill="{P("ink")}">WEEKLY VELOCITY</text>
+  <text x="140" y="120" font-size="9.5">SQRT SCALE</text>
+  <text x="838" y="120" font-size="10" text-anchor="end">{week_summary}</text>
+</g>""",
     ]
 
-    # 1. Recessed 4-cell KPI ledger
-    lx, ly, lw, lh = 22, 46, W - 44, 54
-    parts.append(
-        f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" '
-        f'fill="{P("well")}" stroke="{P("rule")}" stroke-width="1"/>'
-    )
-    kpis = [
-        ("ANNUAL COMMITS", f"{total:,}", P("ink"), f"{len(days)}d window"),
-        ("PEAK OUTPUT", f"{best_count:,}", P("champ_hi"), best_date if best_date else "single day"),
-        ("CURRENT STREAK", f"{cur_streak}d", P("sage_hi"), "continuous daily"),
-        ("DAILY MEAN", f"{mean_day:.1f}", P("steel_hi"), f"{active_days} active days"),
-    ]
-    cell_w = lw / 4
-    for idx, (label, val, col_hex, sub) in enumerate(kpis):
-        cx = lx + idx * cell_w
-        if idx > 0:
-            parts.append(
-                f'<line x1="{cx:.1f}" y1="{ly + 9}" x2="{cx:.1f}" y2="{ly + lh - 9}" '
-                f'stroke="{P("rule")}" stroke-width="1"/>'
-            )
-        tx = cx + 16
-        parts.append(
-            f'<text x="{tx:.1f}" y="{ly + 18}" font-family="{MONO}" font-size="8.5" '
-            f'letter-spacing="1.0" fill="{P("subtle")}">{label}</text>'
-            f'<text x="{tx:.1f}" y="{ly + 41}" font-family="{MONO}" font-size="18" '
-            f'font-weight="700" fill="{col_hex}">{escape(val)}</text>'
-            f'<text x="{cx + cell_w - 14:.1f}" y="{ly + 40}" text-anchor="end" '
-            f'font-family="{MONO}" font-size="8.5" fill="{P("muted")}">{escape(sub)}</text>'
-        )
-
-    # 2. Separated Weekly Velocity Sparkline (clear 16px headroom below label row)
     gx = 48.0
     gw = W - 22 - gx
     step = gw / max(1, cols)
-    sq = min(11.6, step - 3.0)
+    sq = min(11.6, step * 0.8)
     grid_y = 204.0
     row_step = 15.2
 
-    label_y = 120.0
     vel_top = 136.0
     vel_bot = 178.0
     vel_h = vel_bot - vel_top
 
-    parts.append(
-        f'<text x="22" y="{label_y:.0f}" font-family="{MONO}" font-size="8.5" '
-        f'letter-spacing="1.0" fill="{P("subtle")}">WEEKLY VELOCITY  ·  SQRT SCALE</text>'
-    )
-    parts.append(
-        f'<text x="{W - 22}" y="{label_y:.0f}" text-anchor="end" font-family="{MONO}" '
-        f'font-size="8.5" fill="{P("champagne")}">MEDIAN {med_week}/WK  ·  PEAK {weekly_totals[best_week]:,}</text>'
-    )
     parts.append(
         f'<line x1="{gx:.1f}" y1="{vel_top:.1f}" x2="{gx + gw:.1f}" y2="{vel_top:.1f}" '
         f'stroke="{P("rule")}" stroke-opacity="0.55" stroke-dasharray="2 4" stroke-width="0.8"/>'
@@ -208,38 +180,48 @@ def build_svg(data: dict) -> str:
         )
         parts.append(f'<path d="{area_d}" fill="url(#velFill)"/>')
         parts.append(
-            f'<path d="{line_d}" fill="none" stroke="{P("sage_hi")}" stroke-width="1.5" '
+            f'<path d="{line_d}" fill="none" stroke="{P("sage_hi")}" stroke-width="2" '
             f'stroke-linejoin="round" stroke-linecap="round"/>'
         )
-        pk_x, pk_y = pts[best_week]
+    if max_week_val:
+        pk_x, pk_y = pts[weekly_totals.index(max_week_val)]
         parts.append(
-            f'<circle cx="{pk_x:.1f}" cy="{pk_y:.1f}" r="3.4" '
-            f'fill="{P("champ_hi")}" stroke="{P("chassis")}" stroke-width="1.4"/>'
+            f'<path d="M{pk_x:.1f} {pk_y + 5:g}V{vel_bot:g}" fill="none" '
+            f'stroke="{P("sage_hi")}" stroke-opacity=".55" stroke-dasharray="2 3"/>'
+            f'<path d="m{pk_x:.1f} {pk_y - 5:g} 5 5-5 5-5-5Z" fill="#b6ddc9" '
+            f'stroke="{P("chassis")}" stroke-width="1.4"/>'
+        )
+    elif not days:
+        parts.append(
+            f'<text x="443" y="254" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="12" fill="{P("muted")}">No contribution data</text>'
         )
 
-    # 3. Month labels & Weekday axis
+    last_label_x = gx - 24
     for c, mlabel in week_month_label.items():
-        mx = gx + c * step
+        mx = min(gx + c * step, W - 40)
+        if mx - last_label_x < 24:
+            continue
+        last_label_x = mx
         parts.append(
             f'<text x="{mx:.1f}" y="{grid_y - 7:.1f}" font-family="{MONO}" '
-            f'font-size="8.8" fill="{P("muted")}">{mlabel}</text>'
+            f'font-size="9.5" fill="{P("muted")}">{mlabel}</text>'
         )
 
     for row_idx, dlabel in ((1, "M"), (3, "W"), (5, "F")):
         dy = grid_y + row_idx * row_step + sq * 0.78
         parts.append(
-            f'<text x="22" y="{dy:.1f}" font-family="{MONO}" font-size="8.8" '
-            f'fill="{P("subtle")}">{dlabel}</text>'
+            f'<text x="22" y="{dy:.1f}" font-family="{MONO}" font-size="9.5" '
+            f'fill="{P("muted")}">{dlabel}</text>'
         )
 
-    # 4. Heatmap Matrix Cells
-    for col, row, lvl, _cnt, dstr in cells:
+    for col, row, lvl, dstr in cells:
         cx = gx + col * step
         cy = grid_y + row * row_step
         fill = LEVEL_COLORS[lvl]
         is_best = dstr == best_date and best_date != ""
         if is_best:
-            stroke = P("champ_hi")
+            stroke = "#b6ddc9"
             sw = "1.3"
         elif lvl == 0:
             stroke = P("rule")
@@ -250,15 +232,14 @@ def build_svg(data: dict) -> str:
         stroke_attr = f' stroke="{stroke}" stroke-width="{sw}"' if stroke != "none" else ""
         parts.append(
             f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{sq:.1f}" height="{sq:.1f}" '
-            f'rx="2.2" fill="{fill}"{stroke_attr}/>'
+            f'rx="1.4" fill="{fill}"{stroke_attr}/>'
         )
 
-    # 5. Bottom Calibration Legend
     foot_y = H - 18
     parts.append(f'<line x1="22" y1="{H - 37}" x2="{W - 22}" y2="{H - 37}" stroke="{P("rule")}" stroke-width="1"/>')
     parts.append(
         f'<text x="22" y="{foot_y}" font-family="{MONO}" font-size="9" '
-        f'fill="{P("subtle")}">SYNCED {escape(fetched)}  //  {active_days}/{len(days)} DAYS ACTIVE  //  PERCENTILE SCALE</text>'
+        f'fill="{P("muted")}">SYNCED {escape(fetched)}  //  {active_days}/{len(days)} DAYS ACTIVE  //  PERCENTILE SCALE</text>'
     )
 
     sw_size = 10
@@ -266,12 +247,12 @@ def build_svg(data: dict) -> str:
     rx_end = W - 22
     parts.append(
         f'<text x="{rx_end}" y="{foot_y}" text-anchor="end" font-family="{MONO}" '
-        f'font-size="8.8" fill="{P("subtle")}">MORE</text>'
+        f'font-size="9.5" fill="{P("muted")}">MORE</text>'
     )
     sw_start = rx_end - 36 - len(LEVEL_COLORS) * (sw_size + sw_gap)
     parts.append(
         f'<text x="{sw_start - 8}" y="{foot_y}" text-anchor="end" font-family="{MONO}" '
-        f'font-size="8.8" fill="{P("subtle")}">LESS</text>'
+        f'font-size="9.5" fill="{P("muted")}">LESS</text>'
     )
     for i, hex_c in enumerate(LEVEL_COLORS):
         sx = sw_start + i * (sw_size + sw_gap)

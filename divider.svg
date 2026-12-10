@@ -1,17 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="18" viewBox="0 0 860 18"
-     role="img" aria-label="section divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="18" viewBox="0 0 860 18" role="img" aria-label="section divider">
+  <!-- [INPUT]: Section width and the profile's graphite and champagne colors.
+       [OUTPUT]: A decorative separator for README.md.
+       [POS]: Hand-drawn artwork independent of the profile generators.
+       [PROTOCOL]: Update this header on change, then check AGENTS.md -->
   <title>Calibrated section divider</title>
-  <defs>
-    <linearGradient id="gRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#242936" stop-opacity="0"/>
-      <stop offset="0.14" stop-color="#373f52"/>
-      <stop offset="0.86" stop-color="#373f52"/>
-      <stop offset="1" stop-color="#242936" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <line x1="0" y1="9" x2="860" y2="9" stroke="url(#gRule)" stroke-width="1"/>
-  <g transform="translate(430 9)">
-    <rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#0c0e12" stroke="#e0cfb4" stroke-width="1"/>
-    <circle r="1.4" fill="#e0cfb4"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M8 9H407M453 9H852" stroke="#7d8799" stroke-opacity=".64"/>
+    <path d="M408 9H415L423 3H437L445 9H452M415 9L423 15H437L445 9" stroke="#727986"/>
+    <path d="M414 9H427L432 5H437" stroke="#f2ce92" stroke-width="1.6"/>
+    <circle cx="430" cy="9" r="2.3" fill="#f2ce92" stroke="#514a40"/>
   </g>
 </svg>

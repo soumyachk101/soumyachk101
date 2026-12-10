@@ -1,207 +1,169 @@
-"""Generate the Anodized Graphite & Champagne Hero Plate (hero-sc.svg).
+"""Generate the profile hero with python scripts/make_hero.py.
 
-Asymmetric 2-zone composition:
-  - Left: Display identity, systems thesis, and a 4-column live telemetry strip
-    populated from data/contributions.json & data/leetcode.json.
-  - Right: Hand-crafted geometric interlocking SC monogram inside a calibrated
-    360-degree optical bezel.
-
-    python scripts/make_hero.py
+[INPUT]: Read GitHub and LeetCode snapshots from data/. STATIC=1 disables motion.
+[OUTPUT]: Write hero-sc.svg at the profile root.
+[POS]: Combine profile metrics with the stacked graphite SC artwork.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
 import json
-import math
 import os
-from html import escape
-
-from theme import P, SANS, MONO, open_svg, close_svg, chassis_rect
-
-W = 860
-H = 308
+from pathlib import Path
+from string import Template
 
 
-def load_metrics(root_dir: str) -> tuple[str, str, str]:
-    gh_total, gh_streak = "12,354", "247d"
-    contrib_path = os.path.join(root_dir, "data", "contributions.json")
-    if os.path.exists(contrib_path):
-        try:
-            with open(contrib_path, encoding="utf-8") as f:
-                gh = json.load(f)
-            if gh.get("total"):
-                gh_total = f"{gh['total']:,}"
-            streak = gh.get("current_streak") or gh.get("longest_streak")
-            if streak:
-                gh_streak = f"{streak}d"
-        except Exception:
-            pass
+HERO = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308"
+     role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer"
+     text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
+  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: $summary</desc>
+  <defs>
+    <linearGradient id="ground" x2="1" y2="0.3">
+      <stop stop-color="#101318"/>
+      <stop offset="0.62" stop-color="#12151c"/>
+      <stop offset="1" stop-color="#1e232c"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2="1" y2="1">
+      <stop stop-color="#525863"/>
+      <stop offset="0.5" stop-color="#343943"/>
+      <stop offset="1" stop-color="#252a32"/>
+    </linearGradient>
+    <pattern id="field" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#a1a9b8" opacity="0.23"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+      .caption { fill: #b7beca; font-size: 10.5px; letter-spacing: 0.6px; }
+      .count { fill: #f3f4f6; font-size: 27px; font-weight: 600; }
+$entrance_style    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
+  <path d="M635 1H854Q859 1 859 6V302Q859 307 854 307H501Z" fill="url(#field)"/>
+  <path d="M635 1L501 307" fill="none" stroke="#373f52" opacity="0.65"/>
 
-    lc_solved, lc_hard = 454, 89
-    lc_path = os.path.join(root_dir, "data", "leetcode.json")
-    if os.path.exists(lc_path):
-        try:
-            with open(lc_path, encoding="utf-8") as f:
-                lc = json.load(f)
-            solved = lc.get("solved", {})
-            if solved.get("All"):
-                lc_solved = solved["All"]
-            if solved.get("Hard"):
-                lc_hard = solved["Hard"]
-        except Exception:
-            pass
+  <g transform="translate(34 32)" fill="none" stroke="#f2ce92" stroke-width="1.6">
+    <path d="M0 3H6L10 -1H16M6 3L10 7H16"/>
+    <path d="M15 -3H19V1H15ZM15 5H19V9H15Z" fill="#f2ce92" stroke="none"/>
+  </g>
+  <text x="65" y="39" class="mono caption">KOLKATA, IN · UTC+5:30</text>
+  <text class="identity" x="34" y="111" fill="#f3f4f6" font-size="49" font-weight="700" letter-spacing="-2.3">Soumya Chakraborty</text>
+  <text x="36" y="149" fill="#c8cdd5" font-size="15.5">
+    <tspan x="36">Systems engineer building multi-agent runtimes,</tspan>
+    <tspan x="36" dy="23">deterministic PR analyzers, and attack-path security graphs.</tspan>
+  </text>
 
-    return gh_total, gh_streak, f"{lc_solved} ({lc_hard} Hard)"
+  <path d="M36 204H523" stroke="#414753"/>
+  <g class="mono">
+    <text x="34" y="246" class="count" style="fill:#f2ce92">$total</text>
+    <text x="172" y="246" class="count">$streak</text>
+    <text x="287" y="246" class="count">$solved</text>
+    <text x="406" y="246" class="count">$active_days</text>
+    <g class="caption">
+      <text x="36" y="271">12M CONTRIBUTIONS</text>
+      <text x="173" y="271">$streak_label</text>
+      <text x="288" y="271">LC · $hard Hard</text>
+      <text x="407" y="271">LC ACTIVE DAYS</text>
+    </g>
+  </g>
+  <g aria-hidden="true" stroke-linejoin="round">
+    <path d="M580 191L703 133L830 191V200L706 259L580 201Z" fill="#11151b" stroke="#3f4651"/>
+    <path d="M580 191L704 132L830 191L706 250Z" fill="#212630" stroke="#69717e"/>
+    <path d="M594 187L706 240L815 188M608 178L721 231M625 170L737 224M641 163L753 216"
+          fill="none" stroke="#373e4b"/>
+    <path d="M580 163L704 104L830 163V173L706 232L580 173Z" fill="#13171e" stroke="#454c57"/>
+    <path d="M580 163L704 104L830 163L706 222Z" fill="#303640" stroke="#737a86"/>
+    <path d="M612 162L644 147L677 163L704 151L738 167L772 151M677 163V177L705 190L735 176"
+          fill="none" stroke="#99a1ae" stroke-width="1.5"/>
+    <path d="M580 135L704 76L830 135V145L706 204L580 145Z" fill="#1c2129" stroke="#68707b"/>
+    <path d="M580 135L704 76L830 135L706 194Z" fill="url(#silicon)" stroke="#b3b6b9"/>
+    <g fill="none" stroke="#838996" stroke-width="1.25">
+      <path d="M591 135L623 120H638L654 112M608 143L630 133H651L662 127M660 162L677 154H700L716 146"/>
+      <path d="M717 101L733 109H746L766 119M753 141L773 132H791"/>
+    </g>
+    <path d="M610 140L637 153L667 139L690 150L714 139M690 150V158L710 168H729L738 172M690 150L691 138L670 128"
+          fill="none" stroke="#f2ce92" stroke-width="2.2"/>
+    <g fill="#f2ce92">
+      <ellipse cx="611" cy="140" rx="4" ry="2.3"/>
+      <ellipse cx="738" cy="172" rx="4" ry="2.3"/>
+      <ellipse cx="670" cy="128" rx="4" ry="2.3"/>
+    </g>
+    <path d="M659 115L704 94L751 116V128L706 149L659 127Z" fill="#171b23" stroke="#9198a2"/>
+    <path d="M659 115L704 94L751 116L706 137Z" fill="#2a2f38" stroke="#d1c8ba"/>
+    <g transform="matrix(.82 .39 -.68 .33 705 115)" fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M-2 -18L-20 -18L-26 -12L-26 -3L-20 2L-4 2L-4 14L-10 20L-26 20" stroke="#f3f4f6"/>
+      <path d="M26 -13L20 -19L4 -19L-2 -13L-2 13L4 19L20 19L26 13" stroke="#f2ce92"/>
+    </g>
+  </g>
+  <g class="mono" text-anchor="end">
+    <text x="826" y="39" class="caption" style="fill:#f2ce92">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
+    <text x="826" y="284" class="caption">SC-26  //  SYSTEMS &amp; AI</text>
+  </g>
+</svg>
+""")
 
 
-def build_reticle(cx: float, cy: float, static: bool) -> list[str]:
-    """Build precision degree reticle and geometric interlocking SC mark."""
-    out: list[str] = []
+ENTRANCE_STYLE = """      @media (prefers-reduced-motion: no-preference) {
+        .identity { animation: settle .45s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes settle { from { transform: translateY(4px); } to { transform: none; } }
+      }
+"""
 
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="94" fill="none" stroke="{P("rule")}" stroke-width="1"/>')
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="{P("rule")}" stroke-width="0.8"/>')
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="{P("well")}" stroke="{P("rule_hi")}" stroke-width="0.9"/>')
 
-    # Optical axis hairlines inside central lens aperture
-    out.append(
-        f'<line x1="{cx - 46}" y1="{cy}" x2="{cx - 34}" y2="{cy}" stroke="{P("rule")}" stroke-width="0.8"/>'
-        f'<line x1="{cx + 34}" y1="{cy}" x2="{cx + 46}" y2="{cy}" stroke="{P("rule")}" stroke-width="0.8"/>'
-        f'<line x1="{cx}" y1="{cy - 46}" x2="{cx}" y2="{cy - 34}" stroke="{P("rule")}" stroke-width="0.8"/>'
-        f'<line x1="{cx}" y1="{cy + 34}" x2="{cx}" y2="{cy + 46}" stroke="{P("rule")}" stroke-width="0.8"/>'
-    )
+def read_snapshot(path: Path) -> dict:
+    try:
+        with path.open(encoding="utf-8") as stream:
+            snapshot = json.load(stream)
+    except (OSError, ValueError):
+        return {}
+    return snapshot if isinstance(snapshot, dict) else {}
 
-    for deg in range(0, 360, 10):
-        rad = math.radians(deg)
-        is_cardinal = deg % 90 == 0
-        is_major = deg % 30 == 0
-        r1 = 75.0 if is_cardinal else (79.0 if is_major else 82.0)
-        r2 = 88.0 if is_cardinal else 86.0
-        x1 = cx + r1 * math.cos(rad)
-        y1 = cy + r1 * math.sin(rad)
-        x2 = cx + r2 * math.cos(rad)
-        y2 = cy + r2 * math.sin(rad)
-        col = P("champagne") if is_cardinal else (P("subtle") if is_major else P("rule_hi"))
-        sw = "1.4" if is_cardinal else "0.9"
-        out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{sw}"/>')
 
-    arc_anim = (
-        f'<animateTransform attributeName="transform" type="rotate" '
-        f'from="0 {cx} {cy}" to="360 {cx} {cy}" dur="48s" repeatCount="indefinite"/>'
-        if not static
-        else ""
-    )
-    circ_outer = 2 * math.pi * 94.0
-    seg = circ_outer * 0.14
-    gap = circ_outer * 0.36
-    out.append(
-        f'<circle cx="{cx}" cy="{cy}" r="94" fill="none" stroke="{P("champ_lo")}" '
-        f'stroke-width="1.5" stroke-dasharray="{seg:.1f} {gap:.1f}" stroke-linecap="round">'
-        f"{arc_anim}</circle>"
-    )
-
-    out.append(f'<g transform="translate({cx},{cy})">')
-    # 'S' in satin alabaster
-    out.append(
-        f'<path d="M-2 -18 L-20 -18 L-26 -12 L-26 -3 L-20 2 L-4 2 L-4 14 L-10 20 L-26 20" '
-        f'fill="none" stroke="{P("ink")}" stroke-width="4.0" stroke-linecap="square" stroke-linejoin="miter"/>'
-    )
-    # 'C' in warm champagne platinum
-    out.append(
-        f'<path d="M26 -13 L20 -19 L4 -19 L-2 -13 L-2 13 L4 19 L20 19 L26 13" '
-        f'fill="none" stroke="{P("champagne")}" stroke-width="4.0" stroke-linecap="square" stroke-linejoin="miter"/>'
-    )
-    out.append(f'<circle cx="0" cy="0" r="1.8" fill="{P("champ_hi")}"/>')
-    out.append("</g>")
-    return out
+def count(data: dict, key: str) -> int | None:
+    value = data.get(key)
+    return value if type(value) is int and value >= 0 else None
 
 
 def main() -> None:
-    static = os.environ.get("STATIC") == "1"
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    root_dir = os.path.dirname(script_dir)
-    gh_total, gh_streak, lc_summary = load_metrics(root_dir)
+    root = Path(__file__).resolve().parent.parent
+    github = read_snapshot(root / "data" / "contributions.json")
+    leetcode = read_snapshot(root / "data" / "leetcode.json")
+    solved_counts = leetcode.get("solved") or {}
 
-    extra_css = (
-        ".fade-in{animation:fi .45s cubic-bezier(0.22,1,0.36,1) both;}"
-        "@keyframes fi{from{transform:translateY(4px)}to{transform:none}}"
-    )
-    parts = [open_svg(W, H, "Soumya Chakraborty: Systems & AI Engineer", "" if static else extra_css)]
-    parts.append(chassis_rect(W, H, rx=6))
+    total = count(github, "total")
+    streak = count(github, "current_streak")
+    streak_kind = "active"
+    if streak is None and count(github, "longest_streak") is not None:
+        streak = count(github, "longest_streak")
+        streak_kind = "longest"
+    solved = count(solved_counts, "All") if isinstance(solved_counts, dict) else None
+    hard = count(solved_counts, "Hard") if isinstance(solved_counts, dict) else None
+    calendar = leetcode.get("calendar")
+    active_days = count(calendar, "active_days") if isinstance(calendar, dict) else None
 
-    # Top anodized instrument header
-    parts.append(f'<path d="M1 6.5 a5.5 5.5 0 0 1 5.5-5.5 h{W - 13} a5.5 5.5 0 0 1 5.5 5.5 v27.5 h-{W - 2} z" fill="url(#gBar)"/>')
-    parts.append(f'<line x1="1" y1="34" x2="{W - 1}" y2="34" stroke="{P("rule")}" stroke-width="1"/>')
-    parts.append(f'<rect x="24" y="14" width="6" height="6" rx="1" fill="{P("champagne")}"/>')
-    parts.append(
-        f'<text x="38" y="21" font-family="{MONO}" font-size="11" letter-spacing="0.6" fill="{P("muted")}">'
-        f'<tspan fill="{P("ink")}" font-weight="600">SOUMYA CHAKRABORTY</tspan>  /  KOLKATA, IN · UTC+5:30</text>'
-    )
-    parts.append(
-        f'<text x="{W - 24}" y="21" text-anchor="end" font-family="{MONO}" font-size="10.5" '
-        f'letter-spacing="0.6" fill="{P("sage_hi")}">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>'
-    )
-
-    # Left editorial typography & thesis zone (pure typography hierarchy, zero spacer bar)
-    lx = 36
-    parts.append(
-        f'<g class="fade-in">'
-        f'<text x="{lx}" y="100" font-family="{SANS}" font-size="40" font-weight="700" '
-        f'letter-spacing="-1.0" fill="{P("ink")}">Soumya Chakraborty</text>'
-        f'<text x="{lx}" y="136" font-family="{SANS}" font-size="14.5" fill="{P("muted")}">'
-        f'Systems engineer building multi-agent runtimes, deterministic PR</text>'
-        f'<text x="{lx}" y="158" font-family="{SANS}" font-size="14.5" fill="{P("muted")}">'
-        f'analyzers, and attack-path security graphs.</text>'
-        f'</g>'
-    )
-
-    # Left bottom: 4-cell engraved telemetry ledger
-    tx, ty, tw, th = 36, 196, 504, 86
-    parts.append(
-        f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="4" '
-        f'fill="{P("well")}" stroke="{P("rule")}" stroke-width="1"/>'
-    )
-    stats = [
-        (gh_total, "COMMITS (12M)", P("ink")),
-        (gh_streak, "ACTIVE STREAK", P("sage_hi")),
-        (lc_summary.split(" ")[0], f"LC · {lc_summary.split('(')[1].rstrip(')')}", P("steel_hi")),
-        ("17x", "HACKATHONS · '26", P("champ_hi")),
+    summary = [
+        f"{total:,} contributions in 12 months" if total is not None else "contribution count unavailable",
+        f"a {streak}-day {streak_kind} streak" if streak is not None else "active streak unavailable",
+        f"{solved} LeetCode problems" if solved is not None else "LeetCode total unavailable",
     ]
-    col_w = tw / len(stats)
-    for i, (val, lbl, col) in enumerate(stats):
-        cx_cell = tx + i * col_w + 16
-        if i > 0:
-            sx = tx + i * col_w
-            parts.append(f'<line x1="{sx:.0f}" y1="{ty + 14}" x2="{sx:.0f}" y2="{ty + th - 14}" stroke="{P("rule")}" stroke-width="1"/>')
-        parts.append(
-            f'<text x="{cx_cell:.0f}" y="{ty + 41}" font-family="{MONO}" font-size="22" font-weight="700" fill="{col}">{escape(val)}</text>'
-            f'<text x="{cx_cell:.0f}" y="{ty + 63}" font-family="{MONO}" font-size="9.5" letter-spacing="0.5" fill="{P("muted")}">{escape(lbl)}</text>'
-        )
+    if hard is not None:
+        summary[-1] += f" including {hard} Hard"
+    else:
+        summary[-1] += " (Hard count unavailable)"
 
-    # Right Zone: Recessed Instrument Well with Precision SC Reticle
-    wx, wy, ww, wh = 568, 52, 260, 230
-    parts.append(
-        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="4" '
-        f'fill="{P("well")}" stroke="{P("rule")}" stroke-width="1"/>'
+    summary.append(f"{active_days} active LeetCode days" if active_days is not None else "active days unavailable")
+    svg = HERO.substitute(
+        summary=", ".join(summary) + ".",
+        total=f"{total:,}" if total is not None else "—",
+        streak=f"{streak}d" if streak is not None else "—",
+        streak_label=f"{streak_kind.upper()} STREAK",
+        solved=solved if solved is not None else "—",
+        hard=hard if hard is not None else "—",
+        active_days=active_days if active_days is not None else "—",
+        entrance_style="" if os.environ.get("STATIC") == "1" else ENTRANCE_STYLE,
     )
-    L = 6
-    for x0, y0, dx, dy in [
-        (wx + 8, wy + 8, L, L),
-        (wx + ww - 8, wy + 8, -L, L),
-        (wx + 8, wy + wh - 8, L, -L),
-        (wx + ww - 8, wy + wh - 8, -L, -L),
-    ]:
-        parts.append(f'<path d="M{x0 + dx} {y0} L{x0} {y0} L{x0} {y0 + dy}" fill="none" stroke="{P("rule_hi")}" stroke-width="1"/>')
-
-    parts.extend(build_reticle(wx + ww / 2, wy + wh / 2 - 4, static))
-    parts.append(
-        f'<text x="{wx + ww / 2}" y="{wy + wh - 11}" text-anchor="middle" '
-        f'font-family="{MONO}" font-size="9.5" letter-spacing="1.2" fill="{P("subtle")}">'
-        f'SC-26  //  SYSTEMS &amp; AI</text>'
-    )
-
-    parts.append(close_svg())
-    out_path = os.path.join(root_dir, "hero-sc.svg")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(parts))
-    print(f"wrote hero-sc.svg ({W}x{H})")
+    (root / "hero-sc.svg").write_text(svg, encoding="utf-8")
+    print("wrote hero-sc.svg (860x308)")
 
 
 if __name__ == "__main__":

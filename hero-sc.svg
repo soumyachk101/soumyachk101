@@ -1,76 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308" role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}.fade-in{animation:fi .45s cubic-bezier(0.22,1,0.36,1) both;}@keyframes fi{from{transform:translateY(4px)}to{transform:none}}</style>
-<defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308"
+     role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer"
+     text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
+  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: 12,898 contributions in 12 months, a 253-day active streak, 464 LeetCode problems including 91 Hard, 235 active LeetCode days.</desc>
+  <defs>
+    <linearGradient id="ground" x2="1" y2="0.3">
+      <stop stop-color="#101318"/>
+      <stop offset="0.62" stop-color="#12151c"/>
+      <stop offset="1" stop-color="#1e232c"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2="1" y2="1">
+      <stop stop-color="#525863"/>
+      <stop offset="0.5" stop-color="#343943"/>
+      <stop offset="1" stop-color="#252a32"/>
+    </linearGradient>
+    <pattern id="field" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#a1a9b8" opacity="0.23"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+      .caption { fill: #b7beca; font-size: 10.5px; letter-spacing: 0.6px; }
+      .count { fill: #f3f4f6; font-size: 27px; font-weight: 600; }
+      @media (prefers-reduced-motion: no-preference) {
+        .identity { animation: settle .45s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes settle { from { transform: translateY(4px); } to { transform: none; } }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
+  <path d="M635 1H854Q859 1 859 6V302Q859 307 854 307H501Z" fill="url(#field)"/>
+  <path d="M635 1L501 307" fill="none" stroke="#373f52" opacity="0.65"/>
 
-<rect x="0.5" y="0.5" width="859" height="307" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M1 6.5 a5.5 5.5 0 0 1 5.5-5.5 h847 a5.5 5.5 0 0 1 5.5 5.5 v27.5 h-858 z" fill="url(#gBar)"/>
-<line x1="1" y1="34" x2="859" y2="34" stroke="#242936" stroke-width="1"/>
-<rect x="24" y="14" width="6" height="6" rx="1" fill="#e0cfb4"/>
-<text x="38" y="21" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="0.6" fill="#a1a9b8"><tspan fill="#f3f4f6" font-weight="600">SOUMYA CHAKRABORTY</tspan>  /  KOLKATA, IN · UTC+5:30</text>
-<text x="836" y="21" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.6" fill="#80bd9c">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
-<g class="fade-in"><text x="36" y="100" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.0" fill="#f3f4f6">Soumya Chakraborty</text><text x="36" y="136" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" fill="#a1a9b8">Systems engineer building multi-agent runtimes, deterministic PR</text><text x="36" y="158" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" fill="#a1a9b8">analyzers, and attack-path security graphs.</text></g>
-<rect x="36" y="196" width="504" height="86" rx="4" fill="#080a0d" stroke="#242936" stroke-width="1"/>
-<text x="52" y="237" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#f3f4f6">12,854</text><text x="52" y="259" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#a1a9b8">COMMITS (12M)</text>
-<line x1="162" y1="210" x2="162" y2="268" stroke="#242936" stroke-width="1"/>
-<text x="178" y="237" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#80bd9c">253d</text><text x="178" y="259" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#a1a9b8">ACTIVE STREAK</text>
-<line x1="288" y1="210" x2="288" y2="268" stroke="#242936" stroke-width="1"/>
-<text x="304" y="237" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#9cb8d1">463</text><text x="304" y="259" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#a1a9b8">LC · 91 Hard</text>
-<line x1="414" y1="210" x2="414" y2="268" stroke="#242936" stroke-width="1"/>
-<text x="430" y="237" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#efe3cf">17x</text><text x="430" y="259" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#a1a9b8">HACKATHONS · &#x27;26</text>
-<rect x="568" y="52" width="260" height="230" rx="4" fill="#080a0d" stroke="#242936" stroke-width="1"/>
-<path d="M582 60 L576 60 L576 66" fill="none" stroke="#373f52" stroke-width="1"/>
-<path d="M814 60 L820 60 L820 66" fill="none" stroke="#373f52" stroke-width="1"/>
-<path d="M582 274 L576 274 L576 268" fill="none" stroke="#373f52" stroke-width="1"/>
-<path d="M814 274 L820 274 L820 268" fill="none" stroke="#373f52" stroke-width="1"/>
-<circle cx="698.0" cy="163.0" r="94" fill="none" stroke="#242936" stroke-width="1"/>
-<circle cx="698.0" cy="163.0" r="74" fill="none" stroke="#242936" stroke-width="0.8"/>
-<circle cx="698.0" cy="163.0" r="58" fill="#080a0d" stroke="#373f52" stroke-width="0.9"/>
-<line x1="652.0" y1="163.0" x2="664.0" y2="163.0" stroke="#242936" stroke-width="0.8"/><line x1="732.0" y1="163.0" x2="744.0" y2="163.0" stroke="#242936" stroke-width="0.8"/><line x1="698.0" y1="117.0" x2="698.0" y2="129.0" stroke="#242936" stroke-width="0.8"/><line x1="698.0" y1="197.0" x2="698.0" y2="209.0" stroke="#242936" stroke-width="0.8"/>
-<line x1="773.0" y1="163.0" x2="786.0" y2="163.0" stroke="#e0cfb4" stroke-width="1.4"/>
-<line x1="778.8" y1="177.2" x2="782.7" y2="177.9" stroke="#373f52" stroke-width="0.9"/>
-<line x1="775.1" y1="191.0" x2="778.8" y2="192.4" stroke="#373f52" stroke-width="0.9"/>
-<line x1="766.4" y1="202.5" x2="772.5" y2="206.0" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="760.8" y1="215.7" x2="763.9" y2="218.3" stroke="#373f52" stroke-width="0.9"/>
-<line x1="750.7" y1="225.8" x2="753.3" y2="228.9" stroke="#373f52" stroke-width="0.9"/>
-<line x1="737.5" y1="231.4" x2="741.0" y2="237.5" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="726.0" y1="240.1" x2="727.4" y2="243.8" stroke="#373f52" stroke-width="0.9"/>
-<line x1="712.2" y1="243.8" x2="712.9" y2="247.7" stroke="#373f52" stroke-width="0.9"/>
-<line x1="698.0" y1="238.0" x2="698.0" y2="251.0" stroke="#e0cfb4" stroke-width="1.4"/>
-<line x1="683.8" y1="243.8" x2="683.1" y2="247.7" stroke="#373f52" stroke-width="0.9"/>
-<line x1="670.0" y1="240.1" x2="668.6" y2="243.8" stroke="#373f52" stroke-width="0.9"/>
-<line x1="658.5" y1="231.4" x2="655.0" y2="237.5" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="645.3" y1="225.8" x2="642.7" y2="228.9" stroke="#373f52" stroke-width="0.9"/>
-<line x1="635.2" y1="215.7" x2="632.1" y2="218.3" stroke="#373f52" stroke-width="0.9"/>
-<line x1="629.6" y1="202.5" x2="623.5" y2="206.0" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="620.9" y1="191.0" x2="617.2" y2="192.4" stroke="#373f52" stroke-width="0.9"/>
-<line x1="617.2" y1="177.2" x2="613.3" y2="177.9" stroke="#373f52" stroke-width="0.9"/>
-<line x1="623.0" y1="163.0" x2="610.0" y2="163.0" stroke="#e0cfb4" stroke-width="1.4"/>
-<line x1="617.2" y1="148.8" x2="613.3" y2="148.1" stroke="#373f52" stroke-width="0.9"/>
-<line x1="620.9" y1="135.0" x2="617.2" y2="133.6" stroke="#373f52" stroke-width="0.9"/>
-<line x1="629.6" y1="123.5" x2="623.5" y2="120.0" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="635.2" y1="110.3" x2="632.1" y2="107.7" stroke="#373f52" stroke-width="0.9"/>
-<line x1="645.3" y1="100.2" x2="642.7" y2="97.1" stroke="#373f52" stroke-width="0.9"/>
-<line x1="658.5" y1="94.6" x2="655.0" y2="88.5" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="670.0" y1="85.9" x2="668.6" y2="82.2" stroke="#373f52" stroke-width="0.9"/>
-<line x1="683.8" y1="82.2" x2="683.1" y2="78.3" stroke="#373f52" stroke-width="0.9"/>
-<line x1="698.0" y1="88.0" x2="698.0" y2="75.0" stroke="#e0cfb4" stroke-width="1.4"/>
-<line x1="712.2" y1="82.2" x2="712.9" y2="78.3" stroke="#373f52" stroke-width="0.9"/>
-<line x1="726.0" y1="85.9" x2="727.4" y2="82.2" stroke="#373f52" stroke-width="0.9"/>
-<line x1="737.5" y1="94.6" x2="741.0" y2="88.5" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="750.7" y1="100.2" x2="753.3" y2="97.1" stroke="#373f52" stroke-width="0.9"/>
-<line x1="760.8" y1="110.3" x2="763.9" y2="107.7" stroke="#373f52" stroke-width="0.9"/>
-<line x1="766.4" y1="123.5" x2="772.5" y2="120.0" stroke="#7d8799" stroke-width="0.9"/>
-<line x1="775.1" y1="135.0" x2="778.8" y2="133.6" stroke="#373f52" stroke-width="0.9"/>
-<line x1="778.8" y1="148.8" x2="782.7" y2="148.1" stroke="#373f52" stroke-width="0.9"/>
-<circle cx="698.0" cy="163.0" r="94" fill="none" stroke="#595043" stroke-width="1.5" stroke-dasharray="82.7 212.6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 698.0 163.0" to="360 698.0 163.0" dur="48s" repeatCount="indefinite"/></circle>
-<g transform="translate(698.0,163.0)">
-<path d="M-2 -18 L-20 -18 L-26 -12 L-26 -3 L-20 2 L-4 2 L-4 14 L-10 20 L-26 20" fill="none" stroke="#f3f4f6" stroke-width="4.0" stroke-linecap="square" stroke-linejoin="miter"/>
-<path d="M26 -13 L20 -19 L4 -19 L-2 -13 L-2 13 L4 19 L20 19 L26 13" fill="none" stroke="#e0cfb4" stroke-width="4.0" stroke-linecap="square" stroke-linejoin="miter"/>
-<circle cx="0" cy="0" r="1.8" fill="#efe3cf"/>
-</g>
-<text x="698.0" y="271" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7d8799">SC-26  //  SYSTEMS &amp; AI</text>
+  <g transform="translate(34 32)" fill="none" stroke="#f2ce92" stroke-width="1.6">
+    <path d="M0 3H6L10 -1H16M6 3L10 7H16"/>
+    <path d="M15 -3H19V1H15ZM15 5H19V9H15Z" fill="#f2ce92" stroke="none"/>
+  </g>
+  <text x="65" y="39" class="mono caption">KOLKATA, IN · UTC+5:30</text>
+  <text class="identity" x="34" y="111" fill="#f3f4f6" font-size="49" font-weight="700" letter-spacing="-2.3">Soumya Chakraborty</text>
+  <text x="36" y="149" fill="#c8cdd5" font-size="15.5">
+    <tspan x="36">Systems engineer building multi-agent runtimes,</tspan>
+    <tspan x="36" dy="23">deterministic PR analyzers, and attack-path security graphs.</tspan>
+  </text>
+
+  <path d="M36 204H523" stroke="#414753"/>
+  <g class="mono">
+    <text x="34" y="246" class="count" style="fill:#f2ce92">12,898</text>
+    <text x="172" y="246" class="count">253d</text>
+    <text x="287" y="246" class="count">464</text>
+    <text x="406" y="246" class="count">235</text>
+    <g class="caption">
+      <text x="36" y="271">12M CONTRIBUTIONS</text>
+      <text x="173" y="271">ACTIVE STREAK</text>
+      <text x="288" y="271">LC · 91 Hard</text>
+      <text x="407" y="271">LC ACTIVE DAYS</text>
+    </g>
+  </g>
+  <g aria-hidden="true" stroke-linejoin="round">
+    <path d="M580 191L703 133L830 191V200L706 259L580 201Z" fill="#11151b" stroke="#3f4651"/>
+    <path d="M580 191L704 132L830 191L706 250Z" fill="#212630" stroke="#69717e"/>
+    <path d="M594 187L706 240L815 188M608 178L721 231M625 170L737 224M641 163L753 216"
+          fill="none" stroke="#373e4b"/>
+    <path d="M580 163L704 104L830 163V173L706 232L580 173Z" fill="#13171e" stroke="#454c57"/>
+    <path d="M580 163L704 104L830 163L706 222Z" fill="#303640" stroke="#737a86"/>
+    <path d="M612 162L644 147L677 163L704 151L738 167L772 151M677 163V177L705 190L735 176"
+          fill="none" stroke="#99a1ae" stroke-width="1.5"/>
+    <path d="M580 135L704 76L830 135V145L706 204L580 145Z" fill="#1c2129" stroke="#68707b"/>
+    <path d="M580 135L704 76L830 135L706 194Z" fill="url(#silicon)" stroke="#b3b6b9"/>
+    <g fill="none" stroke="#838996" stroke-width="1.25">
+      <path d="M591 135L623 120H638L654 112M608 143L630 133H651L662 127M660 162L677 154H700L716 146"/>
+      <path d="M717 101L733 109H746L766 119M753 141L773 132H791"/>
+    </g>
+    <path d="M610 140L637 153L667 139L690 150L714 139M690 150V158L710 168H729L738 172M690 150L691 138L670 128"
+          fill="none" stroke="#f2ce92" stroke-width="2.2"/>
+    <g fill="#f2ce92">
+      <ellipse cx="611" cy="140" rx="4" ry="2.3"/>
+      <ellipse cx="738" cy="172" rx="4" ry="2.3"/>
+      <ellipse cx="670" cy="128" rx="4" ry="2.3"/>
+    </g>
+    <path d="M659 115L704 94L751 116V128L706 149L659 127Z" fill="#171b23" stroke="#9198a2"/>
+    <path d="M659 115L704 94L751 116L706 137Z" fill="#2a2f38" stroke="#d1c8ba"/>
+    <g transform="matrix(.82 .39 -.68 .33 705 115)" fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M-2 -18L-20 -18L-26 -12L-26 -3L-20 2L-4 2L-4 14L-10 20L-26 20" stroke="#f3f4f6"/>
+      <path d="M26 -13L20 -19L4 -19L-2 -13L-2 13L4 19L20 19L26 13" stroke="#f2ce92"/>
+    </g>
+  </g>
+  <g class="mono" text-anchor="end">
+    <text x="826" y="39" class="caption" style="fill:#f2ce92">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
+    <text x="826" y="284" class="caption">SC-26  //  SYSTEMS &amp; AI</text>
+  </g>
 </svg>

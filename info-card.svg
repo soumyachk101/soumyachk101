@@ -1,28 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" role="img" aria-label="Soumya Chakraborty: Engineering Dossier" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Soumya Chakraborty: Engineering Dossier</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
-<defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-</defs>
+  <title>Soumya Chakraborty: Engineering Dossier</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .label, .technical { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
+    .label { font-size: 10px; letter-spacing: 1px; font-weight: 600; fill: #a1a9b8; }
+    .lead { font-size: 15px; font-weight: 600; }
+    .detail { font-size: 13px; fill: #a1a9b8; }
+    .technical { font-size: 11px; fill: #a1a9b8; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="plate" x2="0%" y2="100%"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
+    <linearGradient id="medal" x1="0%" y1="0%" x2="100%" y2="85%"><stop stop-color="#efe3cf"/><stop offset=".55" stop-color="#e0cfb4"/><stop offset="1" stop-color="#a69377"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="859" height="285" rx="6" fill="url(#plate)" stroke="#373f52"/>
+  <g class="label">
+    <text class="label" x="24" y="25">ENGINEERING DOSSIER</text>
+    <text class="label" x="836" y="25" text-anchor="end">PROFILE &amp; ARCHITECTURE SPEC</text>
+  </g>
+  <path d="M24 38.5H836 M325.5 53V266 M579.5 53V266 M344 155.5H836" fill="none" stroke="#373f52"/>
+  <text x="24" y="67" class="label">IDENTITY</text>
+  <text x="23" y="98" font-size="25" font-weight="700">Soumya Chakraborty</text>
+  <text x="24" y="122" class="detail">B.Tech CSE · Kolkata, IN</text>
+  <text x="24" y="143" class="technical">soumyachakraborty.dev</text>
 
-<rect x="0.5" y="0.5" width="859" height="285" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M1 6.5 a5.5 5.5 0 0 1 5.5-5.5 h848 a5.5 5.5 0 0 1 5.5 5.5 v28 h-858 z" fill="url(#gBar)"/>
-<line x1="1" y1="34" x2="859" y2="34" stroke="#242936" stroke-width="1"/>
-<rect x="20" y="14.0" width="6" height="6" rx="1" fill="#e0cfb4"/>
-<text x="34" y="21.0" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f3f4f6">ENGINEERING DOSSIER</text>
-<text x="840" y="21.0" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5" fill="#a1a9b8">PROFILE &amp; ARCHITECTURE SPEC</text>
-<rect x="22" y="48" width="292" height="220" rx="4" fill="#151820" stroke="#242936" stroke-width="1"/>
-<text x="38" y="72" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#7d8799">IDENTITY</text><text x="38" y="96" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#f3f4f6">Soumya Chakraborty</text><text x="38" y="116" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">B.Tech CSE, 3rd Year · Kolkata, IN</text><text x="38" y="136" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#9cb8d1">soumyachakraborty.dev</text>
-<line x1="38" y1="152" x2="298" y2="152" stroke="#242936" stroke-width="1"/>
-<rect x="34" y="164" width="268" height="92" rx="4" fill="#080a0d" stroke="#595043" stroke-width="1"/>
-<text x="46" y="184" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#e0cfb4">DEEPMIND × CLOUD &#x27;26</text><text x="46" y="205" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#efe3cf">Regional Finalist</text><text x="46" y="225" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#a1a9b8">DrishtiNet · 10 City Buildathons</text><text x="46" y="244" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10" fill="#7d8799">Nov 28, 2026 · Pitch Showcase</text>
-<rect x="328" y="48" width="248" height="104" rx="4" fill="#151820" stroke="#242936" stroke-width="1"/>
-<rect x="342" y="63" width="5" height="5" rx="1" fill="#e0cfb4"/><text x="353" y="69" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#7d8799">LANGUAGES</text><text x="342" y="94" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#f3f4f6">Rust · TypeScript · Swift</text><text x="342" y="115" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Python · Go / C++ · SQL</text><text x="342" y="135" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7d8799">macOS · Linux · Windows</text>
-<rect x="588" y="48" width="248" height="104" rx="4" fill="#151820" stroke="#242936" stroke-width="1"/>
-<rect x="602" y="63" width="5" height="5" rx="1" fill="#9cb8d1"/><text x="613" y="69" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#7d8799">RUNTIMES &amp; SYNC</text><text x="602" y="94" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#f3f4f6">Hydra · GPUI · Tauri v2</text><text x="602" y="115" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Loro CRDT · SQLite Local-First</text><text x="602" y="135" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7d8799">Parallel Git Worktree Isolation</text>
-<rect x="328" y="164" width="248" height="104" rx="4" fill="#151820" stroke="#242936" stroke-width="1"/>
-<rect x="342" y="179" width="5" height="5" rx="1" fill="#80bd9c"/><text x="353" y="185" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#7d8799">ENGINEERING FOCUS</text><text x="342" y="210" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#f3f4f6">Multi-Agent Orchestration</text><text x="342" y="231" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">Deterministic Static Analysis</text><text x="342" y="251" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7d8799">Attack-Path Risk &amp; x402 Vaults</text>
-<rect x="588" y="164" width="248" height="104" rx="4" fill="#151820" stroke="#242936" stroke-width="1"/>
-<rect x="602" y="179" width="5" height="5" rx="1" fill="#c79263"/><text x="613" y="185" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#7d8799">SHIP LOG &amp; TELEMETRY</text><text x="602" y="210" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#f3f4f6">FusioniX &#x27;26 Joint Winner</text><text x="602" y="231" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a1a9b8">17x Shipped Hackathons in 2026</text><text x="602" y="251" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7d8799">12,854 commits · 253d streak</text>
+  <path d="M24.5 162.5H295.5L307.5 174.5V263.5H24.5Z" fill="#151820" stroke="#4a443d"/>
+  <g transform="translate(59 204)" aria-hidden="true">
+    <path d="m-13 11-6 28 12-7 6 6 4-26m0-2 7 27 5-7 10 2-11-26" fill="#595043" stroke="#a69377" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="m0-24 20 11v23L0 22l-20-12v-23Z" fill="url(#medal)"/>
+    <path d="m0-18 15 8V8L0 17l-15-9v-18Z" fill="#191d27"/>
+    <path d="M0-13 3-3 11 0 3 3 0 12-3 3-11 0-3-3Z" fill="#efe3cf"/>
+  </g>
+  <text x="95" y="184" class="label" style="fill:#e0cfb4">DEEPMIND × CLOUD '26</text>
+  <text x="94" y="209" font-size="19" font-weight="700" fill="#efe3cf" style="fill:#efe3cf">Regional Finalist</text>
+  <text x="95" y="231" class="detail">DrishtiNet · 10 City Buildathons</text>
+  <text x="95" y="250" class="technical">Nov 28, 2026 · Pitch Showcase</text>
+
+  <g transform="translate(347 0)">
+    <text y="68" class="label">LANGUAGES</text>
+    <text y="96" class="lead">Rust · TypeScript · Swift</text>
+    <text y="118" class="detail">Python · Go / C++ · SQL</text>
+    <text y="138" class="technical">macOS · Linux · Windows</text>
+    <text y="182" class="label">ENGINEERING FOCUS</text>
+    <text y="210" class="lead">Multi-Agent Orchestration</text>
+    <text y="232" class="detail">Deterministic Static Analysis</text>
+    <text y="252" class="technical">Attack-Path Risk &amp; x402 Vaults</text>
+  </g>
+  <g transform="translate(602 0)">
+    <text y="68" class="label">RUNTIMES &amp; SYNC</text>
+    <text y="96" class="lead">Hydra · GPUI · Tauri v2</text>
+    <text y="118" class="detail">Loro CRDT · SQLite Local-First</text>
+    <text y="138" class="technical">Parallel Git Worktree Isolation</text>
+    <text y="182" class="label">SHIP LOG &amp; TELEMETRY</text>
+    <text y="210" class="lead">FusioniX '26 Joint Winner</text>
+    <text y="232" class="detail">Credow · Algorand track</text>
+    <text y="252" class="technical">12,898 contributions · 253d streak</text>
+  </g>
 </svg>
