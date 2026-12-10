@@ -1,44 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="176" viewBox="0 0 860 176" role="img" aria-label="soumyachk101/Credow: Algorand x402 Corporate Credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>soumyachk101/Credow: Algorand x402 Corporate Credit</title>
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
-    .title { fill: #F2F3F5; font-size: 29px; font-weight: 700; letter-spacing: -.8px; }
-    .flagship { font-size: 38px; letter-spacing: -1.4px; }
-    .copy { fill: #C5CAD2; font-size: 14px; }
-    .mono, .index, .label, .note { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
-    .index { fill: #F2CE92; font-size: 10px; font-weight: 600; letter-spacing: .8px; }
-    .mono { fill: #C1C7D0; font-size: 10.5px; }
-    .label { fill: #E6E9EE; font-weight: 600; font-size: 11px; }
-    .note { fill: #A5ADBB; font-size: 10px; }
-    .wire, .hot { fill: none; stroke: #778190; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .hot { stroke: #F2CE92; }
-  </style>
-  <defs><pattern id="points" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#414955"/></pattern></defs>
-  <rect x=".5" y=".5" width="859" height="175" rx="3" fill="#101318" stroke="#343A43"/>
-  <path d="M476 32h383v143H498l-22 -22Z" fill="#0C0F13"/>
-  <path d="M476 32h383v143H498l-22 -22Z" fill="url(#points)" opacity=".6"/>
-  <path d="M476 33V153l22 22" fill="none" stroke="#353D48"/>
-  <path d="M1 1h858v30H1Z" fill="#191D23"/>
-  <path d="M1 32h858" stroke="#3B424C"/>
-  <path d="M24 17l4 -4 4 4 -4 4Z" fill="#F2CE92"/>
-  <text x="43" y="21" class="index">FUSIONIX &#x27;26</text>
-  <text x="837" y="21" class="mono" text-anchor="end">JOINT WINNER · ALGORAND</text>
-  <path fill="#A3ABB7" transform="translate(24 52)" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
-  <text x="50" y="69" class="title">Credow</text>
-  <text x="450" y="67" class="mono" text-anchor="end">TypeScript · Algorand</text>
-  <text x="24" y="100" class="copy">On-chain corporate credit claimed via x402 payments; unspent</text>
-  <text x="24" y="120" class="copy">treasury balances accrue continuous yield in an Algorand</text>
-  <text x="24" y="140" class="copy">vault.</text>
-  <text x="24" y="154" class="note">ATOMIC TREASURY  ·  x402 INSTANT CLAIM  ·  UNSPENT YIELD</text>
-  <text x="501" y="54" class="note" letter-spacing=".4">ALGORAND VAULT  //  x402 SETTLEMENT</text>
-  <path class="wire" d="M579 98h59m-4 -3l4 3 -4 3m66 -3h60m-4 -3l4 3 -4 3"/>
-  <g transform="translate(553 98)" class="wire"><path d="M-18 -7l18 -12 18 12Z M-17 15h34m-31 -3h28m-22 -16V9m9 -13V9m9 -13V9"/></g>
-  <text x="553" y="135" class="label" text-anchor="middle">Treasury</text>
-  <text x="553" y="151" class="note" text-anchor="middle">allowance</text>
-  <g transform="translate(669 98)" class="wire"><path d="M-18 -10h30l-4 -4m4 4l-4 4m10 16h-30l4 4m-4 -4l4 -4"/><circle cx="0" cy="0" r="5"/></g>
-  <text x="669" y="135" class="label" text-anchor="middle">x402 Claim</text>
-  <text x="669" y="151" class="note" text-anchor="middle">instant pay</text>
-  <g transform="translate(785 98)" class="hot"><path d="M-18 -16h36v32h-36Z M-13 -10h26v20h-26Z"/><circle r="5"/><path d="M0 -8v3m0 10v3m-8 -8h3m10 0h3"/></g>
-  <text x="785" y="135" class="label" text-anchor="middle">Yield Vault</text>
-  <text x="785" y="151" class="note" text-anchor="middle">unspent APR</text>
+<title>soumyachk101/Credow: Algorand x402 Corporate Credit</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; }
+  .title { font-size: 23px; font-weight: 700; letter-spacing: -.55px; }
+  .copy { font-size: 13.5px; }
+  .label { font-size: 12px; font-weight: 600; }
+  .meta, .note { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #a1a9b8; }
+  .wire, .edge, .accent { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: #7d8799; stroke-width: 1.5; }
+  .edge { stroke: #373f52; }
+  .accent { stroke: currentColor; stroke-width: 1.8; }
+  .metal { fill: url(#gBar); stroke: #7d8799; stroke-linejoin: round; }
+</style>
+<defs>
+  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
+  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+</defs>
+
+<rect x="0.5" y="0.5" width="859" height="175" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
+<path d="M463 33H853q6 0 6 6v130q0 6 -6 6H478l-15 -15Z" fill="#080a0d" stroke="#242936"/>
+<g color="#e0cfb4">
+<path d="M1 32H859" class="edge"/>
+<text x="24" y="21" class="label" text-anchor="start">FusioniX &#x27;26</text>
+<text x="836" y="21" class="meta" text-anchor="end">Joint Winner · Algorand</text>
+<text x="24" y="70" class="title" text-anchor="start">Credow</text>
+<text x="440" y="68" class="meta" text-anchor="end">TypeScript · Algorand</text>
+<text x="24" y="99" class="copy" text-anchor="start">Companies issue on-chain credit that recipients claim via x402.</text>
+<text x="24" y="118" class="copy" text-anchor="start">Unspent treasury balances earn yield in an Algorand vault.</text>
+<text x="24" y="156" class="note" text-anchor="start">Atomic treasury  /  Continuous yield</text>
+<text x="483" y="55" class="label" text-anchor="start">Treasury allocation</text>
+<path class="wire" d="M559 108h44l28 -26h48m-5 -4 5 4 -5 4"/>
+<path class="accent" d="M603 108l28 26h48m-5 -4 5 4 -5 4"/>
+<path class="metal" d="M498 96l31 -14 31 14v5h-62Z M502 120h54v5h-54Z"/>
+<path class="wire" d="M508 104v13m8 -13v13m9 -13v13m8 -13v13m9 -13v13m8 -13v13"/>
+<text x="529" y="148" class="label" text-anchor="middle">Treasury</text>
+<path class="metal" d="M691 71h25l6 6v17h-31Z"/>
+<path class="wire" d="M696 80h19m-5 -4 5 4 -5 4"/>
+<text x="733" y="81" class="label" text-anchor="start">x402 claim</text>
+<text x="733" y="97" class="note" text-anchor="start">Instant payment</text>
+<rect x="690" y="121" width="34" height="26" rx="3" class="metal"/>
+<circle cx="707" cy="134" r="7" class="accent"/>
+<path class="accent" d="M707 130v4l3 2"/>
+<text x="733" y="133" class="label" text-anchor="start">Yield vault</text>
+<text x="733" y="149" class="note" text-anchor="start">Unspent balance</text>
+</g>
 </svg>

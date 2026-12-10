@@ -1,106 +1,114 @@
 """Generate the core language stack panel with python scripts/make_languages_card.py.
 
-[INPUT]: data/languages.json supplies byte shares for the README's selected projects.
-[OUTPUT]: build_svg returns the language panel. main writes languages-card.svg at the profile root.
-[POS]: Supplies the README language panel for the profile artwork workflow.
+[INPUT]: data/languages.json supplies rounded shares of bytes in the five listed groups.
+[OUTPUT]: build_svg returns the language panel. main writes languages-card.svg. STATIC=1 disables motion.
+[POS]: The README embeds this plate. theme supplies its frame, typefaces and colors.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
-import json
 from html import escape
+import json
+import os
 from pathlib import Path
+
+from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 W = 860
 LANGS = [
-    ("Rust", "#f2ce92", "Systems agent runtimes, Tauri v2 desktop, thread pools"),
-    ("TypeScript", "#d1d6df", "Algorand x402 contracts, React, client engines"),
-    ("Swift", "#a5aebb", "Ensembyte Hydra agent heads, macOS worktrees"),
-    ("Python", "#7b8798", "DrishtiNet attack graphs, ML pipelines, automation"),
-    ("Go / C++", "#566273", "Low-level IPC, socket protocols, system probes"),
+    ("Rust", P("bronze"), "Systems agent runtimes, Tauri v2 desktop, thread pools"),
+    ("TypeScript", P("steel"), "Algorand x402 contracts, React, client engines"),
+    ("Swift", P("champagne"), "Ensembyte Hydra agent heads, macOS worktrees"),
+    ("Python", P("sage"), "DrishtiNet attack graphs, ML pipelines, automation"),
+    ("Go / C++", P("subtle"), "Low-level IPC, socket protocols, system probes"),
 ]
 
-STYLE = """<style>
-  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #f3f4f6; }
-  .heading { font-size: 22px; font-weight: 650; }
-  .mono { font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace; }
-  .measure { font-size: 17px; font-weight: 600; }
-  .language { font-size: 16px; font-weight: 650; }
-  .work { fill: #c9ced6; font-size: 13px; }
-  .note { fill: #abb3c0; font-size: 11px; }
-</style>"""
+MISSING_FILL = "url(#unavailable)"
+DEFS = f"""<pattern id="unavailable" width="6" height="6" patternUnits="userSpaceOnUse">
+  <rect width="6" height="6" fill="{P('surface')}"/>
+  <path d="M-1 1l2-2m-2 8 8-8m-2 8 2-2" stroke="{P('subtle')}"/>
+</pattern>"""
+MOTION = f"""@media (prefers-reduced-motion: no-preference) {{
+  @keyframes settleIndex {{ from {{ stroke: {P('champ_hi')}; }} to {{ stroke: {P('rule_hi')}; }} }}
+  .plate-index {{ animation: settleIndex .6s ease-out; }}
+}}"""
 
 
 def percentage_grid(percentages: dict) -> str:
-    runs = []
-    cell = 0
+    fills = []
+    missing = False
     for name, color, _ in LANGS:
-        end = cell + percentages.get(name, 0)
-        while cell < end:
-            row, column = divmod(cell, 10)
-            count = min(10 - column, end - cell)
-            runs.append(
-                f'<rect x="{16 * column}" y="{16 * row}" width="{16 * count}" '
-                f'height="16" fill="{color}"/>'
-            )
-            cell += count
-    return "\n".join(runs)
+        share = percentages.get(name)
+        if share is None:
+            missing = True
+        else:
+            fills.extend([color] * share)
+    empty = MISSING_FILL if missing else P("track")
+    cells = []
+    for index in range(100):
+        row, column = divmod(index, 10)
+        color = fills[index] if index < len(fills) else empty
+        cells.append(
+            f'<rect x="{column * 16}" y="{row * 16}" width="14" height="14" rx="2" fill="{color}"/>'
+        )
+    return "\n".join(cells)
 
 
 def language_row(index: int, name: str, color: str, work: str, share: str) -> str:
-    y = 81 + index * 36
-    accent = f' style="fill:{color}"' if index == 0 else ""
+    y = 82 + index * 36
     return f"""<g>
-    <path d="M223 {y - 11}h10v10h-10Z" fill="{color}"/>
-    <text class="language" x="246" y="{y}">{escape(name)}</text>
-    <text class="measure mono" x="412" y="{y}" text-anchor="end"{accent}>{share}</text>
-    <text class="work" x="438" y="{y - 1}">{escape(work)}</text>
+    <rect x="222" y="{y - 12}" width="14" height="14" rx="2" fill="{color}"/>
+    <text x="250" y="{y}" font-size="16" font-weight="600">{escape(name)}</text>
+    <text x="410" y="{y}" text-anchor="end" font-family="{MONO}" font-size="16" font-weight="600">{escape(share)}</text>
+    <text x="436" y="{y - 1}" font-size="13" fill="{P('muted')}">{escape(work)}</text>
   </g>"""
 
 
-def build_svg(snapshot: dict) -> str:
-    percentages = snapshot.get("percentages", {})
-    labels = {name: f"{percentages[name]}%" if name in percentages else "—" for name, _, _ in LANGS}
-    height = max(288, 108 + 36 * len(LANGS))
-    title = escape("Core Language Stack: " + ", ".join(name for name, *_ in LANGS))
-    shares = ", ".join(f"{escape(name)} {share}" for name, share in labels.items())
-    footer = "Source: GitHub Linguist · Share of bytes among the listed languages in Selected Systems"
-    if not percentages:
-        footer = "Language data unavailable"
-    rules = " ".join(f"M222 {93.5 + i * 36}H836" for i in range(len(LANGS) - 1))
-    rows = "\n  ".join(
-        language_row(i, name, color, work, labels[name])
+def build_svg(snapshot: dict, static: bool = False) -> str:
+    percentages = snapshot.get("percentages") or {}
+    labels = {
+        name: "N/A" if percentages.get(name) is None else f"{percentages[name]}%"
+        for name, _, _ in LANGS
+    }
+    shares = ", ".join(
+        f"{name} {'unavailable' if share == 'N/A' else share}" for name, share in labels.items()
+    )
+    footer = "GitHub Linguist · Byte share within the five listed language groups across Selected Systems"
+    if all(share == "N/A" for share in labels.values()):
+        footer = "GitHub Linguist · Language data unavailable"
+    elif "N/A" in labels.values():
+        footer += " · N/A = unavailable"
+    elif not any(percentages[name] for name, _, _ in LANGS):
+        footer = "GitHub Linguist · Zero bytes recorded for the five listed language groups across Selected Systems"
+    rules = " ".join(f"M222 {95.5 + i * 36}H836" for i in range(len(LANGS) - 1))
+    rows = "\n".join(
+        language_row(i, name, MISSING_FILL if labels[name] == "N/A" else color, work, labels[name])
         for i, (name, color, work) in enumerate(LANGS)
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="{title}" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>{title}</title>
-  <desc>Each square represents one percentage point. {shares}.</desc>
-  <defs>
-    <pattern id="cells" width="16" height="16" patternUnits="userSpaceOnUse">
-      <path d="M0 0H16V16H0Z" fill="none" stroke="#101318" stroke-width="4"/>
-    </pattern>
-  </defs>
-  {STYLE}
-  <rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="8" fill="#101318" stroke="#363d49"/>
-  <text class="heading" x="24" y="33">Core Language Stack</text>
-  <text class="mono note" x="836" y="29" text-anchor="end" letter-spacing=".65">SELECTED PROJECTS</text>
-  <path d="M24 46.5H836 M24 {height - 43.5}H836" fill="none" stroke="#343b46"/>
-  <g transform="translate(32 67)" aria-hidden="true">
-    {percentage_grid(percentages)}
-    <rect width="160" height="160" fill="url(#cells)"/>
-    <path d="M-6 7V-6H7 M153 166h13v-13" fill="none" stroke="#939eab"/>
+    height = 288
+    return f"""{open_svg(W, height, f'Core Language Stack: {shares}', extra_css='' if static else MOTION, extra_defs=DEFS)}
+  <desc>Each colored cell represents one percentage point of bytes among the listed groups. Hatching marks unavailable data.</desc>
+  {chassis_rect(W, height)}
+  <g font-family="{SANS}" fill="{P('ink')}">
+    <text x="24" y="33" font-size="22" font-weight="650">Core Language Stack</text>
+    <text x="836" y="30" text-anchor="end" font-family="{MONO}" font-size="11" fill="{P('muted')}">Selected Systems</text>
+    <path d="M24 46.5H836 M24 244.5H836 {rules}" fill="none" stroke="{P('rule')}"/>
+    <g aria-hidden="true">
+      <rect x="24.5" y="58.5" width="181" height="177" rx="4" fill="{P('well')}" stroke="{P('rule_hi')}"/>
+      <g transform="translate(36 68)">{percentage_grid(percentages)}</g>
+      <path class="plate-index" d="M32.5 75V64.5H43" fill="none" stroke="{P('rule_hi')}"/>
+    </g>
+    {rows}
+    <text x="24" y="271" font-family="{MONO}" font-size="11" fill="{P('muted')}">{footer}</text>
   </g>
-  <path d="{rules}" fill="none" stroke="#343b46"/>
-  {rows}
-  <text class="mono note" x="24" y="{height - 17}">{footer}</text>
-</svg>
-"""
+{close_svg()}"""
 
 
 def main() -> None:
     source = ROOT / "data" / "languages.json"
     snapshot = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
-    (ROOT / "languages-card.svg").write_text(build_svg(snapshot), encoding="utf-8")
+    svg = build_svg(snapshot, static=os.environ.get("STATIC") == "1")
+    (ROOT / "languages-card.svg").write_text(svg, encoding="utf-8")
     print("wrote languages-card.svg")
 
 

@@ -2,7 +2,7 @@
 
 [INPUT]: Read GitHub and LeetCode snapshots from data/. STATIC=1 disables motion.
 [OUTPUT]: Write hero-sc.svg at the profile root.
-[POS]: Combine profile metrics with the stacked graphite SC artwork.
+[POS]: Pair the profile metrics with the engraved graphite SC monogram.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
@@ -12,102 +12,126 @@ from pathlib import Path
 from string import Template
 
 
-HERO = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308"
+HERO = Template("""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="still"
+     width="860" height="308" viewBox="0 0 860 308"
      role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer"
      text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
   <title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
-  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: $summary</desc>
+  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Curved grooves catch the light across the metal SC monogram. Profile figures: $summary</desc>
   <defs>
-    <linearGradient id="ground" x2="1" y2="0.3">
-      <stop stop-color="#101318"/>
-      <stop offset="0.62" stop-color="#12151c"/>
-      <stop offset="1" stop-color="#1e232c"/>
+    <radialGradient id="ground" cx="78%" cy="35%" r="78%">
+      <stop stop-color="#20252d"/>
+      <stop offset=".65" stop-color="#12151c"/>
+      <stop offset="1" stop-color="#0c0e12"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".08" y1=".1" x2=".92" y2=".9">
+      <stop stop-color="#434e5e"/>
+      <stop offset=".22" stop-color="#bdcbd0"/>
+      <stop offset=".37" stop-color="#75848b"/>
+      <stop offset=".51" stop-color="#39414c"/>
+      <stop offset=".72" stop-color="#ab9a83"/>
+      <stop offset=".83" stop-color="#ded2b9"/>
+      <stop offset="1" stop-color="#606975"/>
     </linearGradient>
-    <linearGradient id="silicon" x2="1" y2="1">
-      <stop stop-color="#525863"/>
-      <stop offset="0.5" stop-color="#343943"/>
-      <stop offset="1" stop-color="#252a32"/>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#efe3cf"/>
+      <stop offset=".44" stop-color="#e0cfb4"/>
+      <stop offset=".72" stop-color="#756c60"/>
+      <stop offset="1" stop-color="#c3b59f"/>
     </linearGradient>
-    <pattern id="field" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.8" fill="#a1a9b8" opacity="0.23"/>
-    </pattern>
+    <path id="sc" d="M122 21L106 44H73C54 44 45 49 45 58
+      C45 65 51 69 65 72L83 76C105 81 116 91 116 110
+      C116 137 94 155 60 155H4L20 132H60C78 132 87 126 87 116
+      C87 109 81 105 67 102L48 98C25 93 16 82 16 64
+      C16 38 39 21 74 21Z
+      M244 4L228 27H199C167 27 147 53 147 85
+      C147 107 160 119 182 119H226L210 142H179
+      C142 142 118 122 118 88C118 43 153 8 199 8H219Q234 8 244 4Z"/>
+    <clipPath id="letter-face"><use xlink:href="#sc"/></clipPath>
+    <path id="grooves" d="$grooves"/>
+    <path id="c-edge" d="M118 88C118 43 153 8 199 8H219Q234 8 244 4L228 27"/>
+    <mask id="edge-only" maskUnits="userSpaceOnUse" x="114" y="1" width="134" height="91">
+      <use xlink:href="#c-edge" fill="none" stroke="white" stroke-width="2.6"/>
+    </mask>
+    <linearGradient id="reflection">
+      <stop stop-color="#fff8eb" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#fff8eb"/>
+      <stop offset="1" stop-color="#fff8eb" stop-opacity="0"/>
+    </linearGradient>
     <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
-      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
-      .caption { fill: #b7beca; font-size: 10.5px; letter-spacing: 0.6px; }
-      .count { fill: #f3f4f6; font-size: 27px; font-weight: 600; }
-$entrance_style    </style>
+      :root:target * { animation: none !important; }
+      text { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
+      .caption { fill: #a1a9b8; font-size: 10.5px; letter-spacing: .45px; }
+      .count { fill: #f3f4f6; font-size: 25px; font-weight: 600; }
+$reflection_style    </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
-  <path d="M635 1H854Q859 1 859 6V302Q859 307 854 307H501Z" fill="url(#field)"/>
-  <path d="M635 1L501 307" fill="none" stroke="#373f52" opacity="0.65"/>
+  <rect x=".5" y=".5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
+  <text x="36" y="41" class="mono caption">KOLKATA, IN · UTC+5:30</text>
+  <text x="824" y="41" class="mono caption" text-anchor="end" style="fill:#e0cfb4">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
 
-  <g transform="translate(34 32)" fill="none" stroke="#f2ce92" stroke-width="1.6">
-    <path d="M0 3H6L10 -1H16M6 3L10 7H16"/>
-    <path d="M15 -3H19V1H15ZM15 5H19V9H15Z" fill="#f2ce92" stroke="none"/>
-  </g>
-  <text x="65" y="39" class="mono caption">KOLKATA, IN · UTC+5:30</text>
-  <text class="identity" x="34" y="111" fill="#f3f4f6" font-size="49" font-weight="700" letter-spacing="-2.3">Soumya Chakraborty</text>
-  <text x="36" y="149" fill="#c8cdd5" font-size="15.5">
+  <text x="33" y="114" fill="#f3f4f6" font-size="50" font-weight="700" letter-spacing="-1.8">Soumya Chakraborty</text>
+  <text x="36" y="152" fill="#c8cdd5" font-size="16">
     <tspan x="36">Systems engineer building multi-agent runtimes,</tspan>
-    <tspan x="36" dy="23">deterministic PR analyzers, and attack-path security graphs.</tspan>
+    <tspan x="36" dy="24">deterministic PR analyzers, and attack-path security graphs.</tspan>
   </text>
 
-  <path d="M36 204H523" stroke="#414753"/>
+  <path d="M36 210.5H520" stroke="#373f52"/>
   <g class="mono">
-    <text x="34" y="246" class="count" style="fill:#f2ce92">$total</text>
-    <text x="172" y="246" class="count">$streak</text>
-    <text x="287" y="246" class="count">$solved</text>
-    <text x="406" y="246" class="count">$active_days</text>
+    <text x="35" y="249" class="count" style="fill:#e0cfb4">$total</text>
+    <text x="176" y="249" class="count">$streak</text>
+    <text x="291" y="249" class="count">$solved</text>
+    <text x="429" y="249" class="count">$active_days</text>
     <g class="caption">
-      <text x="36" y="271">12M CONTRIBUTIONS</text>
-      <text x="173" y="271">$streak_label</text>
-      <text x="288" y="271">LC · $hard Hard</text>
-      <text x="407" y="271">LC ACTIVE DAYS</text>
+      <text x="36" y="272">12M CONTRIBUTIONS</text>
+      <text x="177" y="272">$streak_label</text>
+      <text x="292" y="272">LC SOLVED · $hard HARD</text>
+      <text x="430" y="272">LC ACTIVE DAYS</text>
     </g>
   </g>
-  <g aria-hidden="true" stroke-linejoin="round">
-    <path d="M580 191L703 133L830 191V200L706 259L580 201Z" fill="#11151b" stroke="#3f4651"/>
-    <path d="M580 191L704 132L830 191L706 250Z" fill="#212630" stroke="#69717e"/>
-    <path d="M594 187L706 240L815 188M608 178L721 231M625 170L737 224M641 163L753 216"
-          fill="none" stroke="#373e4b"/>
-    <path d="M580 163L704 104L830 163V173L706 232L580 173Z" fill="#13171e" stroke="#454c57"/>
-    <path d="M580 163L704 104L830 163L706 222Z" fill="#303640" stroke="#737a86"/>
-    <path d="M612 162L644 147L677 163L704 151L738 167L772 151M677 163V177L705 190L735 176"
-          fill="none" stroke="#99a1ae" stroke-width="1.5"/>
-    <path d="M580 135L704 76L830 135V145L706 204L580 145Z" fill="#1c2129" stroke="#68707b"/>
-    <path d="M580 135L704 76L830 135L706 194Z" fill="url(#silicon)" stroke="#b3b6b9"/>
-    <g fill="none" stroke="#838996" stroke-width="1.25">
-      <path d="M591 135L623 120H638L654 112M608 143L630 133H651L662 127M660 162L677 154H700L716 146"/>
-      <path d="M717 101L733 109H746L766 119M753 141L773 132H791"/>
+
+  <g transform="translate(547 69) scale(1.12)" aria-hidden="true" stroke-linejoin="round">
+    <use xlink:href="#sc" transform="translate(7 10)" fill="#151820" stroke="#494e57"/>
+    <use xlink:href="#sc" transform="translate(4 6)" fill="#353942" stroke="#646973"/>
+    <use xlink:href="#sc" fill="url(#face)" stroke="url(#rim)" stroke-width="2.2"/>
+    <g clip-path="url(#letter-face)" fill="none">
+      <g class="face-light">
+        <path d="M-89 -8h66l-57 180h-66Z" fill="url(#reflection)" opacity=".7"/>
+        <path d="M-19 -8h3l-57 180h-3Z" fill="#fff8eb" opacity=".46"/>
+      </g>
+      <use xlink:href="#grooves" transform="translate(0 .85)" stroke="#ddd6ca" stroke-opacity=".35" stroke-width=".65"/>
+      <use xlink:href="#grooves" stroke="#282c34" stroke-opacity=".84" stroke-width=".9"/>
     </g>
-    <path d="M610 140L637 153L667 139L690 150L714 139M690 150V158L710 168H729L738 172M690 150L691 138L670 128"
-          fill="none" stroke="#f2ce92" stroke-width="2.2"/>
-    <g fill="#f2ce92">
-      <ellipse cx="611" cy="140" rx="4" ry="2.3"/>
-      <ellipse cx="738" cy="172" rx="4" ry="2.3"/>
-      <ellipse cx="670" cy="128" rx="4" ry="2.3"/>
+    <use xlink:href="#c-edge" fill="none" stroke="#e0cfb4" stroke-width="1.65"/>
+    <g mask="url(#edge-only)">
+      <rect class="reflection" x="59" y="1" width="48" height="91" fill="url(#reflection)"/>
     </g>
-    <path d="M659 115L704 94L751 116V128L706 149L659 127Z" fill="#171b23" stroke="#9198a2"/>
-    <path d="M659 115L704 94L751 116L706 137Z" fill="#2a2f38" stroke="#d1c8ba"/>
-    <g transform="matrix(.82 .39 -.68 .33 705 115)" fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
-      <path d="M-2 -18L-20 -18L-26 -12L-26 -3L-20 2L-4 2L-4 14L-10 20L-26 20" stroke="#f3f4f6"/>
-      <path d="M26 -13L20 -19L4 -19L-2 -13L-2 13L4 19L20 19L26 13" stroke="#f2ce92"/>
-    </g>
-  </g>
-  <g class="mono" text-anchor="end">
-    <text x="826" y="39" class="caption" style="fill:#f2ce92">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
-    <text x="826" y="284" class="caption">SC-26  //  SYSTEMS &amp; AI</text>
   </g>
 </svg>
 """)
 
 
-ENTRANCE_STYLE = """      @media (prefers-reduced-motion: no-preference) {
-        .identity { animation: settle .45s cubic-bezier(.22,1,.36,1) both; }
-        @keyframes settle { from { transform: translateY(4px); } to { transform: none; } }
+REFLECTION_STYLE = """      @media (prefers-reduced-motion: no-preference) {
+        .face-light { animation: face-pass 2.8s cubic-bezier(.77,0,.175,1) .16s 1; }
+        .reflection { animation: edge-pass 1.15s linear 1.15s 1; }
+        @keyframes face-pass {
+          from { transform: translateX(0); }
+          to { transform: translateX(397px); }
+        }
+        @keyframes edge-pass {
+          from { transform: translateX(0); }
+          to { transform: translateX(195px); }
+        }
       }
 """
+
+
+def engraving_curves() -> str:
+    return " ".join(
+        f"M-24 {108 + y}C42 {105 + y} 48 {12 + y} 125 {12 + y}"
+        f"S217 {43 + y} 260 {y - 13}"
+        for y in range(-108, 181, 5)
+    )
 
 
 def read_snapshot(path: Path) -> dict:
@@ -160,7 +184,8 @@ def main() -> None:
         solved=solved if solved is not None else "—",
         hard=hard if hard is not None else "—",
         active_days=active_days if active_days is not None else "—",
-        entrance_style="" if os.environ.get("STATIC") == "1" else ENTRANCE_STYLE,
+        grooves=engraving_curves(),
+        reflection_style="" if os.environ.get("STATIC") == "1" else REFLECTION_STYLE,
     )
     (root / "hero-sc.svg").write_text(svg, encoding="utf-8")
     print("wrote hero-sc.svg (860x308)")

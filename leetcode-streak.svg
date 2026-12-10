@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="LEETCODE CADENCE: 213 day max streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="LEETCODE CADENCE: 213 day max streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
 <title>LEETCODE CADENCE: 213 day max streak</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
     text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
     .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
     .note { fill: #a1a9b8; font-size: 12px; }
-    .page-rule { stroke-dasharray: 140; }
-    @media (prefers-reduced-motion: no-preference) { .page-rule { animation: trace .9s .1s both; } }
-    @keyframes trace { from { stroke-dashoffset: 140; } to { stroke-dashoffset: 0; } }</style>
+    @media (prefers-reduced-motion: no-preference) {
+      .leaf-glint { animation: leaf-glint .8s ease-out 1; }
+      @keyframes leaf-glint {
+        0% { transform: translateX(0); opacity: 0; }
+        24%, 65% { opacity: .85; }
+        100% { transform: translateX(111px); opacity: 0; }
+      }
+    }</style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
@@ -22,27 +27,28 @@
 <g text-anchor="middle">
   <text x="141" y="81" class="label">TOTAL ACTIVE DAYS</text>
   <text x="141" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">235</text>
-  <text x="141" y="152" class="note">on leetcode</text>
+  <text x="141" y="152" class="note" style="font-size:12.0px">on leetcode</text>
 </g>
 <path d="M277.5 61V162m305-101v101" stroke="#242936"/>
 <g stroke-linejoin="round">
-  <path d="M340 63H520V153Q520 163 508 167L364 165Q352 165 344 159Z" fill="#151820" stroke="#373f52"/>
-  <path d="M345 61H515V147Q515 154 506 159L361 157Q349 157 349 150Z" fill="#25221e" stroke="#595043"/>
-  <path d="M351 58H509V136L494 151H351Z" fill="url(#leaf)" stroke="#93836b"/>
-  <path d="M494 151V136H509" fill="#595043" stroke="#93836b"/>
-  <path d="M362 77H498" stroke="#595043"/>
-  <path class="page-rule" d="M362 77H498" stroke="#e0cfb4" stroke-width="2"/>
-  <path d="M377 53v11m106-11v11" stroke="#0c0e12" stroke-width="7" stroke-linecap="round"/>
-  <path d="M377 53v11m106-11v11" stroke="#e0cfb4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M342 62L511 65L520 155L357 166Q351 166 351 160Z" fill="#151820" stroke="#49443b"/>
+  <path d="M348 60L514 62L512 154L352 159Z" fill="#29251e" stroke="#6f624e"/>
+  <path d="M351 58H509V127L482 152H351Z" fill="url(#leaf)" stroke="#a9987c"/>
+  <path d="M482 152Q487 143 484 127H509Z" fill="#51483a" stroke="#a9987c"/>
+  <path d="M488 130h12m-12 4h8m-8 4h4" stroke="#82745e"/>
+  <path d="M362 76.5H498" stroke="#e0cfb4"/>
+  <path class="leaf-glint" d="M364 76.5h21" opacity="0" stroke="#efe3cf" stroke-width="2"/>
+  <path d="M372 61h14m88 0h14" stroke="#080a0d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M375 61V54a4 4 0 0 1 8 0v7m94 0V54a4 4 0 0 1 8 0v7" fill="none" stroke="#e0cfb4" stroke-width="2.5"/>
 </g>
 <g text-anchor="middle">
-  <text x="430" y="119" fill="#efe3cf" font-size="44" font-weight="700" letter-spacing="-3">213</text>
-  <text x="430" y="143" class="label" style="fill:#e0cfb4">DAY MAX STREAK</text>
+  <text x="430" y="121" fill="#efe3cf" font-size="46" font-weight="700" letter-spacing="-3">213</text>
+  <text x="417" y="143" class="label" style="fill:#e0cfb4">DAY MAX STREAK</text>
   <text x="430" y="180" class="note">consistent problem solving</text>
 </g>
 <g text-anchor="middle">
   <text x="714" y="81" class="label">PROBLEMS SOLVED</text>
   <text x="714" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">464</text>
-  <text x="714" y="152" class="note">91 hard · 206 med</text>
+  <text x="714" y="152" class="note" style="font-size:12.0px">91 hard · 206 med</text>
 </g>
 </svg>

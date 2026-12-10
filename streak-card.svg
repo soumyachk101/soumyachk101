@@ -3,10 +3,7 @@
 <style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
     text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
     .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
-    .note { fill: #a1a9b8; font-size: 12px; }
-    .route { stroke-dasharray: 160; }
-    @media (prefers-reduced-motion: no-preference) { .route { animation: trace .9s .1s both; } }
-    @keyframes trace { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }</style>
+    .note { fill: #a1a9b8; font-size: 12px; }</style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
@@ -25,24 +22,26 @@
 <text x="33" y="133" fill="#f3f4f6" font-size="58" font-weight="700" letter-spacing="-3">253</text>
 <text x="37" y="155" class="note">daily active shipping</text>
 <g><title>Current streak: 253 of 253 days</title>
-<path d="M222 125H360M240 95H264Q271 95 277 102L292 119Q297 125 306 125" fill="none" stroke="#373f52" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="222" cy="125" r="4" fill="#080a0d" stroke="#7d8799" stroke-width="2"/>
-<clipPath id="streak-progress"><rect x="233" y="86" width="131.00" height="48"/></clipPath>
-<g clip-path="url(#streak-progress)">
-<path class="route" d="M240 95H264Q271 95 277 102L292 119Q297 125 306 125H357" fill="none" stroke="#80bd9c" stroke-width="2.5" stroke-linecap="round"/>
-<g fill="#080a0d" stroke="#64a382" stroke-width="2"><circle cx="240" cy="95" r="4"/><circle cx="307" cy="125" r="4"/></g>
-<circle cx="357" cy="125" r="6" fill="#080a0d" stroke="#80bd9c" stroke-width="2"/><circle cx="357" cy="125" r="2" fill="#80bd9c"/>
-</g>
+  <text x="360" y="81" text-anchor="end" fill="#a1a9b8" font-size="9" letter-spacing=".6">CURRENT / LONGEST</text>
+  <path d="M208 124H358" fill="none" stroke="#596273"/>
+  <g color="#667181"><g id="commit-branch" fill="#080a0d" stroke="currentColor" stroke-width="1.8">
+    <path d="M208 124H224C236 124 240 97 253 97H281C294 97 300 124 312 124H358" fill="none"/>
+    <circle cx="208" cy="124" r="3"/><circle cx="253" cy="97" r="3.5"/>
+    <circle cx="281" cy="97" r="3.5"/><circle cx="312" cy="124" r="3.5"/>
+  </g></g>
+  <clipPath id="streak-progress"><rect x="203" y="90" width="155.00" height="40"/></clipPath>
+    <use href="#commit-branch" clip-path="url(#streak-progress)" color="#80bd9c"/>
+  <path d="M358 119l5 5-5 5-5-5Z" fill="#080a0d" stroke="#64a382" stroke-width="1.8"/>
 </g>
 <path d="M616.5 68V155" stroke="#242936"/>
 <g>
   <text x="411" y="81" class="label">TOTAL CONTRIBUTIONS</text>
   <text x="409" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">12,898</text>
-  <text x="411" y="153" class="note">last 12 months</text>
+  <text x="411" y="153" class="note" style="font-size:12.0px">last 12 months</text>
 </g>
 <g>
   <text x="641" y="81" class="label">DAY LONGEST STREAK</text>
   <text x="639" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">253</text>
-  <text x="641" y="153" class="note">best day 769 contributions</text>
+  <text x="641" y="153" class="note" style="font-size:12.0px">best day 769 contributions</text>
 </g>
 </svg>
