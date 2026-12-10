@@ -16,10 +16,10 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `make_project_cards.py` draws project schematics and navigation buttons in `assets/`.
 - `make_swoc_showcase.py` frames the contributor badge in the SWOC showcase PNG.
 - `render_heatmap_svg.py` converts the daily contribution series into the heatmap and weekly chart.
-- `render_leetcode_badges_svg.py` draws the earned medal ledger and embeds available badge icons.
+- `render_leetcode_badges_svg.py` draws the earned medal ledger and reuses embedded thumbnails by source URL on later renders.
 - `render_leetcode_svg.py` draws solved counts, rank and calendar activity.
 - `render_streak_cards.py` draws the GitHub and LeetCode streak panels.
 - `requirements.txt` lists the Python dependencies used by the artwork workflow.
-- `theme.py` supplies shared SVG frames, colors, typography and motion preferences.
+- `theme.py` supplies SVG frames, colors and typography. Animated frames expose a `#still` fragment for reduced-motion embeds.
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

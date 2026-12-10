@@ -1,7 +1,7 @@
 """Render the LeetCode difficulty breakdown and activity card.
 
 [INPUT]: Reads solved counts, problem totals, activity and badges from data/leetcode.json.
-[OUTPUT]: Writes leetcode-card.svg at 860 by 214. STATIC=1 disables the segment animation.
+[OUTPUT]: Writes leetcode-card.svg at 860 by 214 with a stationary, engraved scale of solved problems.
 [POS]: Profile card renderer. The medal renderer presents the individual earned badges.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -21,7 +21,7 @@ LC = {"Easy": P("steel"), "Medium": P("bronze"), "Hard": P("garnet")}
 
 def pick_badge_label(d: dict) -> str:
     badges = d.get("badges") or []
-    names = [b.get("displayName") or b.get("name") or "Badge" for b in badges]
+    names = [str(b.get("displayName") or b.get("name") or "Badge").strip() for b in badges]
     best_days = 0
     for name in names:
         match = re.search(r"\b(\d+)\s+Days?\s+Badge\b", name, re.I)
@@ -39,27 +39,22 @@ def metric(value: int | None) -> str:
 
 
 def solved_bar(solved: dict) -> str:
-    parts = ['<g clip-path="url(#plot)" fill="none" stroke-width="14">',
-             f'<path d="M40 158h200" stroke="{P("rule")}"/>']
-    if any(solved.get(name) is None for name in LC):
-        return "\n".join([*parts, "</g>"])
-    total = sum(solved[name] for name in LC)
-    x = 40.0
-    separators = []
-    for name, color in LC.items():
-        if solved[name] <= 0:
-            continue
-        width = 200 * solved[name] / total
-        if x > 40:
-            separators.append(f'M{x:.2f} 151v14')
-        parts.append(
-            f'<path class="segment {name.lower()}" pathLength="100" stroke-dasharray="100 100" '
-            f'd="M{x:.2f} 158h{width:.2f}" stroke="{color}"/>'
-        )
-        x += width
-    if separators:
-        parts.append(f'<path d="{" ".join(separators)}" stroke="{P("chassis2")}" stroke-width="2"/>')
-    parts.append('</g>')
+    summary = ", ".join(f"{name} {metric(solved.get(name))}" for name in LC)
+    parts = [
+        f'<g><title>Solved by difficulty: {summary}</title>',
+        f'<rect x="37.5" y="148.5" width="205" height="23" rx="2" fill="{P("well")}" stroke="{P("rule_hi")}"/>',
+    ]
+    counts = [solved.get(name) for name in LC]
+    if all(type(n) is int and n >= 0 for n in counts) and sum(counts):
+        total = sum(counts)
+        start = 40.0
+        for name, color in LC.items():
+            width = 200 * solved[name] / total
+            if width:
+                parts.append(f'<rect x="{start:.3f}" y="152" width="{width:.3f}" height="16" fill="{color}"/>')
+                start += width
+        parts.append('<rect x="40" y="152" width="200" height="16" fill="url(#engraving)"/>')
+    parts.append(f'<path d="M40.5 175v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6" stroke="{P("subtle")}"/></g>')
     return "\n".join(parts)
 
 
@@ -67,11 +62,12 @@ def difficulty_rows(solved: dict, totals: dict) -> str:
     parts = [f'<path d="M280.5 96.5H588m-307.5 49H588" stroke="{P("rule")}"/>']
     for i, (name, color) in enumerate(LC.items()):
         count, total = solved.get(name), totals.get(name)
-        width = 304 * min(1, max(0, count / total)) if count is not None and total and total > 0 else 0
+        width = 304 * min(1, count / total) if type(count) is int and count >= 0 and type(total) is int and total > 0 else 0
         y = 72 + 49 * i
         bar_y = y + 11.5
         parts.extend([
-            f'<text x="281" y="{y}" class="tier">{name}</text>',
+            f'<path d="M281 {y - 10}h4v10h-4z" fill="{color}"/>',
+            f'<text x="293" y="{y}" class="tier">{name}</text>',
             f'<text x="585" y="{y}" text-anchor="end" class="count">{metric(count)}'
             f'<tspan class="note"> / {metric(total)}</tspan></text>',
             f'<path d="M281 {bar_y}H585" stroke="{P("rule")}" stroke-width="5"/>',
@@ -83,11 +79,12 @@ def difficulty_rows(solved: dict, totals: dict) -> str:
 def build_svg(data: dict, static: bool) -> str:
     solved = data.get("solved") or {}
     total_solved = solved.get("All")
-    if total_solved is None and all(solved.get(name) is not None for name in LC):
+    if total_solved is None and all(type(solved.get(name)) is int and solved[name] >= 0 for name in LC):
         total_solved = sum(solved[name] for name in LC)
     totals = data.get("totals") or {}
     calendar = data.get("calendar") or {}
-    username = escape(data.get("username", "soumya-chk101"))
+    username = str(data.get("username") or "soumya-chk101")
+    username = escape(username if len(username) <= 48 else username[:47] + "…")
     ranking = data.get("ranking")
     rank_label = f"Rank #{ranking:,}" if ranking is not None else "Rank —"
     active_days = calendar.get("active_days")
@@ -101,18 +98,13 @@ def build_svg(data: dict, static: bool) -> str:
     .note {{ fill: {P("muted")}; font-size: 12px; }}
     .count {{ fill: {P("ink")}; font-size: 14px; font-weight: 600; }}
     """
-    if not static:
-        css += """
-        @media (prefers-reduced-motion: no-preference) {
-          .segment { animation: draw .65s both; }
-          .medium { animation-delay: .2s; } .hard { animation-delay: .4s; }
-        }
-        @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-        """
     defs = f"""
     <linearGradient id="plate" x2="0" y2="1"><stop stop-color="{P("surface")}"/><stop offset="1" stop-color="{P("chassis")}"/></linearGradient>
     <linearGradient id="well" x2="1" y2="0"><stop stop-color="#191d27"/><stop offset="1" stop-color="{P("chassis2")}"/></linearGradient>
-    <clipPath id="plot"><rect x="40" y="151" width="200" height="14" rx="2"/></clipPath>
+    <pattern id="engraving" patternUnits="userSpaceOnUse" x="40" y="152" width="5" height="16">
+      <path d="M.5 6v10" stroke="{P("well")}" stroke-opacity=".62"/>
+      <path d="M1.5 7v9" stroke="{P("ink")}" stroke-opacity=".22"/>
+    </pattern>
     """
     return "\n".join([
         open_svg(W, H, title, extra_css=css, extra_defs=defs),
@@ -121,11 +113,10 @@ def build_svg(data: dict, static: bool) -> str:
         f'<path d="M21 26V16h3v10zm5 0V12h3v14zm5 0v-7h3v7z" fill="{P("steel_hi")}"/>',
         f'<text x="44" y="24" class="label" style="fill:{P("ink")}">LEETCODE TELEMETRY</text>',
         f'<text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/{username}</text>',
-        f'<path d="M19 56H244L259 71V195H19Z" fill="url(#well)" stroke="{P("rule_hi")}"/>',
-        '<text x="39" y="75" class="label">SOLVED</text>',
+        f'<rect x="19.5" y="54.5" width="240" height="141" rx="4" fill="url(#well)" stroke="{P("rule_hi")}"/>',
+        '<text x="39" y="78" class="label">PROBLEMS SOLVED</text>',
         f'<text x="36" y="136" font-size="58" font-weight="700" letter-spacing="-3.5" fill="{P("ink")}">{metric(total_solved)}</text>',
         solved_bar(solved),
-        f'<path d="M40.5 171v6m50-6v3m50-3v6m50-6v3m49-3v6" stroke="{P("subtle")}"/>',
         difficulty_rows(solved, totals),
         f'<path d="M611.5 56V195" stroke="{P("rule_hi")}"/>',
         '<text x="636" y="73" class="label">DAY MAX STREAK</text>',

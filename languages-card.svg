@@ -1,71 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="288" viewBox="0 0 860 288" role="img" aria-label="Core Language Stack: Rust, TypeScript, Swift, Python, Go / C++" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>Core Language Stack: Rust, TypeScript, Swift, Python, Go / C++</title>
-  <desc>Each square represents one percentage point. Rust 56%, TypeScript 15%, Swift 18%, Python 11%, Go / C++ 0%.</desc>
-  <defs>
-    <pattern id="cells" width="16" height="16" patternUnits="userSpaceOnUse">
-      <path d="M0 0H16V16H0Z" fill="none" stroke="#101318" stroke-width="4"/>
-    </pattern>
-  </defs>
-  <style>
-  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #f3f4f6; }
-  .heading { font-size: 22px; font-weight: 650; }
-  .mono { font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace; }
-  .measure { font-size: 17px; font-weight: 600; }
-  .language { font-size: 16px; font-weight: 650; }
-  .work { fill: #c9ced6; font-size: 13px; }
-  .note { fill: #abb3c0; font-size: 11px; }
-</style>
-  <rect x=".5" y=".5" width="859" height="287" rx="8" fill="#101318" stroke="#363d49"/>
-  <text class="heading" x="24" y="33">Core Language Stack</text>
-  <text class="mono note" x="836" y="29" text-anchor="end" letter-spacing=".65">SELECTED PROJECTS</text>
-  <path d="M24 46.5H836 M24 244.5H836" fill="none" stroke="#343b46"/>
-  <g transform="translate(32 67)" aria-hidden="true">
-    <rect x="0" y="0" width="160" height="16" fill="#f2ce92"/>
-<rect x="0" y="16" width="160" height="16" fill="#f2ce92"/>
-<rect x="0" y="32" width="160" height="16" fill="#f2ce92"/>
-<rect x="0" y="48" width="160" height="16" fill="#f2ce92"/>
-<rect x="0" y="64" width="160" height="16" fill="#f2ce92"/>
-<rect x="0" y="80" width="96" height="16" fill="#f2ce92"/>
-<rect x="96" y="80" width="64" height="16" fill="#d1d6df"/>
-<rect x="0" y="96" width="160" height="16" fill="#d1d6df"/>
-<rect x="0" y="112" width="16" height="16" fill="#d1d6df"/>
-<rect x="16" y="112" width="144" height="16" fill="#a5aebb"/>
-<rect x="0" y="128" width="144" height="16" fill="#a5aebb"/>
-<rect x="144" y="128" width="16" height="16" fill="#7b8798"/>
-<rect x="0" y="144" width="160" height="16" fill="#7b8798"/>
-    <rect width="160" height="160" fill="url(#cells)"/>
-    <path d="M-6 7V-6H7 M153 166h13v-13" fill="none" stroke="#939eab"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="288" viewBox="0 0 860 288" role="img" aria-label="Core Language Stack: Rust 56%, TypeScript 15%, Swift 18%, Python 11%, Go / C++ 0%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Core Language Stack: Rust 56%, TypeScript 15%, Swift 18%, Python 11%, Go / C++ 0%</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion: no-preference) {
+  @keyframes settleIndex { from { stroke: #efe3cf; } to { stroke: #373f52; } }
+  .plate-index { animation: settleIndex .6s ease-out; }
+}</style>
+<defs>
+  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
+  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+<pattern id="unavailable" width="6" height="6" patternUnits="userSpaceOnUse">
+  <rect width="6" height="6" fill="#151820"/>
+  <path d="M-1 1l2-2m-2 8 8-8m-2 8 2-2" stroke="#7d8799"/>
+</pattern></defs>
+
+  <desc>Each colored cell represents one percentage point of bytes among the listed groups. Hatching marks unavailable data.</desc>
+  <rect x="0.5" y="0.5" width="859" height="287" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
+  <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f4f6">
+    <text x="24" y="33" font-size="22" font-weight="650">Core Language Stack</text>
+    <text x="836" y="30" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#a1a9b8">Selected Systems</text>
+    <path d="M24 46.5H836 M24 244.5H836 M222 95.5H836 M222 131.5H836 M222 167.5H836 M222 203.5H836" fill="none" stroke="#242936"/>
+    <g aria-hidden="true">
+      <rect x="24.5" y="58.5" width="181" height="177" rx="4" fill="#080a0d" stroke="#373f52"/>
+      <g transform="translate(36 68)"><rect x="0" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="112" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="128" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="144" y="0" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="0" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="112" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="128" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="144" y="16" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="0" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="112" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="128" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="144" y="32" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="0" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="112" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="128" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="144" y="48" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="0" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="112" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="128" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="144" y="64" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="0" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="16" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="32" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="48" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="64" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="80" y="80" width="14" height="14" rx="2" fill="#c79263"/>
+<rect x="96" y="80" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="112" y="80" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="128" y="80" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="144" y="80" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="0" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="16" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="32" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="48" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="64" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="80" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="96" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="112" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="128" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="144" y="96" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="0" y="112" width="14" height="14" rx="2" fill="#7c9cb8"/>
+<rect x="16" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="32" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="48" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="64" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="80" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="96" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="112" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="128" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="144" y="112" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="0" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="16" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="32" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="48" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="64" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="80" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="96" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="112" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="128" y="128" width="14" height="14" rx="2" fill="#e0cfb4"/>
+<rect x="144" y="128" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="0" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="16" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="32" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="48" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="64" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="80" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="96" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="112" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="128" y="144" width="14" height="14" rx="2" fill="#64a382"/>
+<rect x="144" y="144" width="14" height="14" rx="2" fill="#64a382"/></g>
+      <path class="plate-index" d="M32.5 75V64.5H43" fill="none" stroke="#373f52"/>
+    </g>
+    <g>
+    <rect x="222" y="70" width="14" height="14" rx="2" fill="#c79263"/>
+    <text x="250" y="82" font-size="16" font-weight="600">Rust</text>
+    <text x="410" y="82" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600">56%</text>
+    <text x="436" y="81" font-size="13" fill="#a1a9b8">Systems agent runtimes, Tauri v2 desktop, thread pools</text>
   </g>
-  <path d="M222 93.5H836 M222 129.5H836 M222 165.5H836 M222 201.5H836" fill="none" stroke="#343b46"/>
-  <g>
-    <path d="M223 70h10v10h-10Z" fill="#f2ce92"/>
-    <text class="language" x="246" y="81">Rust</text>
-    <text class="measure mono" x="412" y="81" text-anchor="end" style="fill:#f2ce92">56%</text>
-    <text class="work" x="438" y="80">Systems agent runtimes, Tauri v2 desktop, thread pools</text>
+<g>
+    <rect x="222" y="106" width="14" height="14" rx="2" fill="#7c9cb8"/>
+    <text x="250" y="118" font-size="16" font-weight="600">TypeScript</text>
+    <text x="410" y="118" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600">15%</text>
+    <text x="436" y="117" font-size="13" fill="#a1a9b8">Algorand x402 contracts, React, client engines</text>
   </g>
-  <g>
-    <path d="M223 106h10v10h-10Z" fill="#d1d6df"/>
-    <text class="language" x="246" y="117">TypeScript</text>
-    <text class="measure mono" x="412" y="117" text-anchor="end">15%</text>
-    <text class="work" x="438" y="116">Algorand x402 contracts, React, client engines</text>
+<g>
+    <rect x="222" y="142" width="14" height="14" rx="2" fill="#e0cfb4"/>
+    <text x="250" y="154" font-size="16" font-weight="600">Swift</text>
+    <text x="410" y="154" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600">18%</text>
+    <text x="436" y="153" font-size="13" fill="#a1a9b8">Ensembyte Hydra agent heads, macOS worktrees</text>
   </g>
-  <g>
-    <path d="M223 142h10v10h-10Z" fill="#a5aebb"/>
-    <text class="language" x="246" y="153">Swift</text>
-    <text class="measure mono" x="412" y="153" text-anchor="end">18%</text>
-    <text class="work" x="438" y="152">Ensembyte Hydra agent heads, macOS worktrees</text>
+<g>
+    <rect x="222" y="178" width="14" height="14" rx="2" fill="#64a382"/>
+    <text x="250" y="190" font-size="16" font-weight="600">Python</text>
+    <text x="410" y="190" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600">11%</text>
+    <text x="436" y="189" font-size="13" fill="#a1a9b8">DrishtiNet attack graphs, ML pipelines, automation</text>
   </g>
-  <g>
-    <path d="M223 178h10v10h-10Z" fill="#7b8798"/>
-    <text class="language" x="246" y="189">Python</text>
-    <text class="measure mono" x="412" y="189" text-anchor="end">11%</text>
-    <text class="work" x="438" y="188">DrishtiNet attack graphs, ML pipelines, automation</text>
+<g>
+    <rect x="222" y="214" width="14" height="14" rx="2" fill="#7d8799"/>
+    <text x="250" y="226" font-size="16" font-weight="600">Go / C++</text>
+    <text x="410" y="226" text-anchor="end" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600">0%</text>
+    <text x="436" y="225" font-size="13" fill="#a1a9b8">Low-level IPC, socket protocols, system probes</text>
   </g>
-  <g>
-    <path d="M223 214h10v10h-10Z" fill="#566273"/>
-    <text class="language" x="246" y="225">Go / C++</text>
-    <text class="measure mono" x="412" y="225" text-anchor="end">0%</text>
-    <text class="work" x="438" y="224">Low-level IPC, socket protocols, system probes</text>
+    <text x="24" y="271" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#a1a9b8">GitHub Linguist · Byte share within the five listed language groups across Selected Systems</text>
   </g>
-  <text class="mono note" x="24" y="271">Source: GitHub Linguist · Share of bytes among the listed languages in Selected Systems</text>
 </svg>

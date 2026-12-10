@@ -3,7 +3,7 @@
 
 <div align="center">
 
-<img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty: Systems and AI Engineer" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty: Systems and AI Engineer" /></picture>
 <br>
 <code>
 <a href="#whoami">[&nbsp;whoami&nbsp;]</a> &middot; <a href="#projects">[&nbsp;projects&nbsp;]</a> &middot; <a href="#hackathons">[&nbsp;hackathons&nbsp;]</a> &middot; <a href="#metrics">[&nbsp;metrics&nbsp;]</a> &middot; <a href="#languages">[&nbsp;languages&nbsp;]</a> &middot; <a href="#contact">[&nbsp;contact&nbsp;]</a>
@@ -26,7 +26,7 @@
 <a id="projects"></a>
 <h3>Selected Systems</h3>
 
-<a href="https://github.com/soumyachk101/Ensembyte"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></a><br><a href="https://ensembyte.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Ensembyte live demo" /></a>
+<a href="https://github.com/soumyachk101/Ensembyte"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-ensembyte.svg#still"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></picture></a><br><a href="https://ensembyte.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Ensembyte live demo" /></a>
 <br><br>
 <a href="https://github.com/soumyachk101/Veylqorix"><img src="./assets/card-veylqorix.svg" width="860" alt="soumyachk101/Veylqorix: code security and quality gate platform with Rust engine" /></a><br><a href="https://veylqorix.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Veylqorix live demo" /></a>
 <br><br>
@@ -50,6 +50,8 @@
 <a href="https://ensembyte.vercel.app"><img src="./badges/ensembyte.svg" alt="Ensembyte live app" /></a>&nbsp;<a href="https://veylqorix.vercel.app"><img src="./badges/veylqorix.svg" alt="Veylqorix live app" /></a>&nbsp;<a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a><br><a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>&nbsp;<a href="./ISRO_Hackathon_Certificate.png"><img src="./badges/isro-cert.svg" alt="ISRO Bharatiya Antariksh Hackathon certificate" /></a>&nbsp;<a href="./Hacktoberfest_Certificate.png"><img src="./badges/hacktoberfest-cert.svg" alt="AKI HACKS x Hacktoberfest '26 participation certificate" /></a>&nbsp;<a href="./SWOC_Season_7_Badge.png"><img src="./badges/swoc-cert.svg" alt="Social Winter of Code Season 7 Contributor badge" /></a>
 <br><br>
 <a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./Google_DeepMind_Buildathon_Card.png" width="860" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist Achievement: Soumya Chakraborty (@soumyachk101)" /></a>
+
+<p><strong>Google DeepMind × Google Cloud Startup Buildathon ’26 — Regional Finalist.</strong> Our team was one of 10 shortlisted from 22,000+ teams across eastern India.</p>
 <br><br>
 <a href="./SWOC_Season_7_Badge_Card.png"><img src="./SWOC_Season_7_Badge_Card.png" width="860" alt="Social Winter of Code Season 7 Contributor Badge Pass: Soumya Chakraborty (@soumyachk101)" /></a>
 
@@ -62,14 +64,14 @@
 
 <a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-badges.svg#still"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a>
 <br><br>
 <a id="contributions"></a>
 <a href="https://github.com/soumyachk101"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></a>
+<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></picture></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -85,7 +87,7 @@
 <a id="languages"></a>
 <h3>Languages</h3>
 
-<img src="./languages-card.svg" width="860" alt="Core language stack: Rust, TypeScript, Swift, Python, Go / C++" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="Core language stack: Rust, TypeScript, Swift, Python, Go / C++" /></picture>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />

@@ -1,92 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308"
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="still"
+     width="860" height="308" viewBox="0 0 860 308"
      role="img" aria-label="Soumya Chakraborty: Systems &amp; AI Engineer"
      text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
   <title>Soumya Chakraborty: Systems &amp; AI Engineer</title>
-  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Three branching signal paths cross a stack of graphite plates beneath the SC monogram. Profile figures: 12,904 contributions in 12 months, a 253-day active streak, 464 LeetCode problems including 91 Hard, 235 active LeetCode days.</desc>
+  <desc>Soumya builds multi-agent runtimes, deterministic PR analyzers, and attack-path security graphs in Kolkata. Curved grooves catch the light across the metal SC monogram. Profile figures: 12,898 contributions in 12 months, a 253-day active streak, 464 LeetCode problems including 91 Hard, 235 active LeetCode days.</desc>
   <defs>
-    <linearGradient id="ground" x2="1" y2="0.3">
-      <stop stop-color="#101318"/>
-      <stop offset="0.62" stop-color="#12151c"/>
-      <stop offset="1" stop-color="#1e232c"/>
+    <radialGradient id="ground" cx="78%" cy="35%" r="78%">
+      <stop stop-color="#20252d"/>
+      <stop offset=".65" stop-color="#12151c"/>
+      <stop offset="1" stop-color="#0c0e12"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".08" y1=".1" x2=".92" y2=".9">
+      <stop stop-color="#434e5e"/>
+      <stop offset=".22" stop-color="#bdcbd0"/>
+      <stop offset=".37" stop-color="#75848b"/>
+      <stop offset=".51" stop-color="#39414c"/>
+      <stop offset=".72" stop-color="#ab9a83"/>
+      <stop offset=".83" stop-color="#ded2b9"/>
+      <stop offset="1" stop-color="#606975"/>
     </linearGradient>
-    <linearGradient id="silicon" x2="1" y2="1">
-      <stop stop-color="#525863"/>
-      <stop offset="0.5" stop-color="#343943"/>
-      <stop offset="1" stop-color="#252a32"/>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#efe3cf"/>
+      <stop offset=".44" stop-color="#e0cfb4"/>
+      <stop offset=".72" stop-color="#756c60"/>
+      <stop offset="1" stop-color="#c3b59f"/>
     </linearGradient>
-    <pattern id="field" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.8" fill="#a1a9b8" opacity="0.23"/>
-    </pattern>
+    <path id="sc" d="M122 21L106 44H73C54 44 45 49 45 58
+      C45 65 51 69 65 72L83 76C105 81 116 91 116 110
+      C116 137 94 155 60 155H4L20 132H60C78 132 87 126 87 116
+      C87 109 81 105 67 102L48 98C25 93 16 82 16 64
+      C16 38 39 21 74 21Z
+      M244 4L228 27H199C167 27 147 53 147 85
+      C147 107 160 119 182 119H226L210 142H179
+      C142 142 118 122 118 88C118 43 153 8 199 8H219Q234 8 244 4Z"/>
+    <clipPath id="letter-face"><use xlink:href="#sc"/></clipPath>
+    <path id="grooves" d="M-24 0C42 -3 48 -96 125 -96S217 -65 260 -121 M-24 5C42 2 48 -91 125 -91S217 -60 260 -116 M-24 10C42 7 48 -86 125 -86S217 -55 260 -111 M-24 15C42 12 48 -81 125 -81S217 -50 260 -106 M-24 20C42 17 48 -76 125 -76S217 -45 260 -101 M-24 25C42 22 48 -71 125 -71S217 -40 260 -96 M-24 30C42 27 48 -66 125 -66S217 -35 260 -91 M-24 35C42 32 48 -61 125 -61S217 -30 260 -86 M-24 40C42 37 48 -56 125 -56S217 -25 260 -81 M-24 45C42 42 48 -51 125 -51S217 -20 260 -76 M-24 50C42 47 48 -46 125 -46S217 -15 260 -71 M-24 55C42 52 48 -41 125 -41S217 -10 260 -66 M-24 60C42 57 48 -36 125 -36S217 -5 260 -61 M-24 65C42 62 48 -31 125 -31S217 0 260 -56 M-24 70C42 67 48 -26 125 -26S217 5 260 -51 M-24 75C42 72 48 -21 125 -21S217 10 260 -46 M-24 80C42 77 48 -16 125 -16S217 15 260 -41 M-24 85C42 82 48 -11 125 -11S217 20 260 -36 M-24 90C42 87 48 -6 125 -6S217 25 260 -31 M-24 95C42 92 48 -1 125 -1S217 30 260 -26 M-24 100C42 97 48 4 125 4S217 35 260 -21 M-24 105C42 102 48 9 125 9S217 40 260 -16 M-24 110C42 107 48 14 125 14S217 45 260 -11 M-24 115C42 112 48 19 125 19S217 50 260 -6 M-24 120C42 117 48 24 125 24S217 55 260 -1 M-24 125C42 122 48 29 125 29S217 60 260 4 M-24 130C42 127 48 34 125 34S217 65 260 9 M-24 135C42 132 48 39 125 39S217 70 260 14 M-24 140C42 137 48 44 125 44S217 75 260 19 M-24 145C42 142 48 49 125 49S217 80 260 24 M-24 150C42 147 48 54 125 54S217 85 260 29 M-24 155C42 152 48 59 125 59S217 90 260 34 M-24 160C42 157 48 64 125 64S217 95 260 39 M-24 165C42 162 48 69 125 69S217 100 260 44 M-24 170C42 167 48 74 125 74S217 105 260 49 M-24 175C42 172 48 79 125 79S217 110 260 54 M-24 180C42 177 48 84 125 84S217 115 260 59 M-24 185C42 182 48 89 125 89S217 120 260 64 M-24 190C42 187 48 94 125 94S217 125 260 69 M-24 195C42 192 48 99 125 99S217 130 260 74 M-24 200C42 197 48 104 125 104S217 135 260 79 M-24 205C42 202 48 109 125 109S217 140 260 84 M-24 210C42 207 48 114 125 114S217 145 260 89 M-24 215C42 212 48 119 125 119S217 150 260 94 M-24 220C42 217 48 124 125 124S217 155 260 99 M-24 225C42 222 48 129 125 129S217 160 260 104 M-24 230C42 227 48 134 125 134S217 165 260 109 M-24 235C42 232 48 139 125 139S217 170 260 114 M-24 240C42 237 48 144 125 144S217 175 260 119 M-24 245C42 242 48 149 125 149S217 180 260 124 M-24 250C42 247 48 154 125 154S217 185 260 129 M-24 255C42 252 48 159 125 159S217 190 260 134 M-24 260C42 257 48 164 125 164S217 195 260 139 M-24 265C42 262 48 169 125 169S217 200 260 144 M-24 270C42 267 48 174 125 174S217 205 260 149 M-24 275C42 272 48 179 125 179S217 210 260 154 M-24 280C42 277 48 184 125 184S217 215 260 159 M-24 285C42 282 48 189 125 189S217 220 260 164"/>
+    <path id="c-edge" d="M118 88C118 43 153 8 199 8H219Q234 8 244 4L228 27"/>
+    <mask id="edge-only" maskUnits="userSpaceOnUse" x="114" y="1" width="134" height="91">
+      <use xlink:href="#c-edge" fill="none" stroke="white" stroke-width="2.6"/>
+    </mask>
+    <linearGradient id="reflection">
+      <stop stop-color="#fff8eb" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#fff8eb"/>
+      <stop offset="1" stop-color="#fff8eb" stop-opacity="0"/>
+    </linearGradient>
     <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
-      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
-      .caption { fill: #b7beca; font-size: 10.5px; letter-spacing: 0.6px; }
-      .count { fill: #f3f4f6; font-size: 27px; font-weight: 600; }
+      :root:target * { animation: none !important; }
+      text { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
+      .caption { fill: #a1a9b8; font-size: 10.5px; letter-spacing: .45px; }
+      .count { fill: #f3f4f6; font-size: 25px; font-weight: 600; }
       @media (prefers-reduced-motion: no-preference) {
-        .identity { animation: settle .45s cubic-bezier(.22,1,.36,1) both; }
-        @keyframes settle { from { transform: translateY(4px); } to { transform: none; } }
+        .face-light { animation: face-pass 2.8s cubic-bezier(.77,0,.175,1) .16s 1; }
+        .reflection { animation: edge-pass 1.15s linear 1.15s 1; }
+        @keyframes face-pass {
+          from { transform: translateX(0); }
+          to { transform: translateX(397px); }
+        }
+        @keyframes edge-pass {
+          from { transform: translateX(0); }
+          to { transform: translateX(195px); }
+        }
       }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
-  <path d="M635 1H854Q859 1 859 6V302Q859 307 854 307H501Z" fill="url(#field)"/>
-  <path d="M635 1L501 307" fill="none" stroke="#373f52" opacity="0.65"/>
+  <rect x=".5" y=".5" width="859" height="307" rx="6" fill="url(#ground)" stroke="#373f52"/>
+  <text x="36" y="41" class="mono caption">KOLKATA, IN · UTC+5:30</text>
+  <text x="824" y="41" class="mono caption" text-anchor="end" style="fill:#e0cfb4">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
 
-  <g transform="translate(34 32)" fill="none" stroke="#f2ce92" stroke-width="1.6">
-    <path d="M0 3H6L10 -1H16M6 3L10 7H16"/>
-    <path d="M15 -3H19V1H15ZM15 5H19V9H15Z" fill="#f2ce92" stroke="none"/>
-  </g>
-  <text x="65" y="39" class="mono caption">KOLKATA, IN · UTC+5:30</text>
-  <text class="identity" x="34" y="111" fill="#f3f4f6" font-size="49" font-weight="700" letter-spacing="-2.3">Soumya Chakraborty</text>
-  <text x="36" y="149" fill="#c8cdd5" font-size="15.5">
+  <text x="33" y="114" fill="#f3f4f6" font-size="50" font-weight="700" letter-spacing="-1.8">Soumya Chakraborty</text>
+  <text x="36" y="152" fill="#c8cdd5" font-size="16">
     <tspan x="36">Systems engineer building multi-agent runtimes,</tspan>
-    <tspan x="36" dy="23">deterministic PR analyzers, and attack-path security graphs.</tspan>
+    <tspan x="36" dy="24">deterministic PR analyzers, and attack-path security graphs.</tspan>
   </text>
 
-  <path d="M36 204H523" stroke="#414753"/>
+  <path d="M36 210.5H520" stroke="#373f52"/>
   <g class="mono">
-    <text x="34" y="246" class="count" style="fill:#f2ce92">12,904</text>
-    <text x="172" y="246" class="count">253d</text>
-    <text x="287" y="246" class="count">464</text>
-    <text x="406" y="246" class="count">235</text>
+    <text x="35" y="249" class="count" style="fill:#e0cfb4">12,898</text>
+    <text x="176" y="249" class="count">253d</text>
+    <text x="291" y="249" class="count">464</text>
+    <text x="429" y="249" class="count">235</text>
     <g class="caption">
-      <text x="36" y="271">12M CONTRIBUTIONS</text>
-      <text x="173" y="271">ACTIVE STREAK</text>
-      <text x="288" y="271">LC · 91 Hard</text>
-      <text x="407" y="271">LC ACTIVE DAYS</text>
+      <text x="36" y="272">12M CONTRIBUTIONS</text>
+      <text x="177" y="272">ACTIVE STREAK</text>
+      <text x="292" y="272">LC SOLVED · 91 HARD</text>
+      <text x="430" y="272">LC ACTIVE DAYS</text>
     </g>
   </g>
-  <g aria-hidden="true" stroke-linejoin="round">
-    <path d="M580 191L703 133L830 191V200L706 259L580 201Z" fill="#11151b" stroke="#3f4651"/>
-    <path d="M580 191L704 132L830 191L706 250Z" fill="#212630" stroke="#69717e"/>
-    <path d="M594 187L706 240L815 188M608 178L721 231M625 170L737 224M641 163L753 216"
-          fill="none" stroke="#373e4b"/>
-    <path d="M580 163L704 104L830 163V173L706 232L580 173Z" fill="#13171e" stroke="#454c57"/>
-    <path d="M580 163L704 104L830 163L706 222Z" fill="#303640" stroke="#737a86"/>
-    <path d="M612 162L644 147L677 163L704 151L738 167L772 151M677 163V177L705 190L735 176"
-          fill="none" stroke="#99a1ae" stroke-width="1.5"/>
-    <path d="M580 135L704 76L830 135V145L706 204L580 145Z" fill="#1c2129" stroke="#68707b"/>
-    <path d="M580 135L704 76L830 135L706 194Z" fill="url(#silicon)" stroke="#b3b6b9"/>
-    <g fill="none" stroke="#838996" stroke-width="1.25">
-      <path d="M591 135L623 120H638L654 112M608 143L630 133H651L662 127M660 162L677 154H700L716 146"/>
-      <path d="M717 101L733 109H746L766 119M753 141L773 132H791"/>
+
+  <g transform="translate(547 69) scale(1.12)" aria-hidden="true" stroke-linejoin="round">
+    <use xlink:href="#sc" transform="translate(7 10)" fill="#151820" stroke="#494e57"/>
+    <use xlink:href="#sc" transform="translate(4 6)" fill="#353942" stroke="#646973"/>
+    <use xlink:href="#sc" fill="url(#face)" stroke="url(#rim)" stroke-width="2.2"/>
+    <g clip-path="url(#letter-face)" fill="none">
+      <g class="face-light">
+        <path d="M-89 -8h66l-57 180h-66Z" fill="url(#reflection)" opacity=".7"/>
+        <path d="M-19 -8h3l-57 180h-3Z" fill="#fff8eb" opacity=".46"/>
+      </g>
+      <use xlink:href="#grooves" transform="translate(0 .85)" stroke="#ddd6ca" stroke-opacity=".35" stroke-width=".65"/>
+      <use xlink:href="#grooves" stroke="#282c34" stroke-opacity=".84" stroke-width=".9"/>
     </g>
-    <path d="M610 140L637 153L667 139L690 150L714 139M690 150V158L710 168H729L738 172M690 150L691 138L670 128"
-          fill="none" stroke="#f2ce92" stroke-width="2.2"/>
-    <g fill="#f2ce92">
-      <ellipse cx="611" cy="140" rx="4" ry="2.3"/>
-      <ellipse cx="738" cy="172" rx="4" ry="2.3"/>
-      <ellipse cx="670" cy="128" rx="4" ry="2.3"/>
+    <use xlink:href="#c-edge" fill="none" stroke="#e0cfb4" stroke-width="1.65"/>
+    <g mask="url(#edge-only)">
+      <rect class="reflection" x="59" y="1" width="48" height="91" fill="url(#reflection)"/>
     </g>
-    <path d="M659 115L704 94L751 116V128L706 149L659 127Z" fill="#171b23" stroke="#9198a2"/>
-    <path d="M659 115L704 94L751 116L706 137Z" fill="#2a2f38" stroke="#d1c8ba"/>
-    <g transform="matrix(.82 .39 -.68 .33 705 115)" fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
-      <path d="M-2 -18L-20 -18L-26 -12L-26 -3L-20 2L-4 2L-4 14L-10 20L-26 20" stroke="#f3f4f6"/>
-      <path d="M26 -13L20 -19L4 -19L-2 -13L-2 13L4 19L20 19L26 13" stroke="#f2ce92"/>
-    </g>
-  </g>
-  <g class="mono" text-anchor="end">
-    <text x="826" y="39" class="caption" style="fill:#f2ce92">OPEN FOR SYSTEMS &amp; DEVTOOLS</text>
-    <text x="826" y="284" class="caption">SC-26  //  SYSTEMS &amp; AI</text>
   </g>
 </svg>

@@ -1,4 +1,4 @@
-"""Render the GitHub streak graph and LeetCode calendar cards.
+"""Render a GitHub streak on a branch graph and a LeetCode streak on a folded leaf.
 
 [INPUT]: Profile contribution, calendar and solved counts from data/*.json.
 [OUTPUT]: render_card writes an SVG to out_path. main writes both profile cards.
@@ -18,10 +18,13 @@ W, H = 860, 188
 def _metric(metric: tuple, x: int, centered: bool) -> str:
     value, label, note = metric
     anchor = ' text-anchor="middle"' if centered else ""
+    width = 242 if centered else 198
+    value_size = min(40, width / max(1, len(str(value)) * .62))
+    note_size = min(12, width / max(1, len(str(note)) * .62))
     return f"""<g{anchor}>
   <text x="{x}" y="81" class="label">{escape(str(label).upper())}</text>
-  <text x="{x if centered else x - 2}" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">{escape(str(value))}</text>
-  <text x="{x}" y="{152 if centered else 153}" class="note">{escape(str(note))}</text>
+  <text x="{x if centered else x - 2}" y="127" fill="#f3f4f6" font-size="{value_size:g}" font-weight="600" letter-spacing="-2">{escape(str(value))}</text>
+  <text x="{x}" y="{152 if centered else 153}" class="note" style="font-size:{note_size:.1f}px">{escape(str(note))}</text>
 </g>"""
 
 
@@ -29,30 +32,28 @@ def _commit_graph(current, longest, accent: str, accent_hi: str) -> str:
     try:
         current, longest = int(current), int(longest)
     except (ValueError, TypeError):
-        return ""
-    if longest <= 0:
-        return ""
+        progress = None
+        title = "Streak comparison unavailable"
+    else:
+        progress = min(1, max(0, current / longest)) if longest > 0 else 0
+        title = f"Current streak: {current} of {longest} days"
 
-    # The fork is the track. Its colored extent measures current / longest streak.
-    progress = min(1, max(0, current / longest))
-    end = 240 + 117 * progress
-    fork = "M240 95H264Q271 95 277 102L292 119Q297 125 306 125"
-    parts = [
-        f'<g><title>Current streak: {current} of {longest} days</title>',
-        f'<path d="M222 125H360{fork}" fill="none" stroke="#373f52" stroke-width="2.5" stroke-linecap="round"/>',
-        '<circle cx="222" cy="125" r="4" fill="#080a0d" stroke="#7d8799" stroke-width="2"/>',
-    ]
-    if progress > 0:
-        parts.extend([
-            f'<clipPath id="streak-progress"><rect x="233" y="86" width="{end - 233 + (7 if progress == 1 else 0):.2f}" height="48"/></clipPath>',
-            '<g clip-path="url(#streak-progress)">',
-            f'<path class="route" d="{fork}H357" fill="none" stroke="{accent_hi}" stroke-width="2.5" stroke-linecap="round"/>',
-            f'<g fill="#080a0d" stroke="{accent}" stroke-width="2"><circle cx="240" cy="95" r="4"/><circle cx="307" cy="125" r="4"/></g>',
-            f'<circle cx="357" cy="125" r="6" fill="#080a0d" stroke="{accent_hi}" stroke-width="2"/><circle cx="357" cy="125" r="2" fill="{accent_hi}"/>',
-            '</g>',
-        ])
-    parts.append("</g>")
-    return "\n".join(parts)
+    branch = "M208 124H224C236 124 240 97 253 97H281C294 97 300 124 312 124H358"
+    highlight = ""
+    if progress:
+        highlight = f"""<clipPath id="streak-progress"><rect x="203" y="90" width="{5 + 150 * progress:.2f}" height="40"/></clipPath>
+    <use href="#commit-branch" clip-path="url(#streak-progress)" color="{accent_hi}"/>"""
+    return f"""<g><title>{title}</title>
+  <text x="360" y="81" text-anchor="end" fill="#a1a9b8" font-size="9" letter-spacing=".6">CURRENT / LONGEST</text>
+  <path d="M208 124H358" fill="none" stroke="#596273"/>
+  <g color="#667181"><g id="commit-branch" fill="#080a0d" stroke="currentColor" stroke-width="1.8">
+    <path d="{branch}" fill="none"/>
+    <circle cx="208" cy="124" r="3"/><circle cx="253" cy="97" r="3.5"/>
+    <circle cx="281" cy="97" r="3.5"/><circle cx="312" cy="124" r="3.5"/>
+  </g></g>
+  {highlight}
+  <path d="M358 119l5 5-5 5-5-5Z" fill="#080a0d" stroke="{accent if progress == 1 else '#667181'}" stroke-width="1.8"/>
+</g>"""
 
 
 def render_card(
@@ -69,6 +70,7 @@ def render_card(
     calendar = hdr_left.upper().startswith("LEETCODE") or os.path.basename(out_path) == "leetcode-streak.svg"
     title = f"{hdr_left}: {center[0]} {center[1]}"
     value, label, note = center
+    value_size = min(46 if calendar else 58, (122 if calendar else 158) / max(1, len(str(value)) * .62))
     value = escape(str(value))
     label = escape(str(label).upper())
     note = escape(str(note))
@@ -81,12 +83,18 @@ def render_card(
     text {{ font-family: {MONO}; }}
     .label {{ fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }}
     .note {{ fill: #a1a9b8; font-size: 12px; }}"""
-    if not static:
-        selector, length = (".page-rule", 140) if calendar else (".route", 160)
-        css += f"""
-    {selector} {{ stroke-dasharray: {length}; }}
-    @media (prefers-reduced-motion: no-preference) {{ {selector} {{ animation: trace .9s .1s both; }} }}
-    @keyframes trace {{ from {{ stroke-dashoffset: {length}; }} to {{ stroke-dashoffset: 0; }} }}"""
+    glint = ""
+    if calendar and not static:
+        css += """
+    @media (prefers-reduced-motion: no-preference) {
+      .leaf-glint { animation: leaf-glint .8s ease-out 1; }
+      @keyframes leaf-glint {
+        0% { transform: translateX(0); opacity: 0; }
+        24%, 65% { opacity: .85; }
+        100% { transform: translateX(111px); opacity: 0; }
+      }
+    }"""
+        glint = f'<path class="leaf-glint" d="M364 76.5h21" opacity="0" stroke="{accent_hi}" stroke-width="2"/>'
 
     parts = [
         open_svg(W, H, title, extra_css=css, extra_defs=defs),
@@ -112,18 +120,19 @@ def render_card(
             _metric(left, 141, centered=True),
             f"""<path d="M277.5 61V162m305-101v101" stroke="#242936"/>
 <g stroke-linejoin="round">
-  <path d="M340 63H520V153Q520 163 508 167L364 165Q352 165 344 159Z" fill="#151820" stroke="#373f52"/>
-  <path d="M345 61H515V147Q515 154 506 159L361 157Q349 157 349 150Z" fill="#25221e" stroke="#595043"/>
-  <path d="M351 58H509V136L494 151H351Z" fill="url(#leaf)" stroke="#93836b"/>
-  <path d="M494 151V136H509" fill="#595043" stroke="#93836b"/>
-  <path d="M362 77H498" stroke="#595043"/>
-  <path class="page-rule" d="M362 77H498" stroke="{accent}" stroke-width="2"/>
-  <path d="M377 53v11m106-11v11" stroke="#0c0e12" stroke-width="7" stroke-linecap="round"/>
-  <path d="M377 53v11m106-11v11" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M342 62L511 65L520 155L357 166Q351 166 351 160Z" fill="#151820" stroke="#49443b"/>
+  <path d="M348 60L514 62L512 154L352 159Z" fill="#29251e" stroke="#6f624e"/>
+  <path d="M351 58H509V127L482 152H351Z" fill="url(#leaf)" stroke="#a9987c"/>
+  <path d="M482 152Q487 143 484 127H509Z" fill="#51483a" stroke="#a9987c"/>
+  <path d="M488 130h12m-12 4h8m-8 4h4" stroke="#82745e"/>
+  <path d="M362 76.5H498" stroke="{accent}"/>
+  {glint}
+  <path d="M372 61h14m88 0h14" stroke="#080a0d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M375 61V54a4 4 0 0 1 8 0v7m94 0V54a4 4 0 0 1 8 0v7" fill="none" stroke="{accent}" stroke-width="2.5"/>
 </g>
 <g text-anchor="middle">
-  <text x="430" y="119" fill="{accent_hi}" font-size="44" font-weight="700" letter-spacing="-3">{value}</text>
-  <text x="430" y="143" class="label" style="fill:{accent}">{label}</text>
+  <text x="430" y="121" fill="{accent_hi}" font-size="{value_size:g}" font-weight="700" letter-spacing="-3">{value}</text>
+  <text x="417" y="143" class="label" style="fill:{accent}">{label}</text>
   <text x="430" y="180" class="note">{note}</text>
 </g>""",
             _metric(right, 714, centered=True),
@@ -132,7 +141,7 @@ def render_card(
         parts.extend([
             f"""<path d="M19 56H369L385 72V168H19Z" fill="#080a0d" stroke="#373f52"/>
 <text x="37" y="80" class="label" style="fill:{accent_hi}">{label}</text>
-<text x="33" y="133" fill="#f3f4f6" font-size="58" font-weight="700" letter-spacing="-3">{value}</text>
+<text x="33" y="133" fill="#f3f4f6" font-size="{value_size:g}" font-weight="700" letter-spacing="-3">{value}</text>
 <text x="37" y="155" class="note">{note}</text>""",
             _commit_graph(center[0], right[0], accent, accent_hi),
             '<path d="M616.5 68V155" stroke="#242936"/>',
@@ -161,7 +170,7 @@ def main() -> None:
     if os.path.exists(contrib_path):
         with open(contrib_path, encoding="utf-8") as f:
             gh = json.load(f)
-        best_count = _count(gh.get("best_day") or {}, "count")
+        best_count = _count(gh.get("best_day") or {}, "count", grouped=True)
         render_card(
             os.path.join(root_dir, "streak-card.svg"),
             "GITHUB SHIPPING VELOCITY",

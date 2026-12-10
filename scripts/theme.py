@@ -1,5 +1,10 @@
 """Anodized Graphite, Titanium & Champagne/Nordic-Pine theme.
 
+[INPUT]: Renderers supply panel dimensions, titles, CSS and SVG definitions.
+[OUTPUT]: Provides palette tokens and SVG frame helpers. Animated frames support the #still image fragment.
+[POS]: The profile generators share this module. README picture sources select the still frame for reduced motion.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+
 Single source of truth for every SVG instrument plate in Soumya Chakraborty's profile.
 Palette architecture:
   - Cool brushed graphite grounds (#0c0e12 / #151820) and crisp 1px hairlines (#242936).
@@ -56,10 +61,13 @@ def crisp_style(extra: str = "") -> str:
         "text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}"
         "@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}"
     )
+    if "@keyframes" in extra:
+        base += ":root:target *{animation:none !important;transition:none !important;}"
     return f"<style>{base}{extra}</style>"
 
 
 def open_svg(w: int, h: int, title: str = "", extra_css: str = "", extra_defs: str = "") -> str:
+    still = ' id="still"' if "@keyframes" in extra_css else ""
     aria = f' role="img" aria-label="{escape(title)}"' if title else ""
     ttl = f"<title>{escape(title)}</title>\n" if title else ""
     defs = (
@@ -75,7 +83,7 @@ def open_svg(w: int, h: int, title: str = "", extra_css: str = "", extra_defs: s
         f"{extra_defs}</defs>"
     )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg"{still} width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}"{aria} text-rendering="geometricPrecision" '
         f'shape-rendering="geometricPrecision">\n{ttl}{crisp_style(extra_css)}\n{defs}\n'
     )
