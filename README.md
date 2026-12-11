@@ -40,6 +40,8 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<a href="https://github.com/apache/shenyu-website/pull/1196"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-apache-shenyu-contribution.svg#still"><img src="./assets/card-apache-shenyu-contribution.svg" width="860" alt="Apache ShenYu: merged PR #1196 fixed a broken Contributor Guide link on the project website" /></picture></a>
+<br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/53442"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-workspace-search.svg#still"><img src="./assets/card-t3-code-workspace-search.svg" width="860" alt="T3 Code: merged PR #53442 fixed case-insensitive workspace search for accented text" /></picture></a>
 <br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/53386"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-cli-docs.svg#still"><img src="./assets/card-t3-code-cli-docs.svg" width="860" alt="T3 Code: merged PR #53386 clarified CLI launcher and background service installation" /></picture></a>
