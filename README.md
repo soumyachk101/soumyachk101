@@ -40,6 +40,10 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<a href="https://github.com/Graphify-Labs/docs/pull/515"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-graphify-docs.svg#still"><img src="./assets/card-graphify-docs.svg" width="860" alt="Graphify Docs: merged PR #515 aligned local Mintlify link checking with CI" /></picture></a>
+<br><br>
+<a href="https://github.com/pingdotgg/t3code/pull/53535"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-secret-request.svg#still"><img src="./assets/card-t3-code-secret-request.svg" width="860" alt="T3 Code: merged PR #53535 preserved line breaks in secret-request instructions" /></picture></a>
+<br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/53482"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-voice-settings.svg#still"><img src="./assets/card-t3-code-voice-settings.svg" width="860" alt="T3 Code: merged PR #53482 clarified when voice dictation updates the draft" /></picture></a>
 <br><br>
 <a href="https://github.com/apache/shenyu-website/pull/1196"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-apache-shenyu-contribution.svg#still"><img src="./assets/card-apache-shenyu-contribution.svg" width="860" alt="Apache ShenYu: merged PR #1196 fixed a broken Contributor Guide link on the project website" /></picture></a>
