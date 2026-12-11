@@ -11,7 +11,6 @@ HOST = "soumya-leetcode.vercel.app"
 LC = {"user": ["soumya-chk101"]}
 GH = {"gh_user": ["soumyachk101"]}
 LIVE = {
-    "/visitor.svg": GH,
     "/card.svg": LC,
     "/badges.svg": LC,
     "/streak.svg": LC,
