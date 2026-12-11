@@ -1,5 +1,5 @@
-<!-- The Telemetry cards and visitor badge use the live soumya-leetcode service.
-     The profile art workflow still refreshes the checked-in artwork and snapshots. -->
+<!-- Live metrics and the visitor badge are rendered by the soumya-leetcode Vercel service.
+     This repository owns the profile layout, project art, achievements and data snapshots. -->
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 <a id="whoami"></a>
 <h3>Who Am I</h3>
 
-<img src="./info-card.svg" width="860" alt="Soumya Chakraborty's engineering profile, languages, projects and hackathon achievements" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101" width="860" alt="Soumya Chakraborty's engineering profile, languages, projects and hackathon achievements" /></picture>
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
@@ -28,13 +28,13 @@
 
 <a href="https://github.com/soumyachk101/Ensembyte"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-ensembyte.svg#still"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></picture></a><br><a href="https://ensembyte.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Ensembyte live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/Veylqorix"><img src="./assets/card-veylqorix.svg" width="860" alt="soumyachk101/Veylqorix: code security and quality gate platform with Rust engine" /></a><br><a href="https://veylqorix.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Veylqorix live demo" /></a>
+<a href="https://github.com/soumyachk101/Veylqorix"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-veylqorix.svg#still"><img src="./assets/card-veylqorix.svg" width="860" alt="soumyachk101/Veylqorix: code security and quality gate platform with Rust engine" /></picture></a><br><a href="https://veylqorix.vercel.app"><img src="./assets/dock-btn-live.svg" alt="Veylqorix live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/VERCODE"><img src="./assets/card-vercode.svg" width="860" alt="soumyachk101/VERCODE: deterministic AI PR review combining static analysis and routed LLMs" /></a><br><a href="https://github.com/soumyachk101/VERCODE"><img src="./assets/dock-btn-arch.svg" alt="VERCODE architecture" /></a>
+<a href="https://github.com/soumyachk101/VERCODE"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-vercode.svg#still"><img src="./assets/card-vercode.svg" width="860" alt="soumyachk101/VERCODE: deterministic AI PR review combining static analysis and routed LLMs" /></picture></a><br><a href="https://github.com/soumyachk101/VERCODE"><img src="./assets/dock-btn-arch.svg" alt="VERCODE architecture" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/Credow"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand with x402 settlement, FusioniX '26 Joint Winner" /></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
+<a href="https://github.com/soumyachk101/Credow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-credow.svg#still"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand with x402 settlement, FusioniX '26 Joint Winner" /></picture></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/DrishtiNet"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: attack-path graph risk engine, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+<a href="https://github.com/soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: attack-path graph risk engine, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -45,7 +45,7 @@
 
 <p>Reached the 17-hackathon milestone in 2026.</p>
 
-<img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./hackathons-card.svg#still"><img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" /></picture>
 <br><br>
 <a href="https://ensembyte.vercel.app"><img src="./badges/ensembyte.svg" alt="Ensembyte live app" /></a>&nbsp;<a href="https://veylqorix.vercel.app"><img src="./badges/veylqorix.svg" alt="Veylqorix live app" /></a>&nbsp;<a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a><br><a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>&nbsp;<a href="./ISRO_Hackathon_Certificate.png"><img src="./badges/isro-cert.svg" alt="ISRO Bharatiya Antariksh Hackathon certificate" /></a>&nbsp;<a href="./Hacktoberfest_Certificate.png"><img src="./badges/hacktoberfest-cert.svg" alt="AKI HACKS x Hacktoberfest '26 participation certificate" /></a>&nbsp;<a href="./SWOC_Season_7_Badge.png"><img src="./badges/swoc-cert.svg" alt="Social Winter of Code Season 7 Contributor badge" /></a>
 <br><br>
@@ -78,7 +78,7 @@
 <br><br>
 
 <a id="highlights"></a>
-<img src="./highlights-card.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/highlights.svg?user=soumya-chk101&amp;gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/highlights.svg?user=soumya-chk101&amp;gh_user=soumyachk101" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" /></picture>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -99,6 +99,6 @@
 <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>&nbsp;<a href="https://x.com/soumya_chk"><img src="./badges/x.svg" alt="X / Twitter" /></a>&nbsp;<a href="https://leetcode.com/u/soumya-chk101/"><img src="./badges/leetcode.svg" alt="LeetCode profile" /></a>&nbsp;<a href="mailto:soumya.chk101@gmail.com"><img src="./badges/email.svg" alt="Email Soumya" /></a>
 
 <br><br>
-<img src="./footer-card.svg" width="860" alt="Soumya Chakraborty: Kolkata, India · Open for systems and devtools collaboration" /><br>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./footer-card.svg#still"><img src="./footer-card.svg" width="860" alt="Soumya Chakraborty: Kolkata, India · Open for systems and devtools collaboration" /></picture><br>
 
 </div>

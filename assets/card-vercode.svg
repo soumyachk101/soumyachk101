@@ -1,44 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="154" viewBox="0 0 860 154" role="img" aria-label="soumyachk101/VERCODE" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>soumyachk101/VERCODE</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; }
-  .title { font-size: 23px; font-weight: 700; letter-spacing: -.55px; }
-  .copy { font-size: 13.5px; }
-  .label { font-size: 12px; font-weight: 600; }
-  .meta, .note { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #a1a9b8; }
-  .wire, .edge, .accent { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: #7d8799; stroke-width: 1.5; }
-  .edge { stroke: #373f52; }
-  .accent { stroke: currentColor; stroke-width: 1.8; }
-  .metal { fill: url(#gBar); stroke: #7d8799; stroke-linejoin: round; }
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="VERCODE: Pull request review" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>VERCODE: Pull request review</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #eff6f0; }
+  .title { font-size: 39px; font-weight: 720; letter-spacing: -1.6px; }
+  .body { font-size: 15.5px; }
+  .label { font-size: 13px; font-weight: 650; }
+  .micro, .legend, .diagram-title, .eyebrow {
+    font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .2px; fill: #adc0b2;
+  }
+  .diagram-title, .eyebrow { font-weight: 650; letter-spacing: 1.1px; }
+  .eyebrow { fill: #9cf2ad; }
+  .honor { fill: #e9c990; font-weight: 650; }
+  .muted { fill: #adc0b2; }
+  .tile { fill: #18271f; stroke: #3a5344; }
+  .wire, .signal, .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: #547462; stroke-width: 1.5px; }
+  .signal { stroke: #9cf2ad; stroke-width: 1.8px; }
+  .glyph { stroke: #9cf2ad; stroke-width: 1.45px; }
+  .gold { stroke: #e9c990; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram-enter { animation: dossier-reveal .8s cubic-bezier(.2,.75,.3,1) both; }
+    @keyframes dossier-reveal { from { opacity: .48; } to { opacity: 1; } }
+  }
 </style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+
+  <linearGradient id="dossier-bg" x1="0" x2="1" y1="0" y2="1">
+    <stop stop-color="#17231c"/><stop offset="1" stop-color="#101713"/>
+  </linearGradient>
+  <pattern id="diagram-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".65" fill="#476451" fill-opacity=".35"/>
+  </pattern>
 </defs>
 
-<rect x="0.5" y="0.5" width="859" height="153" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M463 1H853q6 0 6 6v140q0 6 -6 6H478l-15 -15Z" fill="#080a0d" stroke="#242936"/>
-<g color="#9cb8d1">
-<text x="24" y="28" class="meta" text-anchor="start">Deterministic AI PR review</text>
-<text x="24" y="65" class="title" text-anchor="start">VERCODE</text>
-<text x="440" y="64" class="meta" text-anchor="end">TypeScript · Monorepo</text>
-<text x="24" y="99" class="copy" text-anchor="start">Runs ESLint, Semgrep and secrets checks on a pull request.</text>
-<text x="24" y="119" class="copy" text-anchor="start">A task-routed LLM reviews the diff and posts inline findings.</text>
-<path class="wire" d="M550 42h33q8 0 8 8v10q0 8 8 8h30"/>
-<path class="accent" d="M672 68h31q8 0 8 8v9q0 8 8 8h28m-5 -4 5 4 -5 4"/>
-<path class="metal" d="M508 20h31l11 11v31h-42Z"/>
-<path class="edge" d="M539 21v10h10"/>
-<path class="wire" d="M514 36h7m-3.5 -3.5v7m8 -3.5h13m-24 10h7m4 0h10"/>
-<path class="metal" d="M634 52h33l8 16 -8 16h-33l-8 -16Z"/>
-<path class="wire" d="M644 61l-7 7 7 7m13 -14 7 7 -7 7"/>
-<path class="metal" d="M752 77h63v30h-40l-10 8v-8h-13Z"/>
-<path class="accent" d="M761 87h42m-42 9h26"/>
-<text x="529" y="83" class="label" text-anchor="middle">PR Diff</text>
-<text x="529" y="99" class="note" text-anchor="middle">Parsed</text>
-<text x="651" y="104" class="label" text-anchor="middle">Static</text>
-<text x="651" y="120" class="note" text-anchor="middle">Lint + scan</text>
-<text x="783" y="129" class="label" text-anchor="middle">Routed LLM</text>
-<text x="783" y="145" class="note" text-anchor="middle">Inline findings</text>
+<desc>Run static checks, then route a diff to an LLM. Send the findings back as inline PR comments. TYPESCRIPT / MONOREPO</desc>
+<rect x=".5" y=".5" width="859" height="211" rx="17" fill="url(#dossier-bg)" stroke="#385144"/>
+<path d="M21 1.5H839" stroke="#71917d" stroke-opacity=".35"/>
+<rect x="458" y="15" width="386" height="182" rx="12" fill="#0c1410" stroke="#324a3e"/>
+<rect x="459" y="16" width="384" height="180" rx="11" fill="url(#diagram-grid)"/>
+<text x="28" y="39" class="eyebrow" text-anchor="start">PULL REQUEST REVIEW</text>
+<text x="28" y="79" class="title" text-anchor="start">VERCODE</text>
+<text x="29" y="113" class="body" text-anchor="start">Run static checks, then route a diff to an LLM.</text>
+<text x="29" y="137" class="body" text-anchor="start">Send the findings back as inline PR comments.</text>
+<path d="M29 156H429" stroke="#395345"/>
+<text x="29" y="179" class="legend" text-anchor="start">TYPESCRIPT / MONOREPO</text>
+
+<text x="476" y="42" class="diagram-title" text-anchor="start">REVIEW PIPELINE</text>
+<text x="825" y="42" class="micro" text-anchor="end">03</text>
+<path d="M476 52H825" stroke="#324a3e"/>
+<g transform="translate(476 65)" class="diagram-enter" aria-hidden="true">
+<rect x="1" y="7" width="160" height="111" rx="7" class="tile"/>
+<path d="M1 35h160" class="wire"/>
+<text x="12" y="26" class="micro" text-anchor="start">01  Pull request diff</text>
+<rect x="11" y="44" width="140" height="20" rx="4" fill="#332925" stroke="#694d41"/>
+<rect x="11" y="70" width="140" height="20" rx="4" fill="#203c2a" stroke="#45694e"/>
+<text x="19" y="58" class="micro" text-anchor="start">− older line</text>
+<text x="19" y="84" class="micro" text-anchor="start">+ proposed line</text>
+<text x="12" y="106" class="micro" text-anchor="start">Lint + scan</text>
+<path d="M161 81h22q9 0 9 10v4h13m-6-5 6 5-6 5" class="signal"/>
+<rect x="206" y="31" width="142" height="87" rx="7" class="tile"/>
+<path d="M206 59h142" class="wire"/>
+<text x="218" y="50" class="micro" text-anchor="start">02  Inline finding</text>
+<path d="M220 71h12m-12 7h8" class="glyph"/>
+<text x="240" y="77" class="label" text-anchor="start">Routed LLM</text>
+<path d="M220 93h108 M220 103h72" class="wire"/>
 </g>
 </svg>

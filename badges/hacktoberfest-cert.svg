@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="175" height="32" viewBox="0 0 175 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title id="title">hacktoberfest '26</title>
-  <path d="M5 .5H173.5V25l-6.5 6.5H.5v-26Z" fill="#101318" stroke="#545C67"/>
-  <path d="M5.5 1h24v23l-7 7h-21V5Z" fill="#22272E"/>
-  <g transform="translate(7 8)" fill="none" stroke="#F2CE92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="173" height="32" viewBox="0 0 173 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title id="title">Hacktoberfest ’26</title>
+  <rect x=".5" y=".5" width="172" height="31" rx="9" fill="#101713" stroke="#584a31"/>
+  <rect x="3" y="3" width="25" height="26" rx="6" fill="#302819"/>
+  <g transform="translate(7 8)" color="#e9c990" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <path d="m4.6 5-3 3 3 3m6.8-6 3 3-3 3M9.3 3.5l-2.6 9"/>
   </g>
-  <text x="34" y="20.4" fill="#F1F2F4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">hacktoberfest '26</text>
-  <path d="m157 19 7-7m-5.5 0h5.5v5.5" fill="none" stroke="#B3BAC4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35" y="20" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.25" font-weight="600" fill="#eff6f0">Hacktoberfest ’26</text>
+  <path d="m156 19 6-6m-4.8 0h4.8v4.8" fill="none" stroke="#e9c990" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

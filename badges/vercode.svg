@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="124" height="32" viewBox="0 0 124 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title id="title">vercode repo</title>
-  <path d="M5.5.5h113l5 5v21l-5 5H5.5l-5-5v-21z" fill="#151820" stroke="#373f52"/>
-  <path d="M6 1h24v30H6l-5-5V6z" fill="#121d18"/>
-  <path d="M30.5 6v20" stroke="#373f52"/>
-  <g color="#80bd9c">
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="32" viewBox="0 0 126 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title id="title">VERCODE repo</title>
+  <rect x=".5" y=".5" width="125" height="31" rx="9" fill="#101713" stroke="#3b5948"/>
+  <rect x="3" y="3" width="25" height="26" rx="6" fill="#21372a"/>
+  <g transform="translate(5 6) scale(.62)" color="#9cf2ad" fill="none" stroke="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9.5 11v5q0 3.5 3.5 3.5H16" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <circle cx="9.5" cy="10.5" r="2" fill="currentColor"/>
     <path d="m14.5 15 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="36" y="20" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#f3f4f6">vercode repo</text>
+  <text x="35" y="20" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.25" font-weight="600" fill="#eff6f0">VERCODE repo</text>
 </svg>

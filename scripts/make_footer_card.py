@@ -1,39 +1,30 @@
-"""Draw the profile footer with its branching mark and collaboration details.
+"""Draw the collaboration endplate with a miniature branching bus.
 
-[INPUT]: Uses fixed profile name, location, and collaboration text.
+[INPUT]: Fixed contact copy from the profile. STATIC=1 disables the finite signal pass.
 [OUTPUT]: Writes footer-card.svg in the profile directory.
-[POS]: The profile-art workflow runs this standalone generator.
+[POS]: Compact colophon, immediately below the profile's contact links.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
-
-from pathlib import Path
-
-
-SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="46" viewBox="0 0 860 46"
-     role="img" aria-label="Soumya Chakraborty: Kolkata, India · Open for systems &amp; devtools collaboration"
-     text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>Soumya Chakraborty: Kolkata, India · Open for systems &amp; devtools collaboration</title>
-  <rect x=".5" y=".5" width="859" height="45" rx="6" fill="#101318" stroke="#373f52"/>
-  <g transform="translate(19 23)" fill="none" stroke="#f2ce92" stroke-width="1.5">
-    <path d="M0 0H7L12 -5H18M7 0L12 5H18"/>
-    <path d="M16 -7H20V-3H16ZM16 3H20V7H16Z" fill="#f2ce92" stroke="none"/>
-  </g>
-  <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing=".45">
-    <text x="50" y="27" fill="#f3f4f6" font-weight="600">SOUMYA CHAKRABORTY</text>
-    <text x="840" y="27" fill="#b7beca" text-anchor="end">KOLKATA, IN · UTC+5:30</text>
-  </g>
-  <path d="M223 14L215 32M631 14L623 32" fill="none" stroke="#535c6a"/>
-  <text x="424" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
-        fill="#f2ce92" font-size="14">Open for systems &amp; devtools collaboration</text>
-</svg>
-"""
+import os
+from profile_plate import GOLD, MUTED, PAPER, PINE, RULE, label, plate, text, write
 
 
-def main() -> None:
-    output = Path(__file__).resolve().parent.parent / "footer-card.svg"
-    output.write_text(SVG, encoding="utf-8")
-    print(f"wrote {output.name} (860x46)")
+def build_svg(static=False):
+    route = "M-6 42h25l12-12h34l13-12h30 M18 42h62l11 12h19 M42 42l11-11h13"
+    body = f'''
+      <rect width="123" height="86" fill="#1b2e21"/>
+      <rect width="123" height="86" fill="url(#dimples)"/>
+      <path d="{route}" fill="none" stroke="#5f8d67" stroke-width="2"/>
+      <path class="signal" d="M-6 42h25l12-12h34l13-12h30" fill="none" stroke="{PINE}" stroke-width="2"/>
+      <g fill="{PINE}"><circle cx="108" cy="18" r="3"/><circle cx="110" cy="54" r="3"/></g>
+      <path d="M123 0v86 M636 15v56" fill="none" stroke="{RULE}"/>
+      {label(146,30,"SOUMYA CHAKRABORTY",PINE)}
+      {text(145,58,"Open for systems & devtools collaboration",23,PAPER,weight=600,spacing="-.65")}
+      {label(831,36,"KOLKATA, INDIA",GOLD,anchor="end")}
+      {text(831,57,"UTC+5:30",13,MUTED,mono=True,anchor="end")}
+    '''
+    return plate(86,"Soumya Chakraborty · Contact","Kolkata, India · UTC+5:30. Open for systems and devtools collaboration.",body,motion="@keyframes pulse{0%{stroke-dasharray:16 175;stroke-dashoffset:24}100%{stroke-dasharray:16 175;stroke-dashoffset:-138}}.signal{animation:pulse 1.6s ease-out 1}",static=static)
 
 
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":
+    write("footer-card.svg",build_svg(os.getenv("STATIC")=="1"))

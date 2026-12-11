@@ -1,87 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="282" viewBox="0 0 860 282" role="img" aria-label="soumyachk101/DrishtiNet: Attack-Path Graph Risk Engine" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>soumyachk101/DrishtiNet: Attack-Path Graph Risk Engine</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; }
-  .title { font-size: 23px; font-weight: 700; letter-spacing: -.55px; }
-  .copy { font-size: 13.5px; }
-  .label { font-size: 12px; font-weight: 600; }
-  .meta, .note { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #a1a9b8; }
-  .wire, .edge, .accent { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: #7d8799; stroke-width: 1.5; }
-  .edge { stroke: #373f52; }
-  .accent { stroke: currentColor; stroke-width: 1.8; }
-  .metal { fill: url(#gBar); stroke: #7d8799; stroke-linejoin: round; }
-.station { font-size: 15px; font-weight: 600; }</style>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="DrishtiNet: Local network evidence" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>DrishtiNet: Local network evidence</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #eff6f0; }
+  .title { font-size: 39px; font-weight: 720; letter-spacing: -1.6px; }
+  .body { font-size: 15.5px; }
+  .label { font-size: 13px; font-weight: 650; }
+  .micro, .legend, .diagram-title, .eyebrow {
+    font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .2px; fill: #adc0b2;
+  }
+  .diagram-title, .eyebrow { font-weight: 650; letter-spacing: 1.1px; }
+  .eyebrow { fill: #9cf2ad; }
+  .honor { fill: #e9c990; font-weight: 650; }
+  .muted { fill: #adc0b2; }
+  .tile { fill: #18271f; stroke: #3a5344; }
+  .wire, .signal, .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: #547462; stroke-width: 1.5px; }
+  .signal { stroke: #9cf2ad; stroke-width: 1.8px; }
+  .glyph { stroke: #9cf2ad; stroke-width: 1.45px; }
+  .gold { stroke: #e9c990; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram-enter { animation: dossier-reveal .8s cubic-bezier(.2,.75,.3,1) both; }
+    @keyframes dossier-reveal { from { opacity: .48; } to { opacity: 1; } }
+  }
+</style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
 
-    <linearGradient id="drum-metal">
-      <stop stop-color="#352326"/><stop offset=".22" stop-color="#74464a"/>
-      <stop offset=".39" stop-color="#493136"/><stop offset=".78" stop-color="#231b21"/>
-      <stop offset="1" stop-color="#493036"/>
-    </linearGradient>
-    <linearGradient id="facet" x2=".8" y2="1">
-      <stop stop-color="#e7aaa2"/><stop offset=".45" stop-color="#995f61"/>
-      <stop offset="1" stop-color="#453039"/>
-    </linearGradient></defs>
+  <linearGradient id="dossier-bg" x1="0" x2="1" y1="0" y2="1">
+    <stop stop-color="#17231c"/><stop offset="1" stop-color="#101713"/>
+  </linearGradient>
+  <pattern id="diagram-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".65" fill="#476451" fill-opacity=".35"/>
+  </pattern>
+</defs>
 
-<desc>The garnet route runs from DMZ Edge through IAM Priv and a relay to the critical database. A second branch passes through API Node.</desc>
-<rect x="0.5" y="0.5" width="859" height="281" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<text x="24" y="22" class="label" text-anchor="start">Google DeepMind × Google Cloud Startup Buildathon India 2026</text>
-<text x="836" y="22" class="meta" text-anchor="end">Regional Finalist · Nov 28, 2026</text>
-<text x="24" y="55" class="title" text-anchor="start">DrishtiNet</text>
-<text x="836" y="54" class="meta" text-anchor="end">Python · Innofusion 3.0</text>
-<text x="24" y="79" class="copy" text-anchor="start">Maps attack paths across enterprise networks and ranks nodes by financial blast radius instead of static CVSS scores.</text>
-<path d="M1 95H859V275q0 6 -6 6H7q-6 0 -6 -6Z" fill="#080a0d" stroke="#242936"/>
-<text x="24" y="117" class="label" text-anchor="start">Attack-path risk graph</text>
-<text x="836" y="117" class="note" text-anchor="end">Network topology  /  Blast-radius scoring</text>
-<g color="#d88b88" stroke-linejoin="round" stroke-linecap="round">
-<path d="M1 199l171 -53h496l191 57v18l-114 31H166L1 210Z" fill="#0c0e12" stroke="#242936"/>
-<path d="M1 205l165 42h579l114 -31" fill="none" stroke="#242936"/>
-<ellipse cx="743" cy="215" rx="105" ry="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".32"/>
-<ellipse cx="743" cy="215" rx="82" ry="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".50"/>
-<ellipse cx="743" cy="215" rx="59" ry="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".72"/>
-<path d="M89 201L234 228H478L743 210 M234 228L342 175 M478 228L546 175" fill="none" stroke="#7d8799" stroke-width="2.2" stroke-opacity=".58"/>
-<path d="M89 201H203L275 175H546L647 210H743" fill="none" stroke="#c2706d" stroke-width="4"/>
-<g transform="translate(89 203)" stroke-width="1.7">
-<path class="metal" d="M-43 -2l27 -14 63 13 -27 14Z"/>
-<path d="M-17 -27l19 -9v24l-19 9Z" fill="#151820" stroke="#373f52"/>
-<path class="metal" d="M-29 -4v-39l48 9v39L7 3v-26l-24 -4v26Z"/>
-<path d="M-29 -43l21 -10 48 9 -21 10Z" fill="#373f52" stroke="#a1a9b8"/>
-<path d="M19 -34l21 -10v39L19 5Z" fill="#151820" stroke="#7d8799"/>
-<path d="M-22 -36l33 6" stroke="currentColor" stroke-width="2.5"/>
-</g>
-<path d="M224 228l10 -5 10 5v3l-10 5 -10 -5Z" fill="#151820" stroke="#7d8799"/>
-<path d="M539 175l7 -5 7 5 -7 5Z" fill="#1c1314" stroke="currentColor" stroke-width="2"/>
-<g transform="translate(342 175)" stroke="currentColor" stroke-width="1.8">
-<path d="M-27 0l23 -20 29 12 5 11 -23 12 -30 -7Z" fill="#1c1314"/>
-<path d="M-27 0l23 -20 9 19Z" fill="url(#facet)"/>
-<path d="M5 -1l20 -7m-20 7 2 16m-2 -16 25 4" fill="none"/>
-</g>
-<g transform="translate(478 226)" stroke-width="1.7">
-<path class="metal" d="M-51 -3l28 -16 74 12 -29 17Z"/>
-<path d="M-40 -3l19 -11 60 9 -19 11Z" fill="#080a0d" stroke="#373f52"/>
-<path d="M-40 -3l19 -11v5L-34 -2Z" fill="#7d8799"/>
-<path d="M-21 -14l60 9 -7 4 -53 -8Z" fill="#151820"/>
-<path d="M-20 -5l28 4m-18 -5 28 4" fill="none" stroke="#a1a9b8"/>
-</g>
-<g transform="translate(743 203)" stroke-width="1.8">
-<path d="M-39 0a39 10 0 0 0 78 0v9a39 10 0 0 1 -78 0Z" fill="url(#drum-metal)" stroke="#c2706d"/>
-<ellipse rx="39" ry="10" fill="#1c1314" stroke="currentColor"/>
-</g>
-<g transform="translate(743 190)" stroke-width="1.8">
-<path d="M-39 0a39 10 0 0 0 78 0v9a39 10 0 0 1 -78 0Z" fill="url(#drum-metal)" stroke="#c2706d"/>
-<ellipse rx="39" ry="10" fill="#1c1314" stroke="currentColor"/>
-</g>
-<g transform="translate(743 177)" stroke-width="1.8">
-<path d="M-39 0a39 10 0 0 0 78 0v9a39 10 0 0 1 -78 0Z" fill="url(#drum-metal)" stroke="#c2706d"/>
-<ellipse rx="39" ry="10" fill="#1c1314" stroke="currentColor"/>
-</g>
-<path d="M728 177a15 3.5 0 1 0 30 0a15 3.5 0 1 0 -30 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="89" y="255" class="station" text-anchor="middle">DMZ Edge</text>
-<text x="342" y="144" class="station" text-anchor="middle">IAM Priv</text>
-<text x="478" y="262" class="station" text-anchor="middle">API Node</text>
-<text x="743" y="266" class="station" text-anchor="middle">DB · critical</text>
+<desc>Review network flows and trace paths locally. Export a redacted report you can share. TAURI / PYTHON / SQLITE Buildathon ’26 · Regional Finalist</desc>
+<rect x=".5" y=".5" width="859" height="211" rx="17" fill="url(#dossier-bg)" stroke="#385144"/>
+<path d="M21 1.5H839" stroke="#71917d" stroke-opacity=".35"/>
+<rect x="458" y="15" width="386" height="182" rx="12" fill="#0c1410" stroke="#324a3e"/>
+<rect x="459" y="16" width="384" height="180" rx="11" fill="url(#diagram-grid)"/>
+<text x="28" y="39" class="eyebrow" text-anchor="start">LOCAL NETWORK EVIDENCE</text>
+<text x="28" y="79" class="title" text-anchor="start">DrishtiNet</text>
+<text x="29" y="113" class="body" text-anchor="start">Review network flows and trace paths locally.</text>
+<text x="29" y="137" class="body" text-anchor="start">Export a redacted report you can share.</text>
+<path d="M29 156H429" stroke="#395345"/>
+<text x="29" y="179" class="legend" text-anchor="start">TAURI / PYTHON / SQLITE</text>
+<text x="29" y="197" class="legend honor" text-anchor="start">Buildathon ’26 · Regional Finalist</text>
+<text x="476" y="42" class="diagram-title" text-anchor="start">NETWORK EVIDENCE MAP</text>
+<text x="825" y="42" class="micro" text-anchor="end">05</text>
+<path d="M476 52H825" stroke="#324a3e"/>
+<g transform="translate(476 65)" class="diagram-enter" aria-hidden="true">
+<path d="M39 60 127 24 236 47 319 74 M39 60l88 38 109-51m-109 51 192-24 M127 24v74" class="wire"/>
+<path d="M39 60 127 24 236 47 319 74" class="signal"/>
+<circle cx="319" cy="74" r="22" fill="none" stroke="#e9c990" stroke-opacity=".42"/>
+<circle cx="319" cy="74" r="30" fill="none" stroke="#e9c990" stroke-opacity=".18"/>
+<text x="39" y="89" class="micro" text-anchor="middle">Gateway</text>
+<text x="127" y="14" class="micro" text-anchor="middle">Identity</text>
+<text x="127" y="121" class="micro" text-anchor="middle">API</text>
+<text x="236" y="76" class="micro" text-anchor="middle">Service</text>
+<text x="319" y="121" class="micro honor" text-anchor="middle">Critical DB</text>
+<circle cx="39" cy="60" r="8" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
+<circle cx="39" cy="60" r="2.3" fill="#9cf2ad"/>
+<circle cx="127" cy="24" r="7" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
+<circle cx="127" cy="24" r="2.3" fill="#9cf2ad"/>
+<circle cx="127" cy="98" r="6" fill="#17261e" stroke="#adc0b2" stroke-width="1.8"/>
+<circle cx="127" cy="98" r="2.3" fill="#adc0b2"/>
+<circle cx="236" cy="47" r="7" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
+<circle cx="236" cy="47" r="2.3" fill="#9cf2ad"/>
+<circle cx="319" cy="74" r="9" fill="#17261e" stroke="#e9c990" stroke-width="1.8"/>
+<circle cx="319" cy="74" r="2.3" fill="#e9c990"/>
 </g>
 </svg>
