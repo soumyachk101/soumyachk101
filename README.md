@@ -6,7 +6,7 @@
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty: Systems and AI Engineer" /></picture>
 <br>
 <code>
-<a href="#whoami">[&nbsp;whoami&nbsp;]</a> &middot; <a href="#projects">[&nbsp;projects&nbsp;]</a> &middot; <a href="#hackathons">[&nbsp;hackathons&nbsp;]</a> &middot; <a href="#metrics">[&nbsp;metrics&nbsp;]</a> &middot; <a href="#languages">[&nbsp;languages&nbsp;]</a> &middot; <a href="#contact">[&nbsp;contact&nbsp;]</a>
+<a href="#whoami">[&nbsp;whoami&nbsp;]</a> &middot; <a href="#projects">[&nbsp;projects&nbsp;]</a> &middot; <a href="#open-source">[&nbsp;open source&nbsp;]</a> &middot; <a href="#hackathons">[&nbsp;hackathons&nbsp;]</a> &middot; <a href="#metrics">[&nbsp;metrics&nbsp;]</a> &middot; <a href="#languages">[&nbsp;languages&nbsp;]</a> &middot; <a href="#contact">[&nbsp;contact&nbsp;]</a>
 </code>
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -32,6 +32,15 @@
 <a href="https://github.com/soumyachk101/Credow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-credow.svg#still"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand with x402 settlement, FusioniX '26 Joint Winner" /></picture></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
 <a href="https://github.com/soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: attack-path graph risk engine, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+
+<br><br>
+<img src="./divider.svg" width="860" alt="section divider" />
+<br><br>
+
+<a id="open-source"></a>
+<h3>Open Source Contributions</h3>
+
+<a href="https://github.com/pingdotgg/t3code/pull/53302"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-contribution.svg#still"><img src="./assets/card-t3-code-contribution.svg" width="860" alt="T3 Code: merged PR #53302 fixed a broken link in the OpenTelemetry docs" /></picture></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
