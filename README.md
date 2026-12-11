@@ -1,5 +1,5 @@
-<!-- The profile art workflow refreshes the local telemetry cards hourly.
-     The visitor badge uses the soumya-leetcode service. -->
+<!-- The Telemetry cards and visitor badge use the live soumya-leetcode service.
+     The profile art workflow still refreshes the checked-in artwork and snapshots. -->
 
 <div align="center">
 
@@ -62,16 +62,16 @@
 <a id="metrics"></a><a id="leetcode"></a>
 <h3>Telemetry</h3>
 
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/card.svg?user=soumya-chk101" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-badges.svg#still"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/badges.svg?user=soumya-chk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/badges.svg?user=soumya-chk101" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a>
 <br><br>
 <a id="contributions"></a>
-<a href="https://github.com/soumyachk101"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
+<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-streak.svg?gh_user=soumyachk101" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></picture></a>
+<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/github-heatmap.svg?gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/github-heatmap.svg?gh_user=soumyachk101" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></picture></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
