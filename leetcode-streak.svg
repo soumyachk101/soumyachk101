@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="LEETCODE CADENCE: 213 day max streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>LEETCODE CADENCE: 213 day max streak</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="LEETCODE CADENCE: 214 day max streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>LEETCODE CADENCE: 214 day max streak</title>
 <style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
     text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
     .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
@@ -26,7 +26,7 @@
 <text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/soumya-chk101</text>
 <g text-anchor="middle">
   <text x="141" y="81" class="label">TOTAL ACTIVE DAYS</text>
-  <text x="141" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">235</text>
+  <text x="141" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">236</text>
   <text x="141" y="152" class="note" style="font-size:12.0px">on leetcode</text>
 </g>
 <path d="M277.5 61V162m305-101v101" stroke="#242936"/>
@@ -42,13 +42,13 @@
   <path d="M375 61V54a4 4 0 0 1 8 0v7m94 0V54a4 4 0 0 1 8 0v7" fill="none" stroke="#e0cfb4" stroke-width="2.5"/>
 </g>
 <g text-anchor="middle">
-  <text x="430" y="121" fill="#efe3cf" font-size="46" font-weight="700" letter-spacing="-3">213</text>
+  <text x="430" y="121" fill="#efe3cf" font-size="46" font-weight="700" letter-spacing="-3">214</text>
   <text x="417" y="143" class="label" style="fill:#e0cfb4">DAY MAX STREAK</text>
   <text x="430" y="180" class="note">consistent problem solving</text>
 </g>
 <g text-anchor="middle">
   <text x="714" y="81" class="label">PROBLEMS SOLVED</text>
-  <text x="714" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">464</text>
-  <text x="714" y="152" class="note" style="font-size:12.0px">91 hard · 206 med</text>
+  <text x="714" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">465</text>
+  <text x="714" y="152" class="note" style="font-size:12.0px">91 hard · 207 med</text>
 </g>
 </svg>
