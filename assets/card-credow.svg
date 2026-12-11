@@ -1,47 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="176" viewBox="0 0 860 176" role="img" aria-label="soumyachk101/Credow: Algorand x402 Corporate Credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>soumyachk101/Credow: Algorand x402 Corporate Credit</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; }
-  .title { font-size: 23px; font-weight: 700; letter-spacing: -.55px; }
-  .copy { font-size: 13.5px; }
-  .label { font-size: 12px; font-weight: 600; }
-  .meta, .note { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #a1a9b8; }
-  .wire, .edge, .accent { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: #7d8799; stroke-width: 1.5; }
-  .edge { stroke: #373f52; }
-  .accent { stroke: currentColor; stroke-width: 1.8; }
-  .metal { fill: url(#gBar); stroke: #7d8799; stroke-linejoin: round; }
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="Credow: On-chain corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Credow: On-chain corporate credit</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #eff6f0; }
+  .title { font-size: 39px; font-weight: 720; letter-spacing: -1.6px; }
+  .body { font-size: 15.5px; }
+  .label { font-size: 13px; font-weight: 650; }
+  .micro, .legend, .diagram-title, .eyebrow {
+    font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .2px; fill: #adc0b2;
+  }
+  .diagram-title, .eyebrow { font-weight: 650; letter-spacing: 1.1px; }
+  .eyebrow { fill: #9cf2ad; }
+  .honor { fill: #e9c990; font-weight: 650; }
+  .muted { fill: #adc0b2; }
+  .tile { fill: #18271f; stroke: #3a5344; }
+  .wire, .signal, .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: #547462; stroke-width: 1.5px; }
+  .signal { stroke: #9cf2ad; stroke-width: 1.8px; }
+  .glyph { stroke: #9cf2ad; stroke-width: 1.45px; }
+  .gold { stroke: #e9c990; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram-enter { animation: dossier-reveal .8s cubic-bezier(.2,.75,.3,1) both; }
+    @keyframes dossier-reveal { from { opacity: .48; } to { opacity: 1; } }
+  }
 </style>
 <defs>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
   <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+
+  <linearGradient id="dossier-bg" x1="0" x2="1" y1="0" y2="1">
+    <stop stop-color="#17231c"/><stop offset="1" stop-color="#101713"/>
+  </linearGradient>
+  <pattern id="diagram-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".65" fill="#476451" fill-opacity=".35"/>
+  </pattern>
 </defs>
 
-<rect x="0.5" y="0.5" width="859" height="175" rx="6" fill="url(#gPlate)" stroke="#242936" stroke-width="1"/><line x1="6" y1="1.5" x2="854" y2="1.5" stroke="#373f52" stroke-opacity="0.4" stroke-width="1"/>
-<path d="M463 33H853q6 0 6 6v130q0 6 -6 6H478l-15 -15Z" fill="#080a0d" stroke="#242936"/>
-<g color="#e0cfb4">
-<path d="M1 32H859" class="edge"/>
-<text x="24" y="21" class="label" text-anchor="start">FusioniX &#x27;26</text>
-<text x="836" y="21" class="meta" text-anchor="end">Joint Winner · Algorand</text>
-<text x="24" y="70" class="title" text-anchor="start">Credow</text>
-<text x="440" y="68" class="meta" text-anchor="end">TypeScript · Algorand</text>
-<text x="24" y="99" class="copy" text-anchor="start">Companies issue on-chain credit that recipients claim via x402.</text>
-<text x="24" y="118" class="copy" text-anchor="start">Unspent treasury balances earn yield in an Algorand vault.</text>
-<text x="24" y="156" class="note" text-anchor="start">Atomic treasury  /  Continuous yield</text>
-<text x="483" y="55" class="label" text-anchor="start">Treasury allocation</text>
-<path class="wire" d="M559 108h44l28 -26h48m-5 -4 5 4 -5 4"/>
-<path class="accent" d="M603 108l28 26h48m-5 -4 5 4 -5 4"/>
-<path class="metal" d="M498 96l31 -14 31 14v5h-62Z M502 120h54v5h-54Z"/>
-<path class="wire" d="M508 104v13m8 -13v13m9 -13v13m8 -13v13m9 -13v13m8 -13v13"/>
-<text x="529" y="148" class="label" text-anchor="middle">Treasury</text>
-<path class="metal" d="M691 71h25l6 6v17h-31Z"/>
-<path class="wire" d="M696 80h19m-5 -4 5 4 -5 4"/>
-<text x="733" y="81" class="label" text-anchor="start">x402 claim</text>
-<text x="733" y="97" class="note" text-anchor="start">Instant payment</text>
-<rect x="690" y="121" width="34" height="26" rx="3" class="metal"/>
-<circle cx="707" cy="134" r="7" class="accent"/>
-<path class="accent" d="M707 130v4l3 2"/>
-<text x="733" y="133" class="label" text-anchor="start">Yield vault</text>
-<text x="733" y="149" class="note" text-anchor="start">Unspent balance</text>
+<desc>Issue corporate credit on Algorand. Recipients claim via x402; the rest stays in a vault. TYPESCRIPT / ALGORAND FusioniX ’26 · Joint Winner</desc>
+<rect x=".5" y=".5" width="859" height="211" rx="17" fill="url(#dossier-bg)" stroke="#385144"/>
+<path d="M21 1.5H839" stroke="#71917d" stroke-opacity=".35"/>
+<rect x="458" y="15" width="386" height="182" rx="12" fill="#0c1410" stroke="#324a3e"/>
+<rect x="459" y="16" width="384" height="180" rx="11" fill="url(#diagram-grid)"/>
+<text x="28" y="39" class="eyebrow" text-anchor="start">ON-CHAIN CORPORATE CREDIT</text>
+<text x="28" y="79" class="title" text-anchor="start">Credow</text>
+<text x="29" y="113" class="body" text-anchor="start">Issue corporate credit on Algorand.</text>
+<text x="29" y="137" class="body" text-anchor="start">Recipients claim via x402; the rest stays in a vault.</text>
+<path d="M29 156H429" stroke="#395345"/>
+<text x="29" y="179" class="legend" text-anchor="start">TYPESCRIPT / ALGORAND</text>
+<text x="29" y="197" class="legend honor" text-anchor="start">FusioniX ’26 · Joint Winner</text>
+<text x="476" y="42" class="diagram-title" text-anchor="start">TREASURY ALLOCATION</text>
+<text x="825" y="42" class="micro" text-anchor="end">04</text>
+<path d="M476 52H825" stroke="#324a3e"/>
+<g transform="translate(476 65)" class="diagram-enter" aria-hidden="true">
+<path d="M135 62h27q17 0 17 -18v-5q0 -13 15 -13h24" class="signal"/>
+<path d="M162 62q17 0 17 18v5q0 13 15 13h24" class="signal gold"/>
+<rect x="1" y="31" width="134" height="62" rx="7" class="tile"/>
+<path d="M14 51l10-5 10 5m-18 2h16m-14 2v8m6-8v8m6-8v8m-15 3h18" class="glyph"/>
+<text x="43" y="57" class="label" text-anchor="start">Treasury</text>
+<text x="43" y="74" class="micro" text-anchor="start">credit balance</text>
+<rect x="218" y="6" width="130" height="40" rx="7" class="tile"/>
+<path d="M231 25h11m-5-4 5 4-5 4" class="glyph"/>
+<text x="250" y="31" class="label" text-anchor="start">x402 claim</text>
+<rect x="218" y="78" width="130" height="40" rx="7" class="tile"/>
+<path d="M231 93h12v11h-12Z M234 93v-2a3 3 0 0 1 6 0v2" class="glyph gold"/>
+<text x="250" y="103" class="label" text-anchor="start">Yield vault</text>
 </g>
 </svg>

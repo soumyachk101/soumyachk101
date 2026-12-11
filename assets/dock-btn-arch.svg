@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148" height="28" viewBox="0 0 148 28" role="img" aria-labelledby="title" shape-rendering="geometricPrecision">
-<title id="title">Architecture</title>
-<rect x=".5" y=".5" width="147" height="27" rx="4" fill="#151820" stroke="#373f52"/>
-<path d="M28 3v22" stroke="#373f52"/>
-<path d="M13.5 5l8 4.5 -8 4.5 -8 -4.5Z M5.5 13l8 4.5 8 -4.5 M5.5 17l8 4.5 8 -4.5" fill="none" stroke="#e0cfb4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="37" y="18" font-family="'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace" fill="#f3f4f6" font-size="11.5">Architecture</text>
-<path d="m129 17 6 -6m-5 0h5v5" fill="none" stroke="#a1a9b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="30" viewBox="0 0 145 30" role="img" aria-label="Architecture" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Architecture</title>
+<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
+  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+</defs>
+
+<rect x=".5" y=".5" width="144" height="29" rx="8" fill="#121e17" stroke="#3b5948"/>
+<rect x="3" y="3" width="26" height="24" rx="6" fill="#22372a"/>
+<path transform="translate(7 6)" d="M8.5 1l8 4.5-8 4.5-8-4.5Z M.5 9l8 4.5 8-4.5 M.5 13l8 4.5 8-4.5" fill="none" stroke="#9cf2ad" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="19.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#eff6f0" font-size="12" font-weight="650">Architecture</text>
+<path d="m127 18 6-6m-5 0h5v5" fill="none" stroke="#adc0b2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

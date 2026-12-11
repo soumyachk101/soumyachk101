@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="18" viewBox="0 0 860 18" role="img" aria-label="section divider">
-  <!-- [INPUT]: Section width and the profile's graphite and champagne colors.
-       [OUTPUT]: A decorative separator for README.md.
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="18" viewBox="0 0 860 18" role="img" aria-label="Section divider">
+  <!-- [INPUT]: Fixed width and the profile's pine and graphite palette.
+       [OUTPUT]: Static separator for README.md.
        [POS]: Hand-drawn artwork independent of the profile generators.
        [PROTOCOL]: Update this header on change, then check AGENTS.md -->
-  <title>Calibrated section divider</title>
-  <g fill="none" stroke-linejoin="round">
-    <path d="M8 9H407M453 9H852" stroke="#7d8799" stroke-opacity=".64"/>
-    <path d="M408 9H415L423 3H437L445 9H452M415 9L423 15H437L445 9" stroke="#727986"/>
-    <path d="M414 9H427L432 5H437" stroke="#f2ce92" stroke-width="1.6"/>
-    <circle cx="430" cy="9" r="2.3" fill="#f2ce92" stroke="#514a40"/>
-  </g>
+  <title>Section divider</title>
+  <path d="M0 9.5H390m80 0h390" fill="none" stroke="#536c5b" stroke-opacity=".75"/>
+  <g stroke="#7d9981"><path d="M386 6v7m6-8v8m76-8v8m6-7v7"/></g>
+  <path d="M401 10h12l5-5h12l5 5h22" fill="none" stroke="#85af90" stroke-width="1.4"/>
+  <path d="m425 12 5-5 5 5-5 4z" fill="#9cf2ad" stroke="#354c3b"/>
+  <circle cx="447" cy="10" r="2" fill="#f0cd83"/>
 </svg>

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="147" height="32" viewBox="0 0 147 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title id="title">veylqorix app</title>
-  <path d="M5 .5H145.5V25l-6.5 6.5H.5v-26Z" fill="#101318" stroke="#545C67"/>
-  <path d="M5.5 1h24v23l-7 7h-21V5Z" fill="#22272E"/>
-  <g transform="translate(7 8)" fill="none" stroke="#F2CE92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="32" viewBox="0 0 146 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <title id="title">Veylqorix app</title>
+  <rect x=".5" y=".5" width="145" height="31" rx="9" fill="#101713" stroke="#3b5948"/>
+  <rect x="3" y="3" width="25" height="26" rx="6" fill="#21372a"/>
+  <g transform="translate(7 8)" color="#9cf2ad" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <path d="m8 1.5 5.5 2v4.2c0 3.2-2.1 5.1-5.5 7-3.4-1.9-5.5-3.8-5.5-7V3.5z"/><path d="m5.4 7.8 1.8 2 3.6-4"/>
   </g>
-  <text x="34" y="20.4" fill="#F1F2F4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">veylqorix app</text>
-  <path d="m129 19 7-7m-5.5 0h5.5v5.5" fill="none" stroke="#B3BAC4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35" y="20" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.25" font-weight="600" fill="#eff6f0">Veylqorix app</text>
+  <path d="m129 19 6-6m-4.8 0h4.8v4.8" fill="none" stroke="#9cf2ad" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

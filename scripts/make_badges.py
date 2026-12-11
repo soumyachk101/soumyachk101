@@ -1,6 +1,6 @@
-"""Generate the profile link badges with their individual vector icons.
+"""Generate compact graphite link and honors badges with individual vector icons.
 
-[INPUT]: Badge labels, icon paths, and face colors defined in this module.
+[INPUT]: Badge labels, icon paths, and emerald / award-gold accents.
 [OUTPUT]: main() writes the labeled 32px SVGs to badges/.
 [POS]: Profile link artwork generator, alongside make_project_cards.py.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -12,35 +12,29 @@ import os
 from html import escape
 
 H = 32
-GOLD = "#F2CE92"
-IVORY = "#efe3cf"
-GARNET = "#d88b88"
-STEEL = "#9cb8d1"
-SAGE = "#80bd9c"
-
-ICON_WELLS = {IVORY: "#191612", GARNET: "#1c1314", STEEL: "#131922", SAGE: "#121d18"}
+MINT = "#9cf2ad"
+GOLD = "#e9c990"
 MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
-TINTED_MONO = "'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace"
 
-# (filename, label, icon color). A trailing arrow requests the vector link mark.
+# (filename, label, icon color). A trailing arrow requests a vector link mark.
 BADGES = [
-    ("portfolio", "portfolio", GOLD),
-    ("email", "email", GOLD),
-    ("x", "x / @soumya_chk", GOLD),
-    ("leetcode", "leetcode", GOLD),
-    ("fusionix", "fusionix '26 (winner)", GOLD),
-    ("credow", "credow app ↗", IVORY),
-    ("innofusion", "innofusion 3.0", GARNET),
-    ("drishti", "drishti demo ↗", STEEL),
-    ("deepmind-buildathon", "google deepmind '26 ↗", GOLD),
-    ("isro-cert", "isro cert ↗", GOLD),
-    ("hacktoberfest-cert", "hacktoberfest '26 ↗", GOLD),
-    ("swoc-cert", "swoc season 7 ↗", GOLD),
-    ("swarmai", "swarmai repo", STEEL),
-    ("orbit", "orbit repo", IVORY),
-    ("ensembyte", "ensembyte app ↗", GOLD),
-    ("veylqorix", "veylqorix app ↗", GOLD),
-    ("vercode", "vercode repo", SAGE),
+    ("portfolio", "Portfolio", MINT),
+    ("email", "Email", MINT),
+    ("x", "X / @soumya_chk", MINT),
+    ("leetcode", "LeetCode", MINT),
+    ("fusionix", "FusioniX joint winner", GOLD),
+    ("credow", "Credow app ↗", MINT),
+    ("innofusion", "Innofusion 3.0", GOLD),
+    ("drishti", "DrishtiNet demo ↗", MINT),
+    ("deepmind-buildathon", "Buildathon finalist ↗", GOLD),
+    ("isro-cert", "ISRO cert ↗", GOLD),
+    ("hacktoberfest-cert", "Hacktoberfest ’26 ↗", GOLD),
+    ("swoc-cert", "SWOC season 7 ↗", GOLD),
+    ("swarmai", "SwarmAI repo", MINT),
+    ("orbit", "Orbit repo", MINT),
+    ("ensembyte", "Ensembyte app ↗", MINT),
+    ("veylqorix", "Veylqorix app ↗", MINT),
+    ("vercode", "VERCODE repo", MINT),
 ]
 
 ICONS = {
@@ -88,7 +82,7 @@ ICONS = {
     ),
     "swarmai": (
         '<path d="m12 12 8-1-3 9z" fill="none" stroke="currentColor" stroke-width="1.35"/>\n    '
-        '<g fill="currentColor" stroke="#131922" stroke-width="1">'
+        '<g fill="currentColor" stroke="#21372a" stroke-width="1">'
         '<circle cx="11.5" cy="12" r="3.2"/>'
         '<circle cx="21" cy="10.8" r="2.8"/>'
         '<circle cx="17" cy="21" r="3.4"/>'
@@ -119,40 +113,31 @@ def render_badge(name: str, label: str, accent: str) -> tuple[int, str]:
     has_arrow = label.endswith("↗")
     clean = label[:-1].rstrip() if has_arrow else label
     text = escape(clean, quote=False)
-    width = round(40 + len(clean) * (11.5 * 0.61) + (16 if has_arrow else 0))
+    # Monospace width is predictable across GitHub's font-fallback stacks.
+    width = round(43 + len(clean) * 6.9 + (13 if has_arrow else 0))
+    legacy = name in {"credow", "innofusion", "drishti", "swarmai", "orbit", "vercode"}
+    transform = "translate(5 6) scale(.62)" if legacy else "translate(7 8)"
+    well = "#302819" if accent == GOLD else "#21372a"
+    edge = "#584a31" if accent == GOLD else "#3b5948"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{H}" '
         f'viewBox="0 0 {width} {H}" role="img" aria-labelledby="title" '
         'text-rendering="geometricPrecision" shape-rendering="geometricPrecision">',
         f'  <title id="title">{text}</title>',
+        f'  <rect x=".5" y=".5" width="{width - 1}" height="31" rx="9" fill="#101713" stroke="{edge}"/>',
+        f'  <rect x="3" y="3" width="25" height="26" rx="6" fill="{well}"/>',
+        f'  <g transform="{transform}" color="{accent}" fill="none" '
+        f'stroke="{("none" if legacy else "currentColor")}" stroke-width="1.45" '
+        'stroke-linecap="round" stroke-linejoin="round">',
+        f'    {ICONS[name]}',
+        '  </g>',
+        f'  <text x="35" y="20" font-family="{MONO}" font-size="11.25" '
+        f'font-weight="600" fill="#eff6f0">{text}</text>',
     ]
-    if accent in ICON_WELLS:
-        parts.extend([
-            f'  <path d="M5.5.5h{width - 11}l5 5v21l-5 5H5.5l-5-5v-21z" fill="#151820" stroke="#373f52"/>',
-            f'  <path d="M6 1h24v30H6l-5-5V6z" fill="{ICON_WELLS[accent]}"/>',
-            '  <path d="M30.5 6v20" stroke="#373f52"/>',
-            f'  <g color="{accent}">',
-        ])
-        label_style = (f'x="36" y="20" font-family="{TINTED_MONO}" font-size="11" '
-                       'font-weight="600" fill="#f3f4f6"')
-        arrow = f'm{width - 19} 19.5 7-7m-5 0h5v5'
-        arrow_color = "#a1a9b8"
-    else:
-        parts.extend([
-            f'  <path d="M5 .5H{width - 1.5}V25l-6.5 6.5H.5v-26Z" fill="#101318" stroke="#545C67"/>',
-            '  <path d="M5.5 1h24v23l-7 7h-21V5Z" fill="#22272E"/>',
-            f'  <g transform="translate(7 8)" fill="none" stroke="{accent}" stroke-width="1.5" '
-            'stroke-linecap="round" stroke-linejoin="round">',
-        ])
-        label_style = (f'x="34" y="20.4" fill="#F1F2F4" font-family="{MONO}" '
-                       'font-size="11.5" font-weight="600"')
-        arrow = f'm{width - 18} 19 7-7m-5.5 0h5.5v5.5'
-        arrow_color = "#B3BAC4"
-    parts.extend([f'    {ICONS[name]}', '  </g>', f'  <text {label_style}>{text}</text>'])
     if has_arrow:
         parts.append(
-            f'  <path d="{arrow}" fill="none" stroke="{arrow_color}" stroke-width="1.4" '
-            'stroke-linecap="round" stroke-linejoin="round"/>'
+            f'  <path d="m{width - 17} 19 6-6m-4.8 0h4.8v4.8" fill="none" stroke="{accent}" '
+            'stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
         )
     parts.append("</svg>")
     return width, "\n".join(parts) + "\n"
