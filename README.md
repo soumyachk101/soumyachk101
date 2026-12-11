@@ -40,6 +40,10 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<a href="https://github.com/pingdotgg/t3code/pull/53442"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-workspace-search.svg#still"><img src="./assets/card-t3-code-workspace-search.svg" width="860" alt="T3 Code: merged PR #53442 fixed case-insensitive workspace search for accented text" /></picture></a>
+<br><br>
+<a href="https://github.com/pingdotgg/t3code/pull/53386"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-cli-docs.svg#still"><img src="./assets/card-t3-code-cli-docs.svg" width="860" alt="T3 Code: merged PR #53386 clarified CLI launcher and background service installation" /></picture></a>
+<br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/53302"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-contribution.svg#still"><img src="./assets/card-t3-code-contribution.svg" width="860" alt="T3 Code: merged PR #53302 fixed a broken link in the OpenTelemetry docs" /></picture></a>
 
 <br><br>
