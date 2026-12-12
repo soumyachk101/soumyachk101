@@ -40,6 +40,8 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<a href="https://github.com/pingdotgg/t3code/pull/54232"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-sharp-s.svg#still"><img src="./assets/card-t3-code-sharp-s.svg" width="860" alt="T3 Code: merged PR #54232 fixed case-insensitive workspace search for German ß and ẞ" /></picture></a>
+<br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/54160"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-model-mentions.svg#still"><img src="./assets/card-t3-code-model-mentions.svg" width="860" alt="T3 Code: merged PR #54160 fixed model mention search by catalog ID on web, classic mobile and Nitro" /></picture></a>
 <br><br>
 <a href="https://github.com/Graphify-Labs/docs/pull/515"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-graphify-docs.svg#still"><img src="./assets/card-graphify-docs.svg" width="860" alt="Graphify Docs: merged PR #515 aligned local Mintlify link checking with CI" /></picture></a>
