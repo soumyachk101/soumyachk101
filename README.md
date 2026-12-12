@@ -40,28 +40,35 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<p><strong>12 merged PRs</strong> · 3 projects</p>
+
 <a href="https://github.com/pingdotgg/t3code/pull/54427"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-trace-summary.svg#still"><img src="./assets/card-t3-code-trace-summary.svg" width="860" alt="T3 Code: merged PR #54427 excludes future spans from time-filtered trace summaries" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/54293"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-jfif-preview.svg#still"><img src="./assets/card-t3-code-jfif-preview.svg" width="860" alt="T3 Code: merged PR #54293 fixed JFIF photo previews in chat" /></picture></a>
-<a href="https://github.com/pingdotgg/t3code/pull/54261"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-ripgrep-context.svg#still"><img src="./assets/card-t3-code-ripgrep-context.svg" width="860" alt="T3 Code: merged PR #54261 fixed single-file ACP search results that showed ripgrep context instead of the filename" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/54232"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-sharp-s.svg#still"><img src="./assets/card-t3-code-sharp-s.svg" width="860" alt="T3 Code: merged PR #54232 fixed case-insensitive workspace search for German ß and ẞ" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/54160"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-model-mentions.svg#still"><img src="./assets/card-t3-code-model-mentions.svg" width="860" alt="T3 Code: merged PR #54160 fixed model mention search by catalog ID on web, classic mobile and Nitro" /></picture></a>
-<br><br>
-<a href="https://github.com/Graphify-Labs/docs/pull/515"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-graphify-docs.svg#still"><img src="./assets/card-graphify-docs.svg" width="860" alt="Graphify Docs: merged PR #515 aligned local Mintlify link checking with CI" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/53535"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-secret-request.svg#still"><img src="./assets/card-t3-code-secret-request.svg" width="860" alt="T3 Code: merged PR #53535 preserved line breaks in secret-request instructions" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/53482"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-voice-settings.svg#still"><img src="./assets/card-t3-code-voice-settings.svg" width="860" alt="T3 Code: merged PR #53482 clarified when voice dictation updates the draft" /></picture></a>
-<br><br>
-<a href="https://github.com/apache/shenyu-website/pull/1196"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-apache-shenyu-contribution.svg#still"><img src="./assets/card-apache-shenyu-contribution.svg" width="860" alt="Apache ShenYu: merged PR #1196 fixed a broken Contributor Guide link on the project website" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/53442"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-workspace-search.svg#still"><img src="./assets/card-t3-code-workspace-search.svg" width="860" alt="T3 Code: merged PR #53442 fixed case-insensitive workspace search for accented text" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/53386"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-cli-docs.svg#still"><img src="./assets/card-t3-code-cli-docs.svg" width="860" alt="T3 Code: merged PR #53386 clarified CLI launcher and background service installation" /></picture></a>
-<br><br>
-<a href="https://github.com/pingdotgg/t3code/pull/53302"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-contribution.svg#still"><img src="./assets/card-t3-code-contribution.svg" width="860" alt="T3 Code: merged PR #53302 fixed a broken link in the OpenTelemetry docs" /></picture></a>
+
+<details>
+  <summary><strong>View 11 earlier PRs</strong></summary>
+  <div align="left">
+    <h4>T3 Code</h4>
+    <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54293">#54293 · JFIF photo previews in chat</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54261">#54261 · Accurate filenames in ACP search</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54232">#54232 · German sharp S workspace search</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54160">#54160 · Model mentions by catalog ID</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/53535">#53535 · Line breaks in secret-request instructions</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/53482">#53482 · Clearer voice dictation settings</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/53442">#53442 · Case-insensitive search for accented text</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/53386">#53386 · CLI launcher and service installation</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/53302">#53302 · OpenTelemetry guide link</a></li>
+    </ul>
+    <h4>Graphify</h4>
+    <ul>
+      <li><a href="https://github.com/Graphify-Labs/docs/pull/515">#515 · Consistent Mintlify link checks</a></li>
+    </ul>
+    <h4>Apache ShenYu</h4>
+    <ul>
+      <li><a href="https://github.com/apache/shenyu-website/pull/1196">#1196 · Contributor Guide link</a></li>
+    </ul>
+  </div>
+</details>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
