@@ -40,6 +40,8 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
+<a href="https://github.com/pingdotgg/t3code/pull/54427"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-trace-summary.svg#still"><img src="./assets/card-t3-code-trace-summary.svg" width="860" alt="T3 Code: merged PR #54427 excludes future spans from time-filtered trace summaries" /></picture></a>
+<br><br>
 <a href="https://github.com/pingdotgg/t3code/pull/54293"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-jfif-preview.svg#still"><img src="./assets/card-t3-code-jfif-preview.svg" width="860" alt="T3 Code: merged PR #54293 fixed JFIF photo previews in chat" /></picture></a>
 <a href="https://github.com/pingdotgg/t3code/pull/54261"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-code-ripgrep-context.svg#still"><img src="./assets/card-t3-code-ripgrep-context.svg" width="860" alt="T3 Code: merged PR #54261 fixed single-file ACP search results that showed ripgrep context instead of the filename" /></picture></a>
 <br><br>
