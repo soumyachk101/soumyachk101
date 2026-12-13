@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>25 merged PRs</strong> · 4 projects</p>
+<p><strong>26 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/55032"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-update-mirror-yaml.svg#still"><img src="./assets/card-t3code-update-mirror-yaml.svg" width="860" alt="T3 Code: merged PR #55032 accepts quoted version keys in CLI update mirrors" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55093"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-service-env-multiline.svg#still"><img src="./assets/card-t3code-service-env-multiline.svg" width="860" alt="T3 Code: merged PR #55093 preserves multiline service.env values when changing LAN settings" /></picture></a>
 
 <details>
-  <summary><strong>View 24 more PRs</strong></summary>
+  <summary><strong>View 25 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55032">#55032 · Quoted YAML version keys in CLI update mirrors</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54999">#54999 · Workspace search respects filters while indexing</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54957">#54957 · Complete GitLab issue activity history</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54947">#54947 · Correct progress in saved Jupyter notebooks</a></li>
