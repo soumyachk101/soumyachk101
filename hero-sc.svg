@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="391" viewBox="0 0 860 391"
   id="still" role="img" aria-labelledby="plate-title plate-desc">
   <title id="plate-title">Soumya Chakraborty: Systems &amp; AI Engineer</title>
-  <desc id="plate-desc">Soumya builds multi-agent runtimes, deterministic PR analyzers and attack-path security graphs in Kolkata. A sculpted wire ring surrounds his SC monogram. 12M CONTRIBUTIONS: 13,173; ACTIVE STREAK: 256d; LC SOLVED · 91 HARD: 467; LC ACTIVE DAYS: 238.</desc>
+  <desc id="plate-desc">Soumya builds desktop apps and developer tools and contributes to open source. A sculpted wire ring surrounds his SC monogram. 12M CONTRIBUTIONS: 13,173; ACTIVE STREAK: 256d; LC SOLVED · 91 HARD: 467; LC ACTIVE DAYS: 238.</desc>
   <defs>
     <pattern id="dimples" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#78927e" opacity=".35"/></pattern>
     <clipPath id="page"><rect x=".5" y=".5" width="859" height="390" rx="16"/></clipPath>
@@ -24,8 +24,8 @@
       <text x="56" y="37" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" fill="#9cf2ad" letter-spacing=".7">SYSTEMS &amp; AI ENGINEER</text>
       <text x="29" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="61" font-weight="650" fill="#eef4e8" letter-spacing="-2.4">Soumya</text>
       <text x="29" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="61" font-weight="650" fill="#eef4e8" letter-spacing="-2.4">Chakraborty</text>
-      <text x="33" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#b3c5b9">Multi-agent runtimes, deterministic PR analyzers,</text>
-      <text x="33" y="231" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#b3c5b9">and attack-path security graphs.</text>
+      <text x="33" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#b3c5b9">I build desktop apps and developer tools</text>
+      <text x="33" y="231" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#b3c5b9">and contribute to open source.</text>
       <rect x="0" y="253" width="860" height="94" fill="#152018"/>
       <path d="M0 253.5H860" stroke="#384b40"/>
       <path class="index" d="M24 253.5H235" stroke="#9cf2ad" stroke-width="2" stroke-dasharray="250 250"/>

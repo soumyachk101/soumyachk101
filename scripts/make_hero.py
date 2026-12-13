@@ -82,8 +82,8 @@ def build_svg(github, leetcode, static=False):
       {label(56,37,"SYSTEMS & AI ENGINEER",PINE)}
       {text(29,111,"Soumya",61,PAPER,weight=650,spacing="-2.4")}
       {text(29,170,"Chakraborty",61,PAPER,weight=650,spacing="-2.4")}
-      {text(33,210,"Multi-agent runtimes, deterministic PR analyzers,",16,MUTED)}
-      {text(33,231,"and attack-path security graphs.",16,MUTED)}
+      {text(33,210,"I build desktop apps and developer tools",16,MUTED)}
+      {text(33,231,"and contribute to open source.",16,MUTED)}
       <rect x="0" y="253" width="860" height="94" fill="#152018"/>
       <path d="M0 253.5H860" stroke="{RULE}"/>
       <path class="index" d="M24 253.5H235" stroke="{PINE}" stroke-width="2" stroke-dasharray="250 250"/>
@@ -94,7 +94,7 @@ def build_svg(github, leetcode, static=False):
             body += f'<path d="M{x-16} 273v54" stroke="{RULE}"/>'
         body += text(x,300,val,31,PINE if i == 0 else PAPER,weight=650,spacing="-1") + label(x,325,key)
     body += f'<path d="M0 346.5H860" stroke="{RULE}"/>' + label(32,373,"KOLKATA, IN · UTC+5:30") + label(829,373,"OPEN FOR SYSTEMS & DEVTOOLS",GOLD,anchor="end")
-    return plate(391, "Soumya Chakraborty: Systems & AI Engineer", f"Soumya builds multi-agent runtimes, deterministic PR analyzers and attack-path security graphs in Kolkata. A sculpted wire ring surrounds his SC monogram. {summary}.", body, defs=metal, motion=MOTION, static=static)
+    return plate(391, "Soumya Chakraborty: Systems & AI Engineer", f"Soumya builds desktop apps and developer tools and contributes to open source. A sculpted wire ring surrounds his SC monogram. {summary}.", body, defs=metal, motion=MOTION, static=static)
 
 
 def main():
