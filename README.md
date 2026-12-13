@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>24 merged PRs</strong> · 4 projects</p>
+<p><strong>25 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/54999"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-workspace-search-filters.svg#still"><img src="./assets/card-t3code-workspace-search-filters.svg" width="860" alt="T3 Code: merged PR #54999 keeps workspace search filters working while indexing" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55032"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-update-mirror-yaml.svg#still"><img src="./assets/card-t3code-update-mirror-yaml.svg" width="860" alt="T3 Code: merged PR #55032 accepts quoted version keys in CLI update mirrors" /></picture></a>
 
 <details>
-  <summary><strong>View 23 more PRs</strong></summary>
+  <summary><strong>View 24 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54999">#54999 · Workspace search respects filters while indexing</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54957">#54957 · Complete GitLab issue activity history</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54947">#54947 · Correct progress in saved Jupyter notebooks</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54940">#54940 · Worktree cache reuse for BOM-prefixed filenames</a></li>
