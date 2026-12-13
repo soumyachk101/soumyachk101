@@ -38,40 +38,23 @@
       "PLpgSQL": 11396,
       "CSS": 5221,
       "Python": 2730
-    },
-    "soumyachk101/DrishtiNet": {
-      "Python": 4630390,
-      "TypeScript": 4319679,
-      "Rust": 2554082,
-      "JavaScript": 930145,
-      "CSS": 911623,
-      "Shell": 43396,
-      "PowerShell": 21103,
-      "Batchfile": 16064,
-      "Objective-C": 7342,
-      "HTML": 3611,
-      "Makefile": 2924,
-      "Dockerfile": 1461
     }
   },
-  "total_bytes": 48429924,
-  "core_bytes": 44685909,
+  "total_bytes": 34988104,
+  "core_bytes": 33181758,
   "group_bytes": {
-    "Rust": 24704806,
-    "TypeScript": 6840255,
+    "Rust": 22150724,
+    "TypeScript": 2520576,
     "Swift": 8178096,
-    "Python": 4962752,
+    "Python": 332362,
     "Go / C++": 0
   },
   "percentages": {
-    "Rust": 55,
-    "TypeScript": 16,
-    "Swift": 18,
-    "Python": 11,
+    "Rust": 67,
+    "TypeScript": 7,
+    "Swift": 25,
+    "Python": 1,
     "Go / C++": 0
   },
-  "pinned": {
-    "soumyachk101/DrishtiNet": "2026-12-11"
-  },
-  "fetched": "2026-12-13T18:26:13+00:00"
+  "fetched": "2026-12-13T18:31:04+00:00"
 }

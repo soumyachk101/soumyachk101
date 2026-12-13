@@ -6,7 +6,6 @@
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
-import json
 import re
 import unittest
 from html.parser import HTMLParser
@@ -40,14 +39,11 @@ class ReadmeImages(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.svg = []
         self.links = []
-        self.pinned = set()
         self.collapsed = False
         self.variant = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "a" and attrs.get("data-language-snapshot"):
-            self.pinned.add(attrs["data-language-snapshot"])
         if tag == "details":
             self.collapsed = "open" not in attrs
         elif tag == "a" and ".svg" in attrs.get("href", ""):
@@ -97,15 +93,6 @@ class ProfileSVGWiringTests(unittest.TestCase):
                 self.assertEqual(source["media"], "(prefers-reduced-motion: reduce)")
                 self.assertEqual(source["srcset"], img["src"] + "#still")
         self.assertFalse(PANELS - visible, PANELS - visible)
-
-    def test_demo_snapshots_keep_their_source_and_date_on_the_card(self):
-        data = json.loads((ROOT / "data/languages.json").read_text())
-        pinned = data.get("pinned", {})
-        self.assertEqual(self.readme.pinned, set(pinned))
-        art = (ROOT / "languages-card.svg").read_text()
-        for repo, date in pinned.items():
-            self.assertIn(repo, data["repositories"])
-            self.assertIn(f"{repo.split('/')[-1]} snapshot {date}", art)
 
     def test_all_artwork_is_self_contained(self):
         for folder in (ROOT, ROOT / "assets", ROOT / "badges"):

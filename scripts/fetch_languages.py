@@ -1,8 +1,8 @@
-"""Fetch GitHub Linguist byte counts for the profile's selected projects.
+"""Fetch current GitHub Linguist byte counts for public profile projects.
 
-[INPUT]: Reads repository links and explicit snapshot keys from README cards. PRs stay outside the totals.
-[OUTPUT]: Writes data/languages.json after merging fresh public records with dated snapshot records.
-[POS]: Supplies the profile language card's percentages and their source records.
+[INPUT]: README project cards identify repositories. GitHub supplies each language map.
+[OUTPUT]: data/languages.json contains current public counts and percentages.
+[POS]: The profile language card renders the validated public repository totals.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
@@ -27,28 +27,28 @@ GROUPS = {
 }
 
 
-def selected_repositories(readme: str) -> tuple[list[str], list[str]]:
-    """Return the live GitHub projects and the cards pinned to published byte counts."""
+def selected_repositories(readme: str) -> list[str]:
+    """Read only GitHub repository links from the selected system cards."""
     soup = BeautifulSoup(readme, "html.parser")
-    repositories, pinned = [], []
+    repositories = []
     for card in soup.select('img[src^="./assets/card-"], img[src^="assets/card-"]'):
         link = card.find_parent("a", href=True)
         url = link["href"] if link else ""
-        if link and link.get("data-language-snapshot"):
-            pinned.append(link["data-language-snapshot"])
-            continue
         if re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+/?", url):
+            continue
+        if url and not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/?", url):
             continue
         repo = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/?", url)
         if not repo:
             raise ValueError(f"Missing GitHub repository for {card['src']}")
         repositories.append(repo[1])
     if not repositories:
-        raise ValueError("README has no selected project cards")
-    return list(dict.fromkeys(repositories)), list(dict.fromkeys(pinned))
+        raise ValueError("README has no selected project repositories")
+    return list(dict.fromkeys(repositories))
 
 
 def summarize(repositories: dict[str, dict[str, int]]) -> dict:
+    """Build language totals and rounded shares from this fetch's repository maps."""
     if not repositories:
         raise ValueError("No repository records")
     for name, record in repositories.items():
@@ -63,7 +63,6 @@ def summarize(repositories: dict[str, dict[str, int]]) -> dict:
     core_bytes = sum(groups.values())
     percentages = dict.fromkeys(GROUPS, 0)
     if core_bytes:
-        # Assign the remaining grid cells by fractional share so all 100 cells are accounted for.
         remainders = {}
         for group, count in groups.items():
             percentages[group], remainders[group] = divmod(100 * count, core_bytes)
@@ -79,8 +78,8 @@ def summarize(repositories: dict[str, dict[str, int]]) -> dict:
     }
 
 
-def refresh(names: list[str], pinned: list[str], previous: dict) -> dict:
-    """Fetch only the public repositories. Keep each pinned record's original date."""
+def fetch(names: list[str]) -> dict:
+    """Fetch each selected repository map. A failure leaves the old snapshot intact."""
     records = {}
     with requests.Session() as session:
         session.headers.update({"Accept": "application/vnd.github+json"})
@@ -90,27 +89,20 @@ def refresh(names: list[str], pinned: list[str], previous: dict) -> dict:
             response = session.get(f"https://api.github.com/repos/{name}/languages", timeout=20)
             response.raise_for_status()
             records[name] = response.json()
-    dates = {}
-    for name in pinned:
-        records[name] = previous["repositories"][name]
-        dates[name] = previous.get("pinned", {}).get(name) or previous["fetched"][:10]
-    snapshot = summarize(records)
-    if dates:
-        snapshot["pinned"] = dates
-    snapshot["fetched"] = datetime.now(UTC).isoformat(timespec="seconds")
-    return snapshot
+    result = summarize(records)
+    result["fetched"] = datetime.now(UTC).isoformat(timespec="seconds")
+    return result
 
 
 def main() -> None:
-    names, pinned = selected_repositories((ROOT / "README.md").read_text(encoding="utf-8"))
-    previous = json.loads(OUT.read_text(encoding="utf-8")) if pinned else {}
-    snapshot = refresh(names, pinned, previous)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUT.parent, delete=False) as f:
-        temp = Path(f.name)
+    names = selected_repositories((ROOT / "README.md").read_text(encoding="utf-8"))
+    snapshot = fetch(names)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUT.parent, delete=False) as file:
+        temp = Path(file.name)
         try:
-            json.dump(snapshot, f, indent=2)
-            f.write("\n")
-            f.close()
+            json.dump(snapshot, file, indent=2)
+            file.write("\n")
+            file.close()
             temp.replace(OUT)
         finally:
             temp.unlink(missing_ok=True)
