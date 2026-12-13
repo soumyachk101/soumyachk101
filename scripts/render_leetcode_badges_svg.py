@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Render the featured LeetCode medal and the earned-badge ledger.
+"""Render the highest LeetCode milestone with a chased gold rim and the other earned badges in date order per category.
 
 [INPUT]: data/leetcode.json supplies earned badges and icon URLs. The last render retains their thumbnails.
 [OUTPUT]: main writes the standalone leetcode-badges.svg. STATIC=1 omits the rim reflection.
@@ -22,27 +21,41 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from PIL import Image
-from theme import MONO, P, SANS, close_svg, open_svg
+from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "leetcode.json"
 OUT_PATH = ROOT / "leetcode-badges.svg"
 W = 860
-COLS, CELL_W, ROW_H = 3, 202, 80
-MEDAL_LIGHT = (
-    '<radialGradient id="medalLight" cx="50%" cy="42%" r="75%">'
-    '<stop stop-color="#3d352c"/><stop offset=".64" stop-color="#24221f"/>'
-    '<stop offset="1" stop-color="#17191c"/></radialGradient>'
-    '<linearGradient id="struckRim" x1="0" y1="0" x2="1" y2="1">'
-    f'<stop stop-color="{P("champ_hi")}"/><stop offset=".28" stop-color="{P("champagne")}"/>'
-    f'<stop offset=".52" stop-color="{P("champ_lo")}"/><stop offset=".78" stop-color="{P("champagne")}"/>'
-    f'<stop offset="1" stop-color="{P("champ_lo")}"/></linearGradient>'
-    '<clipPath id="upperBevel"><path d="M67 151a52.5 52.5 0 0 1 105 0h-3a49.5 49.5 0 0 0-99 0Z"/></clipPath>'
-)
+COLS, CELL_W, ROW_H = 3, 202, 90
+MEDAL_LIGHT = f"""
+<radialGradient id="medalLight">
+  <stop stop-color="#9c7d4a" stop-opacity=".5"/>
+  <stop offset="1" stop-color="#a47e49" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="struckRim" x2=".85" y2="1">
+  <stop stop-color="#896444"/><stop offset=".18" stop-color="#fff2d2"/>
+  <stop offset=".37" stop-color="#dfa569"/><stop offset=".48" stop-color="#865c3c"/>
+  <stop offset=".7" stop-color="#f7d7a3"/><stop offset=".78" stop-color="#fffae3"/>
+  <stop offset="1" stop-color="#a67042"/>
+</linearGradient>
+<linearGradient id="ribbon" x2="1" y2=".1">
+  <stop stop-color="#593c29"/><stop offset=".18" stop-color="#ae7846"/>
+  <stop offset=".23" stop-color="#efc98b"/><stop offset=".29" stop-color="#6c472e"/>
+  <stop offset=".7" stop-color="#ac7343"/><stop offset=".77" stop-color="#edc98c"/>
+  <stop offset=".85" stop-color="#956339"/><stop offset="1" stop-color="#513524"/>
+</linearGradient>
+<radialGradient id="enamel" cx=".3" cy=".25" r=".8">
+  <stop stop-color="#3c4653"/><stop offset="1" stop-color="{P("well")}"/>
+</radialGradient>
+<clipPath id="upperBevel">
+  <path d="M-70 0a70 70 0 0 1 140 0h-13a57 57 0 0 0-114 0Z"/>
+</clipPath>
+"""
 RIM_MOTION = """
 @media (prefers-reduced-motion: no-preference) {
-  .rim-glint { animation: graze 1.2s cubic-bezier(.77,0,.175,1) .2s 1 both; }
-  @keyframes graze { from { transform: translateX(0); } to { transform: translateX(145px); } }
+  .rim-glint { animation: graze 1.35s cubic-bezier(.5,0,.25,1) .2s; }
+  @keyframes graze { to { transform: translateX(210px); } }
 }
 """
 
@@ -100,14 +113,16 @@ def fetch_icon_uri(icon_path: str, date_key: str, cache: dict[str, str]) -> str 
         request = urllib.request.Request(
             url, headers={"User-Agent": "Mozilla/5.0 (compatible; ProfileTelemetry/1.0)"}
         )
-        with urllib.request.urlopen(request, timeout=8) as response:
-            with Image.open(BytesIO(response.read())) as icon:
-                if icon.format != "PNG":
-                    return None
-                thumbnail = icon.convert("RGBA")
-                thumbnail.thumbnail((128, 128), Image.Resampling.LANCZOS)
-                buf = BytesIO()
-                thumbnail.save(buf, format="PNG", optimize=True)
+        with (
+            urllib.request.urlopen(request, timeout=8) as response,
+            Image.open(BytesIO(response.read())) as icon,
+        ):
+            if icon.format != "PNG":
+                return None
+            thumbnail = icon.convert("RGBA")
+            thumbnail.thumbnail((128, 128), Image.Resampling.LANCZOS)
+            buf = BytesIO()
+            thumbnail.save(buf, format="PNG", optimize=True)
     except (OSError, ValueError, HTTPException):
         return None
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
@@ -133,7 +148,7 @@ def icon_svg(badge: dict, cx: float, cy: int, size: int, icons: dict[str, str]) 
 
 def title_svg(badge: dict, x: float, y: int, featured: bool = False) -> str:
     title = short_title(badge)
-    size, width, leading = (18, 174, 20) if featured else (13, 137, 15)
+    size, width, leading = (20, 208, 22) if featured else (14.5, 133, 17)
     lines = textwrap.wrap(title, width=round(width / (size * .55)), max_lines=2, placeholder="…")
     color = P("champ_hi" if featured else "ink")
     weight = 650 if featured else 600
@@ -149,37 +164,42 @@ def title_svg(badge: dict, x: float, y: int, featured: bool = False) -> str:
 
 
 def featured_medal(badge: dict, icons: dict[str, str], alone: bool, static: bool = False) -> str:
-    offset = (W / 2 - 119.5) if alone else 0
+    cx = W / 2 if alone else 125
     glint = "" if static else (
-        f'<g clip-path="url(#upperBevel)"><path class="rim-glint" d="M50 96h9l-17 56h-9Z" '
-        f'fill="{P("champ_hi")}"/></g>'
+        '<g clip-path="url(#upperBevel)"><path class="rim-glint" d="M-85-75h9l-32 78h-9Z" '
+        'fill="#fffce9" opacity=".75"/></g>'
     )
-    return f"""<g text-anchor="middle" transform="translate({offset:g} 0)">
-  <title>{escape(badge_name(badge))} · {escape(date_earned(badge) or "—")}</title>
-  <rect x="22.5" y="58.5" width="194" height="235" rx="4" fill="url(#medalLight)" stroke="{P("champ_lo")}"/>
-  <text x="119.5" y="84" font-family="{MONO}" font-size="10" letter-spacing="1.5" fill="{P("champagne")}">{category(badge)}</text>
-  <path d="m104 185-6 36 12-6 7 9 6-34m5-5 13 35-12-5-6 9-8-34" fill="{P("champ_lo")}" stroke="#a39175" stroke-linejoin="round"/>
-  <circle cx="119.5" cy="153" r="54" fill="{P("well")}" stroke="{P("champ_lo")}"/>
-  <circle cx="119.5" cy="151" r="54" fill="url(#struckRim)" stroke="{P("champagne")}"/>
-  <circle cx="119.5" cy="151" r="51" fill="none" stroke="{P("champ_lo")}" stroke-width="3" stroke-dasharray="1 3"/>
+    return f"""<g text-anchor="middle" transform="translate({cx:g} 159)">
+  <title>{escape(badge_name(badge))} · {escape(date_earned(badge) or "N/A")}</title>
+  <circle r="111" fill="url(#medalLight)"/>
+  <g fill="url(#ribbon)" stroke="#ca9862" stroke-linejoin="round">
+    <path d="M-32 45l-21 63 22-10 12 17L0 50Z"/>
+    <path d="M32 45l21 63-22-10-12 17L0 50Z"/>
+  </g>
+  <circle cy="4" r="71" fill="{P("well")}" stroke="#b88753"/>
+  <circle r="71" fill="url(#struckRim)" stroke="#fedca0"/>
+  <circle r="66" fill="none" stroke="#4e2a16" stroke-width="5" stroke-dasharray="1.1 2.67" opacity=".72"/>
+  <circle r="62" fill="none" stroke="#fff1cc"/>
   {glint}
-  <circle cx="119.5" cy="151" r="46" fill="{P("well")}" stroke="{P("champ_hi")}" stroke-width="1.5"/>
-  {icon_svg(badge, 119.5, 151, 64, icons)}
-  {title_svg(badge, 119.5, 247, featured=True)}
-  <text x="119.5" y="277" font-family="{MONO}" font-size="11" fill="{P("champagne")}">{escape(date_earned(badge) or "—")}</text>
+  <circle r="58" fill="url(#enamel)" stroke="#5d4029" stroke-width="2"/>
+  <circle r="54" fill="none" stroke="{P("champagne")}" stroke-opacity=".48" stroke-dasharray="1 3"/>
+  {icon_svg(badge, 0, 0, 96, icons)}
+  {title_svg(badge, 0, 143, featured=True)}
+  <text y="171" font-family="{MONO}" font-size="12" fill="{P("champagne")}">{escape(date_earned(badge) or "N/A")}</text>
 </g>"""
 
 
 def ledger_entry(badge: dict, index: int, icons: dict[str, str]) -> str:
     row, col = divmod(index, COLS)
-    x, y = 262 + col * CELL_W, 72 + row * ROW_H
+    x, y = 276 + col * CELL_W, 109 + row * ROW_H
+    metal = {"ANNUAL": "champagne", "QUEST": "sage_hi", "DAILY": "steel_hi"}.get(category(badge), "muted")
     return f"""<g>
-  <title>{escape(badge_name(badge))} · {escape(date_earned(badge) or "—")}</title>
-  <path d="m{x} {y} 22 12.5v25L{x} {y + 50}l-22-12.5v-25Z" fill="{P("surface")}" stroke="{P("rule_hi")}"/>
-  {icon_svg(badge, x, y + 25, 42, icons)}
-  <text x="{x + 30}" y="{y + 3}" font-family="{MONO}" font-size="9" letter-spacing="1" fill="{P("muted")}">{category(badge)}</text>
-  {title_svg(badge, x + 30, y + 28)}
-  <text x="{x + 30}" y="{y + 53}" font-family="{MONO}" font-size="11" fill="{P("muted")}">{escape(date_earned(badge) or "—")}</text>
+  <title>{escape(badge_name(badge))} · {escape(date_earned(badge) or "N/A")}</title>
+  <circle cx="{x}" cy="{y}" r="29" fill="url(#enamel)" stroke="{P("rule_hi")}"/>
+  {icon_svg(badge, x, y, 54, icons)}
+  <text x="{x + 37}" y="{y - 24}" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{P(metal)}">{category(badge)}</text>
+  {title_svg(badge, x + 37, y + 4)}
+  <text x="{x + 37}" y="{y + 32}" font-family="{MONO}" font-size="12" fill="{P("muted")}">{escape(date_earned(badge) or "N/A")}</text>
 </g>"""
 
 
@@ -188,50 +208,33 @@ def build_svg(data: dict, cached_icons: dict[str, str] | None = None, static: bo
     records = data.get("badges")
     badges = sort_badges(records or [])
     count = len(badges)
-    earned = str(count) if records is not None else "—"
+    earned = f"{count} earned" if records is not None else "Unavailable"
     rows = (max(0, count - 1) + COLS - 1) // COLS
-    height = 92 + max(3, rows) * ROW_H if count else 204
+    height = 84 + max(3, rows) * ROW_H if count else 180
     parts = [
-        open_svg(W, height, f"LeetCode Medals and Milestones: @{username}", extra_defs=MEDAL_LIGHT,
-                 extra_css=RIM_MOTION if badges and not static else ""),
-        f'<rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="6" '
-        f'fill="{P("chassis")}" stroke="{P("rule_hi")}"/>',
-        f'<text x="22" y="31" font-family="{SANS}" font-size="21" font-weight="650" '
-        f'fill="{P("ink")}">LeetCode medals and milestones</text>',
-        f'<text x="838" y="29" text-anchor="end" font-family="{MONO}" font-size="10.5" '
-        f'letter-spacing=".6" fill="{P("muted")}">{earned} EARNED  /  @{escape(username.upper())}</text>',
-        f'<path d="M22 46.5h816" stroke="{P("rule_hi")}"/>',
+        open_svg(W, height, f"LeetCode medals: @{username}", extra_defs=MEDAL_LIGHT,
+                 extra_css=RIM_MOTION if not static else ""),
+        chassis_rect(W, height, rx=14),
+        f'<g font-family="{SANS}">',
+        f'<text x="27" y="40" font-size="26" font-weight="660" letter-spacing="-.6" fill="{P("ink")}">LeetCode medals</text>',
+        f'<text x="832" y="38" text-anchor="end" font-family="{MONO}" font-size="14" fill="{P("champagne")}">{earned}</text>',
+        f'<path d="M28 58.5h804" stroke="{P("rule_hi")}"/>',
     ]
     if badges:
         featured = max(badges, key=milestone_days)
         badges.remove(featured)
         icons = cached_icons or {}
         description = ", ".join(f"{badge_name(b)} {date_earned(b)}".strip() for b in [featured, *badges])
-        parts.append(f"<desc>{escape(description)}</desc>")
+        parts.insert(1, f"<desc>{escape(description)}</desc>")
         parts.append(featured_medal(featured, icons, alone=not badges, static=static))
         for row in range(1, rows):
-            width = min(COLS, len(badges) - row * COLS) * CELL_W
-            parts.append(f'<path d="M232 {56.5 + row * ROW_H}h{width}" stroke="{P("rule")}"/>')
-        for col in range(1, min(COLS, len(badges))):
-            occupied_rows = (len(badges) - col + COLS - 1) // COLS
-            parts.append(
-                f'<path d="M{231 + col * CELL_W} 61.5v{occupied_rows * ROW_H - 10}" stroke="{P("rule")}"/>'
-            )
+            width = min(COLS, len(badges) - row * COLS) * CELL_W - 21
+            parts.append(f'<path d="M247 {64.5 + row * ROW_H}h{width}" stroke="{P("rule")}"/>')
         parts.extend(ledger_entry(badge, i, icons) for i, badge in enumerate(badges))
     else:
-        message = "NO BADGES RECORDED YET" if records is not None else "BADGE DATA UNAVAILABLE"
-        parts.append(
-            f'<text x="{W / 2}" y="{height / 2}" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="11" fill="{P("muted")}">{message}</text>'
-        )
-    parts.extend([
-        f'<path d="M22 {height - 27.5}h816" stroke="{P("rule")}"/>',
-        f'<g font-family="{MONO}" font-size="9" fill="{P("muted")}">',
-        f'<text x="22" y="{height - 11}">LEETCODE.COM/U/{escape(username.upper())}</text>',
-        f'<text x="838" y="{height - 11}" text-anchor="end">ANNUAL  /  CHALLENGE  /  QUEST LEDGER</text>',
-        "</g>",
-        close_svg(),
-    ])
+        message = "No medals recorded yet" if records is not None else "Medal data unavailable"
+        parts.append(f'<text x="430" y="117" text-anchor="middle" font-size="17" fill="{P("muted")}">{message}</text>')
+    parts.extend(["</g>", close_svg()])
     return "\n".join(parts)
 
 

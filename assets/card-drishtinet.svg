@@ -1,75 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="DrishtiNet: Local network evidence" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="255" viewBox="0 0 860 255" role="img" aria-label="DrishtiNet: Local network evidence" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
 <title>DrishtiNet: Local network evidence</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #eff6f0; }
-  .title { font-size: 39px; font-weight: 720; letter-spacing: -1.6px; }
-  .body { font-size: 15.5px; }
-  .label { font-size: 13px; font-weight: 650; }
-  .micro, .legend, .diagram-title, .eyebrow {
-    font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .2px; fill: #adc0b2;
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f6fa; }
+  .name { font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }
+  .summary { font-size: 19px; fill: #d3dee9; }
+  .category, .stack, .caption {
+    font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; font-weight: 550; fill: #b1bfce;
   }
-  .diagram-title, .eyebrow { font-weight: 650; letter-spacing: 1.1px; }
-  .eyebrow { fill: #9cf2ad; }
-  .honor { fill: #e9c990; font-weight: 650; }
-  .muted { fill: #adc0b2; }
-  .tile { fill: #18271f; stroke: #3a5344; }
-  .wire, .signal, .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: #547462; stroke-width: 1.5px; }
-  .signal { stroke: #9cf2ad; stroke-width: 1.8px; }
-  .glyph { stroke: #9cf2ad; stroke-width: 1.45px; }
-  .gold { stroke: #e9c990; }
+  .category { font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }
+  .stack { letter-spacing: .7px; }
+  .caption {
+    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
+    paint-order: stroke; stroke: #0b1018; stroke-width: 3;
+  }
+  .award { font-size: 15px; font-weight: 620; fill: #f1d198; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .diagram-enter { animation: dossier-reveal .8s cubic-bezier(.2,.75,.3,1) both; }
-    @keyframes dossier-reveal { from { opacity: .48; } to { opacity: 1; } }
+    :root:not(:target) .signal {
+      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
+    }
+    @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
   }
 </style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
 
-  <linearGradient id="dossier-bg" x1="0" x2="1" y1="0" y2="1">
-    <stop stop-color="#17231c"/><stop offset="1" stop-color="#101713"/>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
   </linearGradient>
-  <pattern id="diagram-grid" width="12" height="12" patternUnits="userSpaceOnUse">
-    <circle cx="1" cy="1" r=".65" fill="#476451" fill-opacity=".35"/>
-  </pattern>
-</defs>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
 
-<desc>Review network flows and trace paths locally. Export a redacted report you can share. TAURI / PYTHON / SQLITE Buildathon ’26 · Regional Finalist</desc>
-<rect x=".5" y=".5" width="859" height="211" rx="17" fill="url(#dossier-bg)" stroke="#385144"/>
-<path d="M21 1.5H839" stroke="#71917d" stroke-opacity=".35"/>
-<rect x="458" y="15" width="386" height="182" rx="12" fill="#0c1410" stroke="#324a3e"/>
-<rect x="459" y="16" width="384" height="180" rx="11" fill="url(#diagram-grid)"/>
-<text x="28" y="39" class="eyebrow" text-anchor="start">LOCAL NETWORK EVIDENCE</text>
-<text x="28" y="79" class="title" text-anchor="start">DrishtiNet</text>
-<text x="29" y="113" class="body" text-anchor="start">Review network flows and trace paths locally.</text>
-<text x="29" y="137" class="body" text-anchor="start">Export a redacted report you can share.</text>
-<path d="M29 156H429" stroke="#395345"/>
-<text x="29" y="179" class="legend" text-anchor="start">TAURI / PYTHON / SQLITE</text>
-<text x="29" y="197" class="legend honor" text-anchor="start">Buildathon ’26 · Regional Finalist</text>
-<text x="476" y="42" class="diagram-title" text-anchor="start">NETWORK EVIDENCE MAP</text>
-<text x="825" y="42" class="micro" text-anchor="end">05</text>
-<path d="M476 52H825" stroke="#324a3e"/>
-<g transform="translate(476 65)" class="diagram-enter" aria-hidden="true">
-<path d="M39 60 127 24 236 47 319 74 M39 60l88 38 109-51m-109 51 192-24 M127 24v74" class="wire"/>
-<path d="M39 60 127 24 236 47 319 74" class="signal"/>
-<circle cx="319" cy="74" r="22" fill="none" stroke="#e9c990" stroke-opacity=".42"/>
-<circle cx="319" cy="74" r="30" fill="none" stroke="#e9c990" stroke-opacity=".18"/>
-<text x="39" y="89" class="micro" text-anchor="middle">Gateway</text>
-<text x="127" y="14" class="micro" text-anchor="middle">Identity</text>
-<text x="127" y="121" class="micro" text-anchor="middle">API</text>
-<text x="236" y="76" class="micro" text-anchor="middle">Service</text>
-<text x="319" y="121" class="micro honor" text-anchor="middle">Critical DB</text>
-<circle cx="39" cy="60" r="8" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
-<circle cx="39" cy="60" r="2.3" fill="#9cf2ad"/>
-<circle cx="127" cy="24" r="7" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
-<circle cx="127" cy="24" r="2.3" fill="#9cf2ad"/>
-<circle cx="127" cy="98" r="6" fill="#17261e" stroke="#adc0b2" stroke-width="1.8"/>
-<circle cx="127" cy="98" r="2.3" fill="#adc0b2"/>
-<circle cx="236" cy="47" r="7" fill="#17261e" stroke="#9cf2ad" stroke-width="1.8"/>
-<circle cx="236" cy="47" r="2.3" fill="#9cf2ad"/>
-<circle cx="319" cy="74" r="9" fill="#17261e" stroke="#e9c990" stroke-width="1.8"/>
-<circle cx="319" cy="74" r="2.3" fill="#e9c990"/>
+  <radialGradient id="bloom">
+    <stop stop-color="#f3a49e" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#f3a49e" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="falloff">
+    <stop stop-color="white"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
+  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 0 44 22M0 22 44 0" stroke="#f3a49e" stroke-opacity=".15" stroke-width=".75"/>
+    <circle cx="22" cy="11" r="1" fill="#f3a49e" fill-opacity=".4"/>
+  </pattern>
+  <linearGradient id="metal" x2="1" y2="1">
+    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
+    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".35" y2="1">
+    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="#f3a49e"/>
+    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
+    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
+    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".75" y2="1">
+    <stop stop-color="#f3a49e" stop-opacity=".75"/><stop offset=".41" stop-color="#f3a49e" stop-opacity=".33"/>
+    <stop offset=".42" stop-color="#f3a49e" stop-opacity=".2"/><stop offset="1" stop-color="#f3a49e" stop-opacity=".04"/>
+  </linearGradient>
+  <linearGradient id="foil" x2="1" y2=".22">
+    <stop stop-color="#f3a49e"/><stop offset=".29" stop-color="#fff"/>
+    <stop offset=".54" stop-color="#f3a49e"/><stop offset="1" stop-color="#f3a49e" stop-opacity=".56"/>
+  </linearGradient>
+</defs>
+<desc>Trace network flows and paths locally. Export a redacted report you can share. TAURI  /  PYTHON  /  SQLITE Buildathon ’26 · Regional Finalist</desc>
+<rect x=".5" y=".5" width="859" height="254" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g transform="translate(0 14.5)" aria-hidden="true">
+<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>
+<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>
+<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+
+        <g stroke="#7391b0" opacity=".52">
+          <ellipse cx="190" cy="112" rx="177" ry="75" stroke-dasharray="1 6"/>
+          <ellipse cx="190" cy="112" rx="151" ry="62"/>
+          <ellipse cx="190" cy="112" rx="126" ry="50" stroke-dasharray="5 4"/>
+          <path d="M42 111 151 165 239 121M151 58v107L335 73M42 111 237 44 294 147 151 165"/>
+          <path d="M237 44 151 58l143 89 41-74" stroke-dasharray="3 3"/>
+        </g>
+<path d="M42 111 151 58 239 121 335 73" stroke="#f3a49e" stroke-width="7" stroke-opacity=".08"/><path d="M42 111 151 58 239 121 335 73" stroke="#f3a49e" stroke-width="1.6"/><path d="M42 111 151 58 239 121 335 73" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+
+        <path d="M9 111h9m175-82v8m164 74h9m-173 76v8" stroke="#829eb7"/>
+        <path d="M90 82l8 2-4 8M194 82l3 9-9 1M283 93l8 2-3 8" stroke="#f3a49e" stroke-width="2"/>
+
+        <g transform="translate(237 44) scale(0.4)">
+          <ellipse rx="30" ry="15" stroke="#96c7f1" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#96c7f1"/>
+        </g>
+
+        <g transform="translate(294 147) scale(0.48)">
+          <ellipse rx="30" ry="15" stroke="#96c7f1" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#96c7f1"/>
+        </g>
+
+        <g transform="translate(151 165) scale(0.8)">
+          <ellipse rx="30" ry="15" stroke="#96c7f1" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#96c7f1"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#96c7f1"/>
+        </g>
+
+        <g transform="translate(151 58) scale(0.9)">
+          <ellipse rx="30" ry="15" stroke="#f3a49e" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#f3a49e"/>
+        </g>
+
+        <g transform="translate(42 111) scale(1)">
+          <ellipse rx="30" ry="15" stroke="#f3a49e" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#f3a49e"/>
+        </g>
+
+        <g transform="translate(239 121) scale(1)">
+          <ellipse rx="30" ry="15" stroke="#f3a49e" stroke-opacity=".53"/>
+          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="#f3a49e"/>
+          <ellipse cy="-5" rx="10" ry="5" fill="#f3a49e"/>
+        </g>
+
+    <g transform="translate(335 86) scale(0.66)">
+      <path d="M-70 0v10L0 45l70-35V0" fill="url(#edge)" stroke="#526c82"/>
+      <path d="M-70 0 0-35 70 0 0 35Z" fill="url(#metal)" stroke="url(#rim)"/>
+      <path d="M-57 0 0-28.5 57 0 0 28.5Z" fill="#0f1e2e" stroke="#4f697f"/>
+      <path d="M-60 9-7 35.5M7 35.5 60 9" stroke="#879aac" stroke-opacity=".47"/>
+    </g>
+
+        <ellipse cx="335" cy="86" rx="34" ry="17" fill="url(#glass)" stroke="#f3a49e"/>
+        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="#41202c" stroke="#f3a49e"/>
+        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="url(#glass)"/>
+        <path d="M310 57a25 10 0 0 0 50 0m-50 13a25 10 0 0 0 50 0" stroke="#f3a49e"/>
+        <ellipse cx="335" cy="44" rx="25" ry="10" fill="#985459" stroke="#ffd3cb" stroke-width="1.5"/>
+        <ellipse cx="335" cy="44" rx="20" ry="7" fill="url(#glass)" stroke="#f3a49e"/>
+        <path d="M353 54v2m0 11v2m0 11v2" stroke="#ffd3cb" stroke-width="3"/>
+<text x="45" y="149" class="caption" text-anchor="middle">Gateway</text>
+<text x="150" y="27" class="caption" text-anchor="middle">Identity</text>
+<text x="151" y="202" class="caption" text-anchor="middle">API</text>
+<text x="239" y="160" class="caption" text-anchor="middle">Service</text>
+<text x="338" y="136" class="caption" text-anchor="middle">Critical DB</text>
+</g></g>
+<g color="#f3a49e">
+<path transform="translate(33 24)" d="M1 4h5v5H1ZM12 1h5v5h-5ZM9 12h5v5H9ZM6 6l6-2M5 9l4 4m5-7-2 6" fill="none" stroke="#f3a49e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" class="category" text-anchor="start">LOCAL NETWORK EVIDENCE</text>
 </g>
+<text x="30" y="91" class="name" text-anchor="start">DrishtiNet</text>
+<text x="32" y="126" class="summary" text-anchor="start">Trace network flows and paths locally.</text>
+<text x="32" y="151" class="summary" text-anchor="start">Export a redacted report you can share.</text>
+<path transform="translate(33 181)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="195" class="stack" text-anchor="start">TAURI  /  PYTHON  /  SQLITE</text>
+<path transform="translate(33 209)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="224" class="award" text-anchor="start">Buildathon ’26 · Regional Finalist</text>
 </svg>

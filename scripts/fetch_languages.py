@@ -1,20 +1,20 @@
 """Fetch GitHub Linguist byte counts for the profile's selected projects.
 
-[INPUT]: Reads repository links from README project cards and GitHub's languages endpoint.
+[INPUT]: Reads README repository cards and GitHub language bytes. Contribution cards link to PRs and stay outside the totals.
 [OUTPUT]: Writes data/languages.json after every selected repository supplies its counts.
 [POS]: Supplies the profile language card's percentages and their source records.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import re
+from datetime import UTC, datetime
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from bs4 import BeautifulSoup
 import requests
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "languages.json"
@@ -32,9 +32,10 @@ def selected_repositories(readme: str) -> list[str]:
     repositories = []
     for card in soup.select('img[src^="./assets/card-"], img[src^="assets/card-"]'):
         link = card.find_parent("a", href=True)
-        repo = re.fullmatch(
-            r"https://github\.com/([\w.-]+/[\w.-]+)/?", link["href"] if link else ""
-        )
+        url = link["href"] if link else ""
+        if re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+/?", url):
+            continue
+        repo = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/?", url)
         if not repo:
             raise ValueError(f"Missing GitHub repository for {card['src']}")
         repositories.append(repo[1])
@@ -86,7 +87,7 @@ def main() -> None:
             response.raise_for_status()
             records[name] = response.json()
     snapshot = summarize(records)
-    snapshot["fetched"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    snapshot["fetched"] = datetime.now(UTC).isoformat(timespec="seconds")
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUT.parent, delete=False) as f:
         temp = Path(f.name)
         try:

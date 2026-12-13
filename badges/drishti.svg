@@ -1,11 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="32" viewBox="0 0 160 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title id="title">DrishtiNet demo</title>
-  <rect x=".5" y=".5" width="159" height="31" rx="9" fill="#101713" stroke="#3b5948"/>
-  <rect x="3" y="3" width="25" height="26" rx="6" fill="#21372a"/>
-  <g transform="translate(5 6) scale(.62)" color="#9cf2ad" fill="none" stroke="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7.5 16q8.5-13 17 0-8.5 13-17 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    <circle cx="16" cy="16" r="3.1" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="36" viewBox="0 0 178 36" role="img" aria-label="DrishtiNet demo" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>DrishtiNet demo</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+
+  <linearGradient id="satin" x2=".2" y2="1">
+    <stop stop-color="#243242"/><stop offset="1" stop-color="#0d151e"/>
+  </linearGradient>
+  <linearGradient id="edge" x2=".85" y2="1">
+    <stop stop-color="#96c7f1" stop-opacity=".73"/><stop offset=".48" stop-color="#324457"/>
+    <stop offset="1" stop-color="#46596b"/>
+  </linearGradient>
+  <radialGradient id="tint" cx="0" cy=".5" r="1">
+    <stop stop-color="#96c7f1" stop-opacity=".17"/><stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x=".5" y=".5" width="177" height="35" rx="10" fill="url(#satin)" stroke="url(#edge)"/><path d="M10 1.5H168" stroke="#c0deff" stroke-opacity=".09"/>
+  <rect x="1" y="1" width="53" height="34" rx="9" fill="url(#tint)"/>
+  <g transform="translate(10 9)" color="#96c7f1" fill="none" stroke="currentColor"
+     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 9Q9-3 17 9 9 21 1 9Z"/><circle cx="9" cy="9" r="2.5" fill="currentColor" fill-opacity=".4"/>
   </g>
-  <text x="35" y="20" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.25" font-weight="600" fill="#eff6f0">DrishtiNet demo</text>
-  <path d="m143 19 6-6m-4.8 0h4.8v4.8" fill="none" stroke="#9cf2ad" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="38" y="22.6" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600"
+        fill="#f3f6fa">DrishtiNet demo</text>
+<path d="m158 22 8-8m-7 0h7v7" fill="none" stroke="#96c7f1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

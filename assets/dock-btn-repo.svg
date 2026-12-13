@@ -1,14 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="133" height="30" viewBox="0 0 133 30" role="img" aria-label="Repository" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="36" viewBox="0 0 146 36" role="img" aria-label="Repository" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
 <title>Repository</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
+
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
 </defs>
 
-<rect x=".5" y=".5" width="132" height="29" rx="8" fill="#121e17" stroke="#3b5948"/>
-<rect x="3" y="3" width="26" height="24" rx="6" fill="#22372a"/>
-<path transform="translate(7 6)" d="M2 15V3q0-2 2-2h12v13H4q-2 0-2 2t2 2h12 M6 1v7l2.5-2L11 8V1" fill="none" stroke="#9cf2ad" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="37" y="19.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#eff6f0" font-size="12" font-weight="650">Repository</text>
-<path d="m115 18 6-6m-5 0h5v5" fill="none" stroke="#adc0b2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x=".5" y=".5" width="145" height="35" rx="10" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M10 1.5H136" stroke="#c0deff" stroke-opacity=".09"/>
+<path transform="translate(12 9)" d="M2 15V3q0-2 2-2h12v12H4a2 2 0 0 0 0 4h12 M6 1v7l2.5-2L11 8V1" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39" y="23" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa" font-size="13" font-weight="600">Repository</text>
+<path transform="translate(122 13)" d="M0 9 9 0M2 0h7v7" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

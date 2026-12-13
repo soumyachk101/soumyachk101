@@ -1,10 +1,11 @@
 # soumyachk101 — GitHub profile artwork
 
-Python 3.11 + SVG + GitHub Actions
+Python 3.11 + self-contained SVG + GitHub Actions
 
-- `README.md` embeds repository artwork and seven SVG routes from the soumya-leetcode Vercel service. Its picture elements select `#still` for local cards or `static=1` for animated hosted cards with reduced motion. Links around selected project cards identify the repositories for language statistics.
-- `scripts/` fetches source records and generates the profile cards. See [scripts/AGENTS.md](scripts/AGENTS.md).
-- `data/` stores the latest successful input for each statistics source. See [data/AGENTS.md](data/AGENTS.md).
-- `assets/` holds project schematics and dock buttons. `badges/` holds link and achievement badges.
-- `.github/workflows/update-profile-art.yml` fetches records, renders the SVGs and stages artwork changes for its hourly commit.
-- Root SVGs are the profile panels. Root PNG and JPEG files supply award artwork and certificates.
+- `README.md` embeds local images. Its closed live section links to seven soumya-leetcode routes. Each animated image has a `#still` source for reduced motion.
+- [scripts/](scripts/AGENTS.md) reads the three snapshots, draws the panels and regenerates both artwork directories. Edit each generator before rendering its outputs.
+- [data/](data/AGENTS.md) holds the last successful snapshots. Only project repository links in the README supply language counts.
+- [assets/](assets/AGENTS.md) holds system illustrations, merged pull requests and navigation links. [badges/](badges/AGENTS.md) holds contact, project and achievement links.
+- [tests/](tests/AGENTS.md) verifies the local embeds, live routes and standalone SVG references.
+- [.github/workflows/](.github/workflows/AGENTS.md) checks pull requests with read access. Pushes to main and hourly runs refresh the snapshots and render the artwork.
+- Root SVGs supply the profile panels. `divider.svg` is hand-authored. Root PNG and JPEG files supply award artwork and certificates.

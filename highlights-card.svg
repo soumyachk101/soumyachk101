@@ -1,82 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" role="img" aria-label="Engineering Highlights: Systems, Awards &amp; Telemetry" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>Engineering Highlights: Systems, Awards &amp; Telemetry</title>
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    .label, .metric { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { font-size: 10px; font-weight: 600; letter-spacing: .8px; fill: #a1a9b8; }
-    .name { font-size: 18px; font-weight: 700; }
-    .note { font-size: 13px; }
-    .secondary { font-size: 12.5px; fill: #a1a9b8; }
-    .metric { font-size: 19px; font-weight: 700; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  </style>
-  <defs>
-    <linearGradient id="plate" x2="0%" y2="100%"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
-    <linearGradient id="signal" x2="100%" y2="0%"><stop stop-color="#263342"/><stop offset="1" stop-color="#151820"/></linearGradient>
-  </defs>
-  <rect x=".5" y=".5" width="859" height="289" rx="6" fill="url(#plate)" stroke="#373f52"/>
-  <text x="24" y="29" font-size="20" font-weight="700">ENGINEERING HIGHLIGHTS</text>
-  <text x="836" y="27" text-anchor="end" class="label">SYSTEMS · AWARDS · TELEMETRY</text>
-  <path d="M24 41.5H836" stroke="#373f52"/>
-  <path d="M20.5 52.5H493.5l9 9v42H20.5Z" fill="url(#signal)" stroke="#435667"/>
-  <path d="M22 162.5H503 M22 219.5H503 M521.5 52V272" fill="none" stroke="#373f52"/>
-
-  <g aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="translate(42 78)">
-      <path d="M-10 0h5c5 0 6-10 11-10h5M-6 0H11M-5 0c5 0 6 10 11 10h5" stroke="#9cb8d1" stroke-width="1.8"/>
-      <path d="m-12-4 4 4-4 4-4-4Z" fill="#c5d7e5"/>
-      <path d="M9-13h6v6H9Zm0 10h6v6H9Zm0 10h6v6H9Z" fill="#9cb8d1"/>
-    </g>
-    <g transform="translate(42 136)" stroke="#a1a9b8" stroke-width="1.6">
-      <ellipse rx="16" ry="7" transform="rotate(-34)"/>
-      <circle r="3.5" fill="#a1a9b8" stroke="none"/><circle cx="11" cy="-9" r="2.7" fill="#f3f4f6" stroke="none"/>
-    </g>
-    <g transform="translate(42 193)" stroke="#a1a9b8" stroke-width="1.6">
-      <path d="m-13-5 13-7 13 7L0 2Zm0 6L0 8l13-7m-26 6L0 14l13-7"/>
-    </g>
-    <g transform="translate(42 249)" stroke="#a1a9b8" stroke-width="1.6">
-      <path d="M-8 8V-8m15 1v3c0 5-3 7-9 7h-5"/>
-      <g fill="#151820"><circle cx="-8" cy="-9" r="3"/><circle cx="-8" cy="10" r="3"/><circle cx="7" cy="-8" r="3"/></g>
-    </g>
-  </g>
-
-  <g transform="translate(70 0)">
-    <text y="73" class="label" style="fill:#9cb8d1">MULTI-AGENT CLIENT</text>
-    <text y="94" class="name">Ensembyte</text>
-    <text y="131" class="label">DEVICE ENGINE</text>
-    <text y="152" class="name">Orbit</text>
-    <text y="188" class="label">WORKTREE MEMORY</text>
-    <text y="209" class="name">SwarmAI</text>
-    <text y="245" class="label">AI PR REVIEW</text>
-    <text y="266" class="name">VERCODE</text>
-  </g>
-  <g transform="translate(235 0)">
-    <text y="75" class="note">Swift ∞ Hydra parallel heads</text>
-    <text y="93" class="secondary">GPUI + Loro CRDT across OS</text>
-    <text y="133" class="note">Lightweight orchestration runtime</text>
-    <text y="151" class="secondary">Drives Claude Code, Cursor &amp; Codex</text>
-    <text y="190" class="note">Hybrid BM25 + dense n-gram</text>
-    <text y="208" class="secondary">Shared recall across parallel worktrees</text>
-    <text y="247" class="note">Deterministic static analysis</text>
-    <text y="265" class="secondary">Semgrep &amp; ESLint + task-routed LLM</text>
-  </g>
-
-  <g transform="translate(543 0)">
-    <text y="68" class="label">VERIFIED RECOGNITION</text>
-    <text y="95" font-size="13.5" font-weight="600">Credow · FusioniX '26 Joint Winner</text>
-    <text y="117" font-size="13.5" font-weight="600">DrishtiNet · DeepMind × Cloud '26 Finalist</text>
-    <text y="143" class="secondary">ISRO BAH '26 · Hacktoberfest '26 · SWOC S7</text>
-    <path d="M0 161.5H293" stroke="#373f52"/>
-    <text y="184" class="label">LIVE TELEMETRY</text>
-    <text y="208" class="metric">13,210</text>
-    <text y="225" class="secondary">Contributions</text>
-    <text x="158" y="208" class="metric">256d</text>
-    <text x="158" y="225" class="secondary">Current streak</text>
-    <text y="253" class="metric">467</text>
-    <text y="270" class="secondary">LC solved</text>
-    <text x="97" y="253" class="metric">91</text>
-    <text x="97" y="270" class="secondary">Hard</text>
-    <text x="187" y="253" class="metric">216d</text>
-    <text x="187" y="270" class="secondary">Max LC streak</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="447" viewBox="0 0 860 447" role="img" aria-label="Engineering highlights" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Engineering highlights</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion:no-preference){@keyframes catch {from {stroke-dashoffset:40} to {stroke-dashoffset:0}}
+                 .etched {stroke-dasharray:110;animation:catch 1.1s ease-out 1}}</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+<clipPath id="page"><rect x="1" y="1" width="858" height="445" rx="13"/></clipPath></defs>
+<desc>Ensembyte, Orbit, SwarmAI and VERCODE. Awards for Credow and DrishtiNet. Contributions 13,210. GitHub streak 256d. LeetCode solved 467. Hard solved 91. Best LC streak 216d</desc>
+<rect x=".5" y=".5" width="859" height="446" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+      <text x="29" y="51" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#f3f6fa" letter-spacing="-1">Engineering highlights</text>
+      <path d="M30 72.5H830M430 87V259M30 272.5H830" stroke="#2b3b4b"/>
+      <g transform="translate(53 112)" aria-hidden="true">
+        <path d="M-21-15 0-25 21-15V14L0 25-21 14Z" fill="#07101c" stroke="#47647c"/>
+        <path d="M-21-15 0-25 21-15V10L0 21-21 10Z" fill="#86ddc2" fill-opacity=".14" stroke="#86ddc2"/>
+        <path class="etched" d="M-12 0H12M-7 0Q-3 0 1-9H12M-7 0Q-3 0 1 9H12" transform="translate(0 -2)" stroke="#86ddc2" fill="none" stroke-width="1.9"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    <text x="92" y="109" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#f3f6fa" letter-spacing="-.6">Ensembyte</text><text x="92" y="131" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#86ddc2">Swift · Hydra</text><text x="407" y="110" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#b1bfce" text-anchor="end">Parallel coding agents</text><text x="31" y="157" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce">GPUI and Loro CRDT keep clients in sync.</text>
+      <g transform="translate(474 112)" aria-hidden="true">
+        <path d="M-21-15 0-25 21-15V14L0 25-21 14Z" fill="#07101c" stroke="#47647c"/>
+        <path d="M-21-15 0-25 21-15V10L0 21-21 10Z" fill="#96c7f1" fill-opacity=".14" stroke="#96c7f1"/>
+        <path class="etched" d="M-8 0A8 8 0 1 0 8 0A8 8 0 1 0-8 0M-9-1C-26 17 13 5 14-5Q14-9 9-7" transform="translate(0 -2)" stroke="#96c7f1" fill="none" stroke-width="1.9"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    <text x="513" y="109" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#f3f6fa" letter-spacing="-.6">Orbit</text><text x="513" y="131" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#96c7f1">Device runtime</text><text x="828" y="110" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#b1bfce" text-anchor="end">Local orchestration</text><text x="452" y="157" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce">Runs Claude Code, Cursor and Codex.</text>
+      <g transform="translate(53 206)" aria-hidden="true">
+        <path d="M-21-15 0-25 21-15V14L0 25-21 14Z" fill="#07101c" stroke="#47647c"/>
+        <path d="M-21-15 0-25 21-15V10L0 21-21 10Z" fill="#c4b7ef" fill-opacity=".14" stroke="#c4b7ef"/>
+        <path class="etched" d="M-12-5 0-11 12-5 0 1ZM-12 0 0 6 12 0M-12 5 0 11 12 5" transform="translate(0 -2)" stroke="#c4b7ef" fill="none" stroke-width="1.9"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    <text x="92" y="203" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#f3f6fa" letter-spacing="-.6">SwarmAI</text><text x="92" y="225" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#c4b7ef">Shared memory</text><text x="407" y="204" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#b1bfce" text-anchor="end">Cross-worktree recall</text><text x="31" y="251" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce">Combines BM25 and dense n-gram search.</text>
+      <g transform="translate(474 206)" aria-hidden="true">
+        <path d="M-21-15 0-25 21-15V14L0 25-21 14Z" fill="#07101c" stroke="#47647c"/>
+        <path d="M-21-15 0-25 21-15V10L0 21-21 10Z" fill="#f1d198" fill-opacity=".14" stroke="#f1d198"/>
+        <path class="etched" d="M-12-9H12V5H-2L-8 11V5H-12ZM-5-2-1 1 5-5" transform="translate(0 -2)" stroke="#f1d198" fill="none" stroke-width="1.9"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    <text x="513" y="203" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#f3f6fa" letter-spacing="-.6">VERCODE</text><text x="513" y="225" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#f1d198">Code review</text><text x="828" y="204" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#b1bfce" text-anchor="end">Static checks + LLMs</text><text x="452" y="251" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce">Routes findings from Semgrep and ESLint.</text>
+      <text x="31" y="305" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="650" fill="#f1d198">Credow</text>
+      <text x="31" y="329" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">FusioniX ’26 · Joint Winner</text>
+      <text x="452" y="305" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="650" fill="#96c7f1">DrishtiNet</text>
+      <text x="452" y="329" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">DeepMind × Cloud ’26 · Regional Finalist</text>
+      <path d="M30 353.5H830" stroke="#2b3b4b"/>
+    <text x="31" y="398" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#86ddc2" letter-spacing="-.8">13,210</text><text x="31" y="421" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#b1bfce">Contributions</text><text x="198" y="398" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#86ddc2" letter-spacing="-.8">256d</text><text x="198" y="421" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#b1bfce">GitHub streak</text><text x="377" y="398" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#f1d198" letter-spacing="-.8">467</text><text x="377" y="421" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#b1bfce">LeetCode solved</text><text x="549" y="398" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#f1d198" letter-spacing="-.8">91</text><text x="549" y="421" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#b1bfce">Hard solved</text><text x="688" y="398" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#f1d198" letter-spacing="-.8">216d</text><text x="688" y="421" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#b1bfce">Best LC streak</text></g>
 </svg>

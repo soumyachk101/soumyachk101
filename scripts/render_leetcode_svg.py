@@ -1,22 +1,43 @@
-"""Render the LeetCode difficulty breakdown and activity card.
+"""Draw a LeetCode dial and three individual completion scales.
 
-[INPUT]: Reads solved counts, problem totals, activity and badges from data/leetcode.json.
-[OUTPUT]: Writes leetcode-card.svg at 860 by 214 with a stationary, engraved scale of solved problems.
-[POS]: Profile card renderer. The medal renderer presents the individual earned badges.
+[INPUT]: data/leetcode.json supplies solved counts, problem totals, activity and badges.
+[OUTPUT]: Writes leetcode-card.svg. STATIC=1 omits the single reflection on the dial.
+[POS]: The dial compares the mix of solved problems. Each scale compares one tier to its catalog.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
 import json
+import math
 import os
 import re
 from html import escape
 from pathlib import Path
 
-from theme import MONO, P, close_svg, open_svg
+from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 860, 214
-LC = {"Easy": P("steel"), "Medium": P("bronze"), "Hard": P("garnet")}
+W, H = 860, 256
+LC = {"Easy": P("steel_hi"), "Medium": P("champagne"), "Hard": P("garnet_hi")}
+GLINT = """
+@media (prefers-reduced-motion: no-preference) {
+  .reflection { animation: turn 1.3s cubic-bezier(.2,.6,.3,1); }
+  @keyframes turn { from { transform: rotate(-85deg); } to { transform: rotate(275deg); } }
+}
+"""
+DIAL = f"""
+<linearGradient id="metal" x2=".7" y2="1">
+  <stop stop-color="#92a5b9"/><stop offset=".32" stop-color="#465465"/>
+  <stop offset=".56" stop-color="#17202c"/><stop offset=".9" stop-color="#5d7387"/>
+  <stop offset="1" stop-color="#8193a7"/>
+</linearGradient>
+<radialGradient id="dial" cx=".4" cy=".25" r=".8">
+  <stop stop-color="#283749"/><stop offset="1" stop-color="{P("chassis")}"/>
+</radialGradient>
+<linearGradient id="bevel" x2="0" y2="1">
+  <stop stop-color="#ffffff" stop-opacity=".4"/><stop offset=".46" stop-color="#ffffff" stop-opacity=".05"/>
+  <stop offset="1" stop-color="#09111c" stop-opacity=".28"/>
+</linearGradient>
+"""
 
 
 def pick_badge_label(d: dict) -> str:
@@ -24,7 +45,7 @@ def pick_badge_label(d: dict) -> str:
     names = [str(b.get("displayName") or b.get("name") or "Badge").strip() for b in badges]
     best_days = 0
     for name in names:
-        match = re.search(r"\b(\d+)\s+Days?\s+Badge\b", name, re.I)
+        match = re.search(r"\b(\d+)\s+Days?\s+Badge\b", name, re.IGNORECASE)
         if match:
             best_days = max(best_days, int(match.group(1)))
     if best_days:
@@ -35,44 +56,66 @@ def pick_badge_label(d: dict) -> str:
 
 
 def metric(value: int | None) -> str:
-    return str(value) if type(value) is int and value >= 0 else "—"
+    return str(value) if type(value) is int and value >= 0 else "N/A"
 
 
-def solved_bar(solved: dict) -> str:
+def solved_dial(solved: dict, total: str) -> str:
     summary = ", ".join(f"{name} {metric(solved.get(name))}" for name in LC)
     parts = [
-        f'<g><title>Solved by difficulty: {summary}</title>',
-        f'<rect x="37.5" y="148.5" width="205" height="23" rx="2" fill="{P("well")}" stroke="{P("rule_hi")}"/>',
+        '<g transform="translate(130 128)" text-anchor="middle">',
+        f'<title>Solved by difficulty: {summary}</title>',
+        '<circle cy="4" r="106" fill="#060910" opacity=".6"/>',
+        '<circle r="106" fill="url(#dial)" stroke="url(#metal)" stroke-width="2"/>',
+        f'<circle r="99" fill="none" stroke="{P("muted")}" stroke-width="5" stroke-dasharray="1 4.184" opacity=".65"/>',
+        f'<circle r="84" fill="none" stroke="{P("well")}" stroke-width="21"/>',
+        ('<g class="reflection" transform="rotate(-85)">'
+        '<path d="M-28 -102A106 106 0 0 1 28 -102" fill="none" stroke="#d5edff" stroke-width="1.6"/></g>'),
     ]
     counts = [solved.get(name) for name in LC]
     if all(type(n) is int and n >= 0 for n in counts) and sum(counts):
-        total = sum(counts)
-        start = 40.0
+        circumference = 2 * math.pi * 84
+        position = 0
         for name, color in LC.items():
-            width = 200 * solved[name] / total
-            if width:
-                parts.append(f'<rect x="{start:.3f}" y="152" width="{width:.3f}" height="16" fill="{color}"/>')
-                start += width
-        parts.append('<rect x="40" y="152" width="200" height="16" fill="url(#engraving)"/>')
-    parts.append(f'<path d="M40.5 175v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6" stroke="{P("subtle")}"/></g>')
+            if not solved[name]:
+                continue
+            length = circumference * solved[name] / sum(counts)
+            parts.append(
+                f'<circle transform="rotate(-90)" r="84" fill="none" stroke="{color}" stroke-width="15" '
+                f'stroke-dasharray="{length:.3f} {circumference:.3f}" stroke-dashoffset="{-position:.3f}"/>'
+            )
+            position += length
+        parts.append('<circle r="84" fill="none" stroke="url(#bevel)" stroke-width="15"/>')
+    size = min(58, 127 / (.62 * len(total)))
+    parts.extend([
+        '<circle r="72" fill="none" stroke="url(#metal)"/>',
+        f'<text y="12" font-size="{size:.1f}" letter-spacing="-2" font-weight="700">{total}</text>',
+        f'<text y="38" class="caption" fill="{P("muted")}">SOLVED</text>',
+        '</g>',
+    ])
     return "\n".join(parts)
 
 
 def difficulty_rows(solved: dict, totals: dict) -> str:
-    parts = [f'<path d="M280.5 96.5H588m-307.5 49H588" stroke="{P("rule")}"/>']
+    parts = []
     for i, (name, color) in enumerate(LC.items()):
         count, total = solved.get(name), totals.get(name)
-        width = 304 * min(1, count / total) if type(count) is int and count >= 0 and type(total) is int and total > 0 else 0
-        y = 72 + 49 * i
-        bar_y = y + 11.5
+        fraction = (min(1, count / total) if type(count) is int and count >= 0
+                    and type(total) is int and total > 0 else None)
+        progress = f"{fraction:.1%}" if fraction is not None else "N/A"
+        y = 92 + 57 * i
         parts.extend([
-            f'<path d="M281 {y - 10}h4v10h-4z" fill="{color}"/>',
-            f'<text x="293" y="{y}" class="tier">{name}</text>',
-            f'<text x="585" y="{y}" text-anchor="end" class="count">{metric(count)}'
-            f'<tspan class="note"> / {metric(total)}</tspan></text>',
-            f'<path d="M281 {bar_y}H585" stroke="{P("rule")}" stroke-width="5"/>',
-            f'<path d="M281 {bar_y}h{width:.2f}" stroke="{color}" stroke-width="5"/>',
+            f'<g transform="translate(264 {y})">',
+            f'<circle cx="5" cy="-6" r="4.5" fill="{color}"/>',
+            f'<text x="19" font-weight="600" font-size="17">{name}</text>',
+            (f'<text x="216" text-anchor="end" font-family="{MONO}" font-size="15">{metric(count)}'
+            f'<tspan fill="{P("muted")}" font-size="14"> / {metric(total)}</tspan></text>'),
+            f'<text x="294" text-anchor="end" font-family="{MONO}" font-size="14" fill="{color}">{progress}</text>',
+            f'<rect y="11" width="294" height="8" rx="4" fill="{P("track")}" stroke="{P("rule_hi")}"/>',
         ])
+        if fraction:
+            parts.append(f'<rect y="11" width="{294 * fraction:.3f}" height="8" rx="4" fill="{color}"/>')
+            parts.append(f'<rect y="11" width="{294 * fraction:.3f}" height="8" rx="4" fill="url(#bevel)"/>')
+        parts.append("</g>")
     return "\n".join(parts)
 
 
@@ -84,52 +127,36 @@ def build_svg(data: dict, static: bool) -> str:
     totals = data.get("totals") or {}
     calendar = data.get("calendar") or {}
     username = str(data.get("username") or "soumya-chk101")
-    username = escape(username if len(username) <= 48 else username[:47] + "…")
+    username = escape(username if len(username) <= 32 else username[:31] + "…")
     ranking = data.get("ranking")
-    rank_label = f"Rank #{ranking:,}" if ranking is not None else "Rank —"
-    active_days = calendar.get("active_days")
+    rank_label = f"#{ranking:,}" if ranking is not None else "N/A"
+    rank_size = min(39, 220 / (.62 * len(rank_label)))
     label = pick_badge_label(data)
     short_label = label if len(label) <= 24 else label[:23] + "…"
-    title = f"LeetCode Stats: {metric(total_solved)} solved ({metric(solved.get('Hard'))} Hard)"
-    css = f"""
-    text {{ font-family: {MONO}; }}
-    .label {{ fill: {P("muted")}; font-size: 11px; font-weight: 600; letter-spacing: .65px; }}
-    .tier {{ fill: {P("ink")}; font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }}
-    .note {{ fill: {P("muted")}; font-size: 12px; }}
-    .count {{ fill: {P("ink")}; font-size: 14px; font-weight: 600; }}
-    """
-    defs = f"""
-    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="{P("surface")}"/><stop offset="1" stop-color="{P("chassis")}"/></linearGradient>
-    <linearGradient id="well" x2="1" y2="0"><stop stop-color="#191d27"/><stop offset="1" stop-color="{P("chassis2")}"/></linearGradient>
-    <pattern id="engraving" patternUnits="userSpaceOnUse" x="40" y="152" width="5" height="16">
-      <path d="M.5 6v10" stroke="{P("well")}" stroke-opacity=".62"/>
-      <path d="M1.5 7v9" stroke="{P("ink")}" stroke-opacity=".22"/>
-    </pattern>
-    """
+    title = f"LeetCode: {metric(total_solved)} solved ({metric(solved.get('Hard'))} hard)"
+    css = f".caption {{ font-family: {MONO}; font-size: 13px; font-weight: 600; letter-spacing: 1px; }}"
     return "\n".join([
-        open_svg(W, H, title, extra_css=css, extra_defs=defs),
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="url(#plate)" stroke="{P("rule_hi")}"/>',
-        f'<path d="M1 38.5H859" stroke="{P("rule")}"/>',
-        f'<path d="M21 26V16h3v10zm5 0V12h3v14zm5 0v-7h3v7z" fill="{P("steel_hi")}"/>',
-        f'<text x="44" y="24" class="label" style="fill:{P("ink")}">LEETCODE TELEMETRY</text>',
-        f'<text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/{username}</text>',
-        f'<rect x="19.5" y="54.5" width="240" height="141" rx="4" fill="url(#well)" stroke="{P("rule_hi")}"/>',
-        '<text x="39" y="78" class="label">PROBLEMS SOLVED</text>',
-        f'<text x="36" y="136" font-size="58" font-weight="700" letter-spacing="-3.5" fill="{P("ink")}">{metric(total_solved)}</text>',
-        solved_bar(solved),
+        open_svg(W, H, title, extra_css=css + ("" if static else GLINT), extra_defs=DIAL),
+        f'<desc>Ring segments show the solved mix. Each bar shows solved problems as a share of its tier. Rank {rank_label}.</desc>',
+        chassis_rect(W, H, rx=14),
+        f'<g font-family="{SANS}" fill="{P("ink")}">',
+        solved_dial(solved, metric(total_solved)),
+        (f'<path d="M275 28l-10 10 10 10m8-20 10 10-10 10" stroke="{P("champagne")}" '
+        'stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>'),
+        '<text x="307" y="47" font-size="27" font-weight="680" letter-spacing="-.6">LeetCode</text>',
+        f'<text x="830" y="44" text-anchor="end" font-family="{MONO}" fill="{P("muted")}" font-size="14">@{username}</text>',
+        f'<path d="M584 70V227" stroke="{P("rule_hi")}"/>',
         difficulty_rows(solved, totals),
-        f'<path d="M611.5 56V195" stroke="{P("rule_hi")}"/>',
-        '<text x="636" y="73" class="label">DAY MAX STREAK</text>',
-        f'<text x="633" y="115" font-size="44" font-weight="600" letter-spacing="-2" fill="{P("champ_hi")}">{metric(calendar.get("max_streak"))}</text>',
-        f'<g stroke="{P("champagne")}" stroke-linejoin="round">',
-        '<path d="M640 137l-1 8 5-3 4 3 1-8" fill="#25221e"/>',
-        f'<path d="M644 126l6 3v6l-6 4-6-4v-6z" fill="{P("champ_lo")}"/>',
-        '<path d="m641 132 2 2 4-4" fill="none" stroke-width="1.3"/>',
-        '</g>',
-        f'<g><title>{escape(label)}</title><text x="659" y="139" font-size="12" fill="{P("champagne")}">{escape(short_label)}</text></g>',
-        f'<path d="M635 152.5h201" stroke="{P("rule")}"/>',
-        f'<text x="636" y="172" class="note">{rank_label}</text>',
-        f'<text x="636" y="189" class="note">{metric(active_days)} active {"day" if active_days == 1 else "days"}</text>',
+        f'<text x="610" y="89" class="caption" fill="{P("champagne")}">GLOBAL RANK</text>',
+        f'<text x="608" y="130" font-size="{rank_size:g}" font-weight="660" letter-spacing="-1">{rank_label}</text>',
+        f'<text x="610" y="160" font-size="16" fill="{P("muted")}">Best streak</text>',
+        f'<text x="830" y="160" text-anchor="end" font-size="17" font-weight="600">{metric(calendar.get("max_streak"))} d</text>',
+        f'<text x="610" y="186" font-size="16" fill="{P("muted")}">Active days</text>',
+        f'<text x="830" y="186" text-anchor="end" font-size="17" font-weight="600">{metric(calendar.get("active_days"))}</text>',
+        f'<g transform="translate(610 218)" stroke="{P("champagne")}" stroke-width="1.5" stroke-linejoin="round" fill="none">',
+        '<path d="M3-3l-2 8 6-3 6 3-1-8"/><circle cx="7" cy="-7" r="6.5"/><path d="M4-7l2 2 4-4"/></g>',
+        (f'<g><title>{escape(label)}</title><text x="636" y="218" font-size="15" font-weight="600" '
+        f'fill="{P("champagne")}">{escape(short_label)}</text></g></g>'),
         close_svg(),
     ])
 

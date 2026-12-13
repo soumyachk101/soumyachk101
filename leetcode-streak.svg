@@ -1,54 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="LEETCODE CADENCE: 216 day max streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>LEETCODE CADENCE: 216 day max streak</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
-    text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
-    .note { fill: #a1a9b8; font-size: 12px; }
-    @media (prefers-reduced-motion: no-preference) {
-      .leaf-glint { animation: leaf-glint .8s ease-out 1; }
-      @keyframes leaf-glint {
-        0% { transform: translateX(0); opacity: 0; }
-        24%, 65% { opacity: .85; }
-        100% { transform: translateX(111px); opacity: 0; }
-      }
-    }</style>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="LeetCode activity: Longest streak in days, 216" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>LeetCode activity: Longest streak in days, 216</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+@media (prefers-reduced-motion: no-preference) {
+  .reflect { animation: sweep 1.25s .12s cubic-bezier(.3,.7,.3,1); }
+  @keyframes sweep { to { transform: translateX(450px); } }
+}
+</style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-<linearGradient id="plate" x2="0" y2="1"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#25221e"/><stop offset="1" stop-color="#191612"/></linearGradient></defs>
 
-<rect x=".5" y=".5" width="859" height="187" rx="6" fill="url(#plate)" stroke="#373f52"/>
-<path d="M1 38.5H859" stroke="#242936"/>
-<g fill="none" stroke="#e0cfb4" stroke-linecap="round" stroke-width="1.5">
-  <rect x="20.5" y="14.5" width="14" height="12" rx="2"/><path d="M24 12v5m7-5v5m-10 2h13"/>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+
+<linearGradient id="hinge" x2="0" y2="1">
+  <stop stop-color="#f1d198"/><stop offset=".45" stop-color="#815e3e"/>
+  <stop offset=".74" stop-color="#e3c08b"/><stop offset="1" stop-color="#694725"/>
+</linearGradient>
+<linearGradient id="flap" x2="0" y2="1">
+  <stop stop-color="#394350"/><stop offset=".49" stop-color="#1c252f"/>
+  <stop offset=".51" stop-color="#313b46"/><stop offset="1" stop-color="#1c232e"/>
+</linearGradient>
+<linearGradient id="numeral" x2="0" y2="1">
+  <stop stop-color="#ffebc5"/><stop offset="1" stop-color="#e7b872"/>
+</linearGradient>
+</defs>
+
+<desc>Active days: 238, Days with submissions. Longest streak in days: 216. Problems solved: 467, 208 medium · 91 hard</desc>
+<rect x=".5" y=".5" width="859" height="213" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g fill="#f3f6fa" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<g stroke="#f1d198" stroke-linecap="round" fill="none" stroke-width="2.2"><rect x="29" y="22" width="21" height="19" rx="3"/><path d="M34 19v7m11-7v7M29 30h21M34 35h4"/></g>
+<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">LeetCode activity</text>
+<text x="832" y="38" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce" font-size="14">@soumya-chk101</text>
+<path d="M28 58.5H832" stroke="#43596c"/>
+<text x="157" y="89" font-size="16" text-anchor="middle" fill="#b1bfce">Longest streak in days</text>
+<g text-anchor="middle" font-weight="700">
+<g transform="translate(41.5 102)">
+  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
+  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
+  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
+  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">2</text>
+  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
+  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
 </g>
-<text x="44" y="24" class="label" style="fill:#f3f4f6">LEETCODE CADENCE</text>
-<text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/soumya-chk101</text>
-<g text-anchor="middle">
-  <text x="141" y="81" class="label">TOTAL ACTIVE DAYS</text>
-  <text x="141" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">238</text>
-  <text x="141" y="152" class="note" style="font-size:12.0px">on leetcode</text>
+<g transform="translate(120.5 102)">
+  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
+  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
+  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
+  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">1</text>
+  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
+  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
 </g>
-<path d="M277.5 61V162m305-101v101" stroke="#242936"/>
-<g stroke-linejoin="round">
-  <path d="M342 62L511 65L520 155L357 166Q351 166 351 160Z" fill="#151820" stroke="#49443b"/>
-  <path d="M348 60L514 62L512 154L352 159Z" fill="#29251e" stroke="#6f624e"/>
-  <path d="M351 58H509V127L482 152H351Z" fill="url(#leaf)" stroke="#a9987c"/>
-  <path d="M482 152Q487 143 484 127H509Z" fill="#51483a" stroke="#a9987c"/>
-  <path d="M488 130h12m-12 4h8m-8 4h4" stroke="#82745e"/>
-  <path d="M362 76.5H498" stroke="#e0cfb4"/>
-  <path class="leaf-glint" d="M364 76.5h21" opacity="0" stroke="#efe3cf" stroke-width="2"/>
-  <path d="M372 61h14m88 0h14" stroke="#080a0d" stroke-width="5" stroke-linecap="round"/>
-  <path d="M375 61V54a4 4 0 0 1 8 0v7m94 0V54a4 4 0 0 1 8 0v7" fill="none" stroke="#e0cfb4" stroke-width="2.5"/>
+<g transform="translate(199.5 102)">
+  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
+  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
+  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
+  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">6</text>
+  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
+  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
 </g>
-<g text-anchor="middle">
-  <text x="430" y="121" fill="#efe3cf" font-size="46" font-weight="700" letter-spacing="-3">216</text>
-  <text x="417" y="143" class="label" style="fill:#e0cfb4">DAY MAX STREAK</text>
-  <text x="430" y="180" class="note">consistent problem solving</text>
 </g>
-<g text-anchor="middle">
-  <text x="714" y="81" class="label">PROBLEMS SOLVED</text>
-  <text x="714" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">467</text>
-  <text x="714" y="152" class="note" style="font-size:12.0px">91 hard · 208 med</text>
+<path d="M312 84v102M563 84v102" stroke="#2b3b4b"/>
+<g transform="translate(352 0)">
+  <text y="95" font-size="17" fill="#b1bfce">Active days</text>
+  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">238</text>
+  <text y="181" font-size="15" fill="#b1bfce">Days with submissions</text>
+</g>
+<g transform="translate(603 0)">
+  <text y="95" font-size="17" fill="#b1bfce">Problems solved</text>
+  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">467</text>
+  <text y="181" font-size="15" fill="#b1bfce">208 medium · 91 hard</text>
+</g>
+<clipPath id="limit"><rect x="40" y="101" width="231" height="4"/></clipPath>
+<g clip-path="url(#limit)">
+  <path class="reflect" d="M-14 103h45" stroke="#ffebc5" stroke-width="2"/>
+</g>
 </g>
 </svg>

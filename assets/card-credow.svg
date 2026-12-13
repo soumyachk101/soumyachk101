@@ -1,68 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="Credow: On-chain corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="255" viewBox="0 0 860 255" role="img" aria-label="Credow: On-chain corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
 <title>Credow: On-chain corporate credit</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #eff6f0; }
-  .title { font-size: 39px; font-weight: 720; letter-spacing: -1.6px; }
-  .body { font-size: 15.5px; }
-  .label { font-size: 13px; font-weight: 650; }
-  .micro, .legend, .diagram-title, .eyebrow {
-    font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .2px; fill: #adc0b2;
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f6fa; }
+  .name { font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }
+  .summary { font-size: 19px; fill: #d3dee9; }
+  .category, .stack, .caption {
+    font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; font-weight: 550; fill: #b1bfce;
   }
-  .diagram-title, .eyebrow { font-weight: 650; letter-spacing: 1.1px; }
-  .eyebrow { fill: #9cf2ad; }
-  .honor { fill: #e9c990; font-weight: 650; }
-  .muted { fill: #adc0b2; }
-  .tile { fill: #18271f; stroke: #3a5344; }
-  .wire, .signal, .glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: #547462; stroke-width: 1.5px; }
-  .signal { stroke: #9cf2ad; stroke-width: 1.8px; }
-  .glyph { stroke: #9cf2ad; stroke-width: 1.45px; }
-  .gold { stroke: #e9c990; }
+  .category { font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }
+  .stack { letter-spacing: .7px; }
+  .caption {
+    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
+    paint-order: stroke; stroke: #0b1018; stroke-width: 3;
+  }
+  .award { font-size: 15px; font-weight: 620; fill: #f1d198; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .diagram-enter { animation: dossier-reveal .8s cubic-bezier(.2,.75,.3,1) both; }
-    @keyframes dossier-reveal { from { opacity: .48; } to { opacity: 1; } }
+    :root:not(:target) .signal {
+      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
+    }
+    @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
   }
 </style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
 
-  <linearGradient id="dossier-bg" x1="0" x2="1" y1="0" y2="1">
-    <stop stop-color="#17231c"/><stop offset="1" stop-color="#101713"/>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
   </linearGradient>
-  <pattern id="diagram-grid" width="12" height="12" patternUnits="userSpaceOnUse">
-    <circle cx="1" cy="1" r=".65" fill="#476451" fill-opacity=".35"/>
-  </pattern>
-</defs>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
 
-<desc>Issue corporate credit on Algorand. Recipients claim via x402; the rest stays in a vault. TYPESCRIPT / ALGORAND FusioniX ’26 · Joint Winner</desc>
-<rect x=".5" y=".5" width="859" height="211" rx="17" fill="url(#dossier-bg)" stroke="#385144"/>
-<path d="M21 1.5H839" stroke="#71917d" stroke-opacity=".35"/>
-<rect x="458" y="15" width="386" height="182" rx="12" fill="#0c1410" stroke="#324a3e"/>
-<rect x="459" y="16" width="384" height="180" rx="11" fill="url(#diagram-grid)"/>
-<text x="28" y="39" class="eyebrow" text-anchor="start">ON-CHAIN CORPORATE CREDIT</text>
-<text x="28" y="79" class="title" text-anchor="start">Credow</text>
-<text x="29" y="113" class="body" text-anchor="start">Issue corporate credit on Algorand.</text>
-<text x="29" y="137" class="body" text-anchor="start">Recipients claim via x402; the rest stays in a vault.</text>
-<path d="M29 156H429" stroke="#395345"/>
-<text x="29" y="179" class="legend" text-anchor="start">TYPESCRIPT / ALGORAND</text>
-<text x="29" y="197" class="legend honor" text-anchor="start">FusioniX ’26 · Joint Winner</text>
-<text x="476" y="42" class="diagram-title" text-anchor="start">TREASURY ALLOCATION</text>
-<text x="825" y="42" class="micro" text-anchor="end">04</text>
-<path d="M476 52H825" stroke="#324a3e"/>
-<g transform="translate(476 65)" class="diagram-enter" aria-hidden="true">
-<path d="M135 62h27q17 0 17 -18v-5q0 -13 15 -13h24" class="signal"/>
-<path d="M162 62q17 0 17 18v5q0 13 15 13h24" class="signal gold"/>
-<rect x="1" y="31" width="134" height="62" rx="7" class="tile"/>
-<path d="M14 51l10-5 10 5m-18 2h16m-14 2v8m6-8v8m6-8v8m-15 3h18" class="glyph"/>
-<text x="43" y="57" class="label" text-anchor="start">Treasury</text>
-<text x="43" y="74" class="micro" text-anchor="start">credit balance</text>
-<rect x="218" y="6" width="130" height="40" rx="7" class="tile"/>
-<path d="M231 25h11m-5-4 5 4-5 4" class="glyph"/>
-<text x="250" y="31" class="label" text-anchor="start">x402 claim</text>
-<rect x="218" y="78" width="130" height="40" rx="7" class="tile"/>
-<path d="M231 93h12v11h-12Z M234 93v-2a3 3 0 0 1 6 0v2" class="glyph gold"/>
-<text x="250" y="103" class="label" text-anchor="start">Yield vault</text>
+  <radialGradient id="bloom">
+    <stop stop-color="#f1d198" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="falloff">
+    <stop stop-color="white"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
+  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 0 44 22M0 22 44 0" stroke="#f1d198" stroke-opacity=".15" stroke-width=".75"/>
+    <circle cx="22" cy="11" r="1" fill="#f1d198" fill-opacity=".4"/>
+  </pattern>
+  <linearGradient id="metal" x2="1" y2="1">
+    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
+    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".35" y2="1">
+    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="#f1d198"/>
+    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
+    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
+    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".75" y2="1">
+    <stop stop-color="#f1d198" stop-opacity=".75"/><stop offset=".41" stop-color="#f1d198" stop-opacity=".33"/>
+    <stop offset=".42" stop-color="#f1d198" stop-opacity=".2"/><stop offset="1" stop-color="#f1d198" stop-opacity=".04"/>
+  </linearGradient>
+  <linearGradient id="foil" x2="1" y2=".22">
+    <stop stop-color="#f1d198"/><stop offset=".29" stop-color="#fff"/>
+    <stop offset=".54" stop-color="#f1d198"/><stop offset="1" stop-color="#f1d198" stop-opacity=".56"/>
+  </linearGradient>
+</defs>
+<desc>Issue corporate credit on Algorand. Claim via x402 and keep the rest in a vault. TYPESCRIPT  /  ALGORAND FusioniX ’26 · Joint Winner</desc>
+<rect x=".5" y=".5" width="859" height="254" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g transform="translate(0 14.5)" aria-hidden="true">
+<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>
+<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>
+<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 114h92l87-44" stroke="#f1d198" stroke-width="7" stroke-opacity=".08"/><path d="M100 114h92l87-44" stroke="#f1d198" stroke-width="1.6"/><path d="M100 114h92l87-44" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+<path d="M192 114l87 44" stroke="#96c7f1" stroke-width="7" stroke-opacity=".08"/><path d="M192 114l87 44" stroke="#96c7f1" stroke-width="1.6"/><path d="M192 114l87 44" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+
+        <circle cx="192" cy="114" r="4" fill="#182538" stroke="#f1d198" stroke-width="2"/>
+        <g transform="translate(21 84) skewY(-20)">
+          <rect x="6" y="9" width="144" height="92" rx="10" fill="url(#metal)" stroke="#697e91"/>
+          <rect x="3" y="5" width="144" height="92" rx="10" fill="url(#edge)" stroke="#a38d70"/>
+          <rect width="144" height="92" rx="10" fill="#342d27" stroke="url(#rim)" stroke-width="1.4"/>
+          <rect width="144" height="92" rx="10" fill="url(#glass)"/>
+          <rect x="13" y="17" width="26" height="20" rx="4" fill="url(#foil)"/>
+          <path d="M13 27h26M20 17v20m12-20v20" stroke="#9e8156"/>
+          <path d="M48 23q3 4 0 8m4-12q5 8 0 16m4-20q7 12 0 24" stroke="#f1d198" stroke-width="1.5"/>
+          <g fill="none" stroke="#f1d198" stroke-opacity=".44">
+            <path d="M64 0Q125 58 90 92M75 0q57 51 26 92M86 0q53 45 26 92M97 0q49 40 26 92M108 0q44 36 26 92"/>
+          </g>
+          <path d="M15 62h16m8 0h16m8 0h16m-64 14h39" stroke="url(#foil)" stroke-width="3.5"/>
+        </g>
+<text x="95" y="202" class="caption" text-anchor="middle">Treasury</text>
+
+        <g transform="translate(278 61)">
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
+          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
+        </g>
+
+        <g transform="translate(278 52)">
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
+          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
+        </g>
+
+        <g transform="translate(278 43)">
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
+          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
+        </g>
+
+        <g transform="translate(278 34)">
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
+          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
+          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
+        </g>
+
+        <ellipse cx="278" cy="34" rx="27" ry="10" fill="url(#glass)" stroke="#f1d198"/>
+        <path d="M267 34l11-6 11 6-11 6Z" fill="url(#foil)"/>
+        <g transform="translate(243 131)">
+          <path d="M0 0l46-23 48 21-46 23Z" fill="url(#metal)" stroke="url(#rim)"/>
+          <path d="M0 0v58l48 21V21Z" fill="url(#edge)" stroke="#748aa0"/>
+          <g transform="translate(48 21) skewY(-26.565) scale(1.4375 1)">
+            <rect width="32" height="58" fill="url(#metal)" stroke="url(#rim)"/>
+            <rect x="3" y="5" width="26" height="48" rx="2" fill="#172639" stroke="#96c7f1"/>
+            <g transform="translate(16 29) scale(.64 1)" stroke="#f1d198">
+              <circle r="14" fill="url(#metal)"/><circle r="11" fill="#102134"/>
+              <path d="M0-12V12M-10-6 10 6m0-12-20 12" stroke-width="2.5"/>
+              <circle r="4" fill="url(#foil)"/>
+            </g>
+          </g>
+          <path d="M8 16l30 13M8 22l30 13M8 28l30 13" stroke="#738da1"/>
+        </g>
+<text x="357" y="56" class="caption" text-anchor="middle">x402 claim</text>
+<text x="368" y="146" class="caption" text-anchor="middle">Yield</text>
+<text x="368" y="162" class="caption" text-anchor="middle">vault</text>
+</g></g>
+<g color="#f1d198">
+<path transform="translate(33 24)" d="M1 3h16v12H1Zm0 4h16M4 11h3" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" class="category" text-anchor="start">ON-CHAIN CORPORATE CREDIT</text>
 </g>
+<text x="30" y="91" class="name" text-anchor="start">Credow</text>
+<text x="32" y="126" class="summary" text-anchor="start">Issue corporate credit on Algorand.</text>
+<text x="32" y="151" class="summary" text-anchor="start">Claim via x402 and keep the rest in a vault.</text>
+<path transform="translate(33 181)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="195" class="stack" text-anchor="start">TYPESCRIPT  /  ALGORAND</text>
+<path transform="translate(33 209)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="224" class="award" text-anchor="start">FusioniX ’26 · Joint Winner</text>
 </svg>
