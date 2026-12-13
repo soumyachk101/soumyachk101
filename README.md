@@ -1,6 +1,6 @@
 <!-- [INPUT]: The hourly workflow supplies local artwork. Seven links open the live cards.
      [OUTPUT]: GitHub profile with local SVGs and reduced-motion variants.
-     [POS]: Selected project links also feed scripts/fetch_languages.py.
+     [POS]: Project links feed scripts/fetch_languages.py. Demo links can pin published counts by repository name.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
@@ -33,7 +33,7 @@
 <br><br>
 <a href="https://github.com/soumyachk101/Credow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-credow.svg#still"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand with x402 settlement, FusioniX '26 Joint Winner" /></picture></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: local network flow analysis, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+<a href="https://drishti-net.vercel.app/" data-language-snapshot="soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: local network flow analysis, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -157,7 +157,7 @@
 <a id="languages"></a>
 <h3>Languages</h3>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="GitHub Linguist byte shares for Rust, TypeScript, Swift, Python and Go / C++ across selected projects" /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="GitHub Linguist byte shares across selected projects, including the DrishtiNet snapshot from December 11, 2026" /></picture>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
