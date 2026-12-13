@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>20 merged PRs</strong> · 4 projects</p>
+<p><strong>21 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/54918"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-codex-usage.svg#still"><img src="./assets/card-t3code-codex-usage.svg" width="860" alt="T3 Code: merged PR #54918 stops late Codex usage reports from double-counting tokens" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/54940"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-worktree-cache.svg#still"><img src="./assets/card-t3code-worktree-cache.svg" width="860" alt="T3 Code: merged PR #54940 keeps the worktree cache usable for filenames that start with U+FEFF" /></picture></a>
 
 <details>
-  <summary><strong>View 19 more PRs</strong></summary>
+  <summary><strong>View 20 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54918">#54918 · Accurate Codex token counts after late reports</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54906">#54906 · Claude sessions in worktrees with trailing spaces</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54891">#54891 · Scheduled tasks across daylight-saving changes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54880">#54880 · Case-insensitive thread search during message scans</a></li>
