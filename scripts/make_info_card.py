@@ -1,114 +1,113 @@
-"""Generate the engineering dossier with python scripts/make_info_card.py.
+"""Draw a personal profile with a tilted wire globe above Kolkata.
 
-[INPUT]: Reads totals and streaks from data/contributions.json. Accepts STATIC=1.
-[OUTPUT]: Writes info-card.svg at the profile root.
-[POS]: Supplies the profile artwork workflow with the identity, medal, and ship log.
+[INPUT]: profile_plate supplies type, color and validated GitHub contribution counts.
+[OUTPUT]: info-card.svg. STATIC=1 leaves the orbit at rest.
+[POS]: The README shows this introduction before the five selected projects.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
-
-from __future__ import annotations
-
-import json
+import math
 import os
-from pathlib import Path
-from string import Template
 
-DOSSIER = Template("""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" role="img" aria-label="Soumya Chakraborty: Engineering Dossier" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>Soumya Chakraborty: Engineering Dossier</title>
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    .label, .technical { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { font-size: 10px; letter-spacing: 1px; font-weight: 600; fill: #a1a9b8; }
-    .lead { font-size: 15px; font-weight: 600; }
-    .detail { font-size: 13px; fill: #a1a9b8; }
-    .technical { font-size: 11px; fill: #a1a9b8; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  </style>
-  <defs>
-    <linearGradient id="plate" x2="0%" y2="100%"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
-    <linearGradient id="medal" x1="0%" y1="0%" x2="100%" y2="85%"><stop stop-color="#efe3cf"/><stop offset=".55" stop-color="#e0cfb4"/><stop offset="1" stop-color="#a69377"/></linearGradient>
-  </defs>
-  <rect x=".5" y=".5" width="859" height="285" rx="6" fill="url(#plate)" stroke="#373f52"/>
-  <g class="label">
-    <text class="label" x="24" y="25">ENGINEERING DOSSIER</text>
-    <text class="label" x="836" y="25" text-anchor="end">PROFILE &amp; ARCHITECTURE SPEC</text>
-  </g>
-  <path d="M24 38.5H836 M325.5 53V266 M579.5 53V266 M344 155.5H836" fill="none" stroke="#373f52"/>
-  <text x="24" y="67" class="label">IDENTITY</text>
-  <text x="23" y="98" font-size="25" font-weight="700">Soumya Chakraborty</text>
-  <text x="24" y="122" class="detail">B.Tech CSE · Kolkata, IN</text>
-  <text x="24" y="143" class="technical">soumyachakraborty.dev</text>
+from profile_plate import (
+    BLUE,
+    GOLD,
+    MUTED,
+    PAPER,
+    PINE,
+    ROOT,
+    RULE,
+    count,
+    label,
+    metric,
+    plate,
+    snapshot,
+    text,
+    write,
+)
 
-  <path d="M24.5 162.5H295.5L307.5 174.5V263.5H24.5Z" fill="#151820" stroke="#4a443d"/>
-  <g transform="translate(59 204)" aria-hidden="true">
-    <path d="m-13 11-6 28 12-7 6 6 4-26m0-2 7 27 5-7 10 2-11-26" fill="#595043" stroke="#a69377" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="m0-24 20 11v23L0 22l-20-12v-23Z" fill="url(#medal)"/>
-    <path d="m0-18 15 8V8L0 17l-15-9v-18Z" fill="#191d27"/>
-    <path d="M0-13 3-3 11 0 3 3 0 12-3 3-11 0-3-3Z" fill="#efe3cf"/>
-  </g>
-  <text x="95" y="184" class="label" style="fill:#e0cfb4">DEEPMIND × CLOUD '26</text>
-  <text x="94" y="209" font-size="19" font-weight="700" fill="#efe3cf" style="fill:#efe3cf">Regional Finalist</text>
-  <text x="95" y="231" class="detail">DrishtiNet · 10 City Buildathons</text>
-  <text x="95" y="250" class="technical">Nov 28, 2026 · Pitch Showcase</text>
-
-  <g transform="translate(347 0)">
-    <text y="68" class="label">LANGUAGES</text>
-    <text y="96" class="lead">Rust · TypeScript · Swift</text>
-    <text y="118" class="detail">Python · Go / C++ · SQL</text>
-    <text y="138" class="technical">macOS · Linux · Windows</text>
-    <text y="182" class="label">ENGINEERING FOCUS</text>
-    <text y="210" class="lead">Multi-Agent Orchestration</text>
-    <text y="232" class="detail">Deterministic Static Analysis</text>
-    <text y="252" class="technical">Attack-Path Risk &amp; x402 Vaults</text>
-  </g>
-  <g transform="translate(602 0)">
-    <text y="68" class="label">RUNTIMES &amp; SYNC</text>
-    <text y="96" class="lead">Hydra · GPUI · Tauri v2</text>
-    <text y="118" class="detail">Loro CRDT · SQLite Local-First</text>
-    <text y="138" class="technical">Parallel Git Worktree Isolation</text>
-    <text y="182" class="label">SHIP LOG &amp; TELEMETRY</text>
-    <text y="210" class="lead">FusioniX '26 Joint Winner</text>
-    <text y="232" class="detail">Credow · Algorand track</text>
-    <text y="252" class="technical">$activity</text>
-  </g>
-</svg>
-""")
+GLOBE = """
+  <radialGradient id="ocean" cx=".25" cy=".18" r=".85">
+    <stop stop-color="#306482"/><stop offset=".65" stop-color="#112b42"/>
+    <stop offset="1" stop-color="#071420"/>
+  </radialGradient>
+  <linearGradient id="orbit" x2="1" y2="0">
+    <stop stop-color="#45788e"/><stop offset=".33" stop-color="#9bf4de"/>
+    <stop offset=".74" stop-color="#65a7c4"/><stop offset="1" stop-color="#26526a"/>
+  </linearGradient>
+  <radialGradient id="atmosphere">
+    <stop stop-color="#4cb8d7" stop-opacity=".52"/><stop offset="1" stop-color="#164062" stop-opacity="0"/>
+  </radialGradient>
+"""
 
 
-def get_live_activity(root_dir: str) -> tuple[int | None, int | None]:
-    try:
-        with (Path(root_dir) / "data" / "contributions.json").open(encoding="utf-8") as source:
-            data = json.load(source)
-    except (OSError, ValueError):
-        return None, None
-    if not isinstance(data, dict):
-        return None, None
+def globe():
+    lines = []
+    for angle in range(-75, 90, 15):
+        lat = math.radians(angle)
+        dy, r = 87*math.sin(lat), 87*math.cos(lat)
+        lines.append(f'<path d="M{-r:.2f} {dy:.2f}Q0 {dy+9:.2f} {r:.2f} {dy:.2f}"/>')
+        if angle > 0:
+            lines.append(f'<ellipse rx="{dy:.2f}" ry="87"/>')
+    return f"""
+      <g transform="translate(143 136)" aria-hidden="true">
+        <circle r="157" fill="url(#atmosphere)"/>
+        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
+          <ellipse rx="128" ry="29" stroke-width="1.7"/>
+          <ellipse rx="116" ry="26" opacity=".6"/>
+        </g>
+        <circle r="87" fill="url(#ocean)" stroke="#92cce5" stroke-width="1.5"/>
+        <g transform="rotate(17)" fill="none" stroke="#7fcfda" stroke-width=".85" opacity=".62">
+          <path d="M0-87V87"/>{''.join(lines)}
+        </g>
+        <circle r="82" stroke="#cae6ff" stroke-opacity=".25" fill="none"/>
+        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
+          <path d="M-128 0A128 29 0 0 0 128 0" stroke-width="2"/>
+          <path d="M-116 0A116 26 0 0 0 116 0" opacity=".6"/>
+          <path class="spark" d="M-128 0A128 29 0 0 0 128 0" stroke-width="3" stroke="#efffff"
+            stroke-dasharray="18 300" stroke-dashoffset="-284" pathLength="260"/>
+          <circle cx="-81" cy="22.5" r="5" fill="{PINE}"/>
+        </g>
+        <g transform="translate(30 -26)" stroke="{GOLD}">
+          <circle r="19" fill="#fec36d" fill-opacity=".07" stroke-opacity=".28"/>
+          <circle r="11" fill="#ffdda3" fill-opacity=".19"/>
+          <circle r="4.5" fill="#ffe7bb"/>
+        </g>
+      </g>
+    """
 
-    def count(key: str) -> int | None:
-        try:
-            return int(data[key])
-        except (KeyError, TypeError, ValueError, OverflowError):
-            return None
 
-    total = count("total")
-    current = count("current_streak")
-    return total, current if current is not None else count("longest_streak")
-
-
-def main() -> None:
-    root = Path(__file__).resolve().parent.parent
-    total, streak = get_live_activity(str(root))
-    figures = []
-    if total is not None:
-        figures.append(f"{total:,} contributions")
-    if streak is not None:
-        figures.append(f"{streak}d streak")
-    activity = " · ".join(figures) or "Activity unavailable"
-    output = root / "info-card.svg"
-    output.write_text(DOSSIER.substitute(activity=activity), encoding="utf-8")
-    mode = "static" if os.environ.get("STATIC") == "1" else "animated"
-    print(f"wrote {output.name} (860x286, {mode})")
+def build_svg(data, static=False):
+    total = metric(count(data, "total"))
+    streak = count(data, "current_streak")
+    caption = "current streak"
+    if streak is None and count(data, "longest_streak") is not None:
+        streak, caption = count(data, "longest_streak"), "longest streak"
+    body = f"""
+      {globe()}
+      {label(143,252,"KOLKATA, INDIA",BLUE,"middle")}
+      {text(289,54,"Soumya Chakraborty",34,PAPER,weight=650,spacing="-1.15")}
+      {text(291,82,"B.Tech CSE",16,MUTED)}
+      {text(416,82,"soumyachakraborty.dev",15,PINE,mono=True)}
+      <path d="M397 69v16M291 104.5H830" stroke="{RULE}"/>
+      {text(291,136,"I build desktop tools for parallel coding agents.",18,PAPER)}
+      {text(291,162,"Hydra gives each agent its own Git worktree.",18,PAPER)}
+      {label(291,196,"LANGUAGES",BLUE)}
+      {text(415,196,"Rust, Swift, TypeScript, Python, Go, C++ and SQL",16)}
+      {label(291,224,"RUNTIMES",BLUE)}
+      {text(415,224,"GPUI, Tauri v2, Loro CRDT and SQLite",16)}
+      {label(291,252,"PLATFORMS",BLUE)}
+      {text(415,252,"macOS, Linux and Windows",16)}
+      <path d="M30 276.5H830" stroke="{RULE}"/>
+      {text(30,310,"GitHub",18,PINE,weight=650)}
+      {text(110,310,f"{total} contributions  ·  {metric(streak,'d')} {caption}",15,MUTED)}
+      {text(829,310,"FusioniX joint winner  ·  Buildathon regional finalist",15,GOLD,anchor="end")}
+    """
+    return plate(336,"Soumya Chakraborty · Engineering profile",
+                 f"Desktop systems, developer tools and static analysis in Kolkata. GitHub contributions {total}. "
+                 f"GitHub {caption} {metric(streak,' days')}.",
+                 body, defs=GLOBE, static=static,
+                 motion="@keyframes orbit {from {stroke-dashoffset:18} to {stroke-dashoffset:-284}}.spark {animation:orbit 1.7s ease-out 1}")
 
 
 if __name__ == "__main__":
-    main()
+    write("info-card.svg", build_svg(snapshot(ROOT/"data"/"contributions.json"), os.getenv("STATIC") == "1"))

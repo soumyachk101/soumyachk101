@@ -1,10 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146" height="32" viewBox="0 0 146 32" role="img" aria-labelledby="title" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title id="title">Veylqorix app</title>
-  <rect x=".5" y=".5" width="145" height="31" rx="9" fill="#101713" stroke="#3b5948"/>
-  <rect x="3" y="3" width="25" height="26" rx="6" fill="#21372a"/>
-  <g transform="translate(7 8)" color="#9cf2ad" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m8 1.5 5.5 2v4.2c0 3.2-2.1 5.1-5.5 7-3.4-1.9-5.5-3.8-5.5-7V3.5z"/><path d="m5.4 7.8 1.8 2 3.6-4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="36" viewBox="0 0 161 36" role="img" aria-label="Veylqorix app" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Veylqorix app</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+
+  <linearGradient id="satin" x2=".2" y2="1">
+    <stop stop-color="#243242"/><stop offset="1" stop-color="#0d151e"/>
+  </linearGradient>
+  <linearGradient id="edge" x2=".85" y2="1">
+    <stop stop-color="#96c7f1" stop-opacity=".73"/><stop offset=".48" stop-color="#324457"/>
+    <stop offset="1" stop-color="#46596b"/>
+  </linearGradient>
+  <radialGradient id="tint" cx="0" cy=".5" r="1">
+    <stop stop-color="#96c7f1" stop-opacity=".17"/><stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x=".5" y=".5" width="160" height="35" rx="10" fill="url(#satin)" stroke="url(#edge)"/><path d="M10 1.5H151" stroke="#c0deff" stroke-opacity=".09"/>
+  <rect x="1" y="1" width="53" height="34" rx="9" fill="url(#tint)"/>
+  <g transform="translate(10 9)" color="#96c7f1" fill="none" stroke="currentColor"
+     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m9 1.5 6.5 2.2v4.6c0 3.6-2.5 6.1-6.5 8.2-4-2.1-6.5-4.6-6.5-8.2V3.7Z" fill="currentColor" fill-opacity=".13"/><path d="M6 8.3 8.3 11l4-5"/>
   </g>
-  <text x="35" y="20" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.25" font-weight="600" fill="#eff6f0">Veylqorix app</text>
-  <path d="m129 19 6-6m-4.8 0h4.8v4.8" fill="none" stroke="#9cf2ad" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="38" y="22.6" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600"
+        fill="#f3f6fa">Veylqorix app</text>
+<path d="m141 22 8-8m-7 0h7v7" fill="none" stroke="#96c7f1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

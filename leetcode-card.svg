@@ -1,65 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="LeetCode Stats: 467 solved (91 Hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>LeetCode Stats: 467 solved (91 Hard)</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-    text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
-    .tier { fill: #f3f4f6; font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
-    .note { fill: #a1a9b8; font-size: 12px; }
-    .count { fill: #f3f4f6; font-size: 14px; font-weight: 600; }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="256" viewBox="0 0 860 256" role="img" aria-label="LeetCode: 467 solved (91 hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>LeetCode: 467 solved (91 hard)</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}.caption { font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reflection { animation: turn 1.3s cubic-bezier(.2,.6,.3,1); }
+  @keyframes turn { from { transform: rotate(-85deg); } to { transform: rotate(275deg); } }
+}
+</style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
 
-    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
-    <linearGradient id="well" x2="1" y2="0"><stop stop-color="#191d27"/><stop offset="1" stop-color="#12151c"/></linearGradient>
-    <pattern id="engraving" patternUnits="userSpaceOnUse" x="40" y="152" width="5" height="16">
-      <path d="M.5 6v10" stroke="#080a0d" stroke-opacity=".62"/>
-      <path d="M1.5 7v9" stroke="#f3f4f6" stroke-opacity=".22"/>
-    </pattern>
-    </defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
 
-<rect x=".5" y=".5" width="859" height="213" rx="6" fill="url(#plate)" stroke="#373f52"/>
-<path d="M1 38.5H859" stroke="#242936"/>
-<path d="M21 26V16h3v10zm5 0V12h3v14zm5 0v-7h3v7z" fill="#9cb8d1"/>
-<text x="44" y="24" class="label" style="fill:#f3f4f6">LEETCODE TELEMETRY</text>
-<text x="836" y="24" class="note" text-anchor="end">leetcode.com/u/soumya-chk101</text>
-<rect x="19.5" y="54.5" width="240" height="141" rx="4" fill="url(#well)" stroke="#373f52"/>
-<text x="39" y="78" class="label">PROBLEMS SOLVED</text>
-<text x="36" y="136" font-size="58" font-weight="700" letter-spacing="-3.5" fill="#f3f4f6">467</text>
-<g><title>Solved by difficulty: Easy 168, Medium 208, Hard 91</title>
-<rect x="37.5" y="148.5" width="205" height="23" rx="2" fill="#080a0d" stroke="#373f52"/>
-<rect x="40.000" y="152" width="71.949" height="16" fill="#7c9cb8"/>
-<rect x="111.949" y="152" width="89.079" height="16" fill="#c79263"/>
-<rect x="201.028" y="152" width="38.972" height="16" fill="#c2706d"/>
-<rect x="40" y="152" width="200" height="16" fill="url(#engraving)"/>
-<path d="M40.5 175v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6m20-6v3m20-3v3m20-3v3m20-3v3m20-3v6" stroke="#7d8799"/></g>
-<path d="M280.5 96.5H588m-307.5 49H588" stroke="#242936"/>
-<path d="M281 62h4v10h-4z" fill="#7c9cb8"/>
-<text x="293" y="72" class="tier">Easy</text>
-<text x="585" y="72" text-anchor="end" class="count">168<tspan class="note"> / 980</tspan></text>
-<path d="M281 83.5H585" stroke="#242936" stroke-width="5"/>
-<path d="M281 83.5h52.11" stroke="#7c9cb8" stroke-width="5"/>
-<path d="M281 111h4v10h-4z" fill="#c79263"/>
-<text x="293" y="121" class="tier">Medium</text>
-<text x="585" y="121" text-anchor="end" class="count">208<tspan class="note"> / 2162</tspan></text>
-<path d="M281 132.5H585" stroke="#242936" stroke-width="5"/>
-<path d="M281 132.5h29.25" stroke="#c79263" stroke-width="5"/>
-<path d="M281 160h4v10h-4z" fill="#c2706d"/>
-<text x="293" y="170" class="tier">Hard</text>
-<text x="585" y="170" text-anchor="end" class="count">91<tspan class="note"> / 1000</tspan></text>
-<path d="M281 181.5H585" stroke="#242936" stroke-width="5"/>
-<path d="M281 181.5h27.66" stroke="#c2706d" stroke-width="5"/>
-<path d="M611.5 56V195" stroke="#373f52"/>
-<text x="636" y="73" class="label">DAY MAX STREAK</text>
-<text x="633" y="115" font-size="44" font-weight="600" letter-spacing="-2" fill="#efe3cf">216</text>
-<g stroke="#e0cfb4" stroke-linejoin="round">
-<path d="M640 137l-1 8 5-3 4 3 1-8" fill="#25221e"/>
-<path d="M644 126l6 3v6l-6 4-6-4v-6z" fill="#595043"/>
-<path d="m641 132 2 2 4-4" fill="none" stroke-width="1.3"/>
+<linearGradient id="metal" x2=".7" y2="1">
+  <stop stop-color="#92a5b9"/><stop offset=".32" stop-color="#465465"/>
+  <stop offset=".56" stop-color="#17202c"/><stop offset=".9" stop-color="#5d7387"/>
+  <stop offset="1" stop-color="#8193a7"/>
+</linearGradient>
+<radialGradient id="dial" cx=".4" cy=".25" r=".8">
+  <stop stop-color="#283749"/><stop offset="1" stop-color="#0b1018"/>
+</radialGradient>
+<linearGradient id="bevel" x2="0" y2="1">
+  <stop stop-color="#ffffff" stop-opacity=".4"/><stop offset=".46" stop-color="#ffffff" stop-opacity=".05"/>
+  <stop offset="1" stop-color="#09111c" stop-opacity=".28"/>
+</linearGradient>
+</defs>
+
+<desc>Ring segments show the solved mix. Each bar shows solved problems as a share of its tier. Rank #253,997.</desc>
+<rect x=".5" y=".5" width="859" height="255" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+<g transform="translate(130 128)" text-anchor="middle">
+<title>Solved by difficulty: Easy 168, Medium 208, Hard 91</title>
+<circle cy="4" r="106" fill="#060910" opacity=".6"/>
+<circle r="106" fill="url(#dial)" stroke="url(#metal)" stroke-width="2"/>
+<circle r="99" fill="none" stroke="#b1bfce" stroke-width="5" stroke-dasharray="1 4.184" opacity=".65"/>
+<circle r="84" fill="none" stroke="#070c13" stroke-width="21"/>
+<g class="reflection" transform="rotate(-85)"><path d="M-28 -102A106 106 0 0 1 28 -102" fill="none" stroke="#d5edff" stroke-width="1.6"/></g>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#96c7f1" stroke-width="15" stroke-dasharray="189.868 527.788" stroke-dashoffset="0.000"/>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#f1d198" stroke-width="15" stroke-dasharray="235.075 527.788" stroke-dashoffset="-189.868"/>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#f3a49e" stroke-width="15" stroke-dasharray="102.845 527.788" stroke-dashoffset="-424.942"/>
+<circle r="84" fill="none" stroke="url(#bevel)" stroke-width="15"/>
+<circle r="72" fill="none" stroke="url(#metal)"/>
+<text y="12" font-size="58.0" letter-spacing="-2" font-weight="700">467</text>
+<text y="38" class="caption" fill="#b1bfce">SOLVED</text>
 </g>
-<g><title>200 Days Badge</title><text x="659" y="139" font-size="12" fill="#e0cfb4">200 Days Badge</text></g>
-<path d="M635 152.5h201" stroke="#242936"/>
-<text x="636" y="172" class="note">Rank #253,997</text>
-<text x="636" y="189" class="note">238 active days</text>
+<path d="M275 28l-10 10 10 10m8-20 10 10-10 10" stroke="#f1d198" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+<text x="307" y="47" font-size="27" font-weight="680" letter-spacing="-.6">LeetCode</text>
+<text x="830" y="44" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce" font-size="14">@soumya-chk101</text>
+<path d="M584 70V227" stroke="#43596c"/>
+<g transform="translate(264 92)">
+<circle cx="5" cy="-6" r="4.5" fill="#96c7f1"/>
+<text x="19" font-weight="600" font-size="17">Easy</text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">168<tspan fill="#b1bfce" font-size="14"> / 980</tspan></text>
+<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#96c7f1">17.1%</text>
+<rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
+<rect y="11" width="50.400" height="8" rx="4" fill="#96c7f1"/>
+<rect y="11" width="50.400" height="8" rx="4" fill="url(#bevel)"/>
+</g>
+<g transform="translate(264 149)">
+<circle cx="5" cy="-6" r="4.5" fill="#f1d198"/>
+<text x="19" font-weight="600" font-size="17">Medium</text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">208<tspan fill="#b1bfce" font-size="14"> / 2162</tspan></text>
+<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f1d198">9.6%</text>
+<rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
+<rect y="11" width="28.285" height="8" rx="4" fill="#f1d198"/>
+<rect y="11" width="28.285" height="8" rx="4" fill="url(#bevel)"/>
+</g>
+<g transform="translate(264 206)">
+<circle cx="5" cy="-6" r="4.5" fill="#f3a49e"/>
+<text x="19" font-weight="600" font-size="17">Hard</text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">91<tspan fill="#b1bfce" font-size="14"> / 1000</tspan></text>
+<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f3a49e">9.1%</text>
+<rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
+<rect y="11" width="26.754" height="8" rx="4" fill="#f3a49e"/>
+<rect y="11" width="26.754" height="8" rx="4" fill="url(#bevel)"/>
+</g>
+<text x="610" y="89" class="caption" fill="#f1d198">GLOBAL RANK</text>
+<text x="608" y="130" font-size="39" font-weight="660" letter-spacing="-1">#253,997</text>
+<text x="610" y="160" font-size="16" fill="#b1bfce">Best streak</text>
+<text x="830" y="160" text-anchor="end" font-size="17" font-weight="600">216 d</text>
+<text x="610" y="186" font-size="16" fill="#b1bfce">Active days</text>
+<text x="830" y="186" text-anchor="end" font-size="17" font-weight="600">238</text>
+<g transform="translate(610 218)" stroke="#f1d198" stroke-width="1.5" stroke-linejoin="round" fill="none">
+<path d="M3-3l-2 8 6-3 6 3-1-8"/><circle cx="7" cy="-7" r="6.5"/><path d="M4-7l2 2 4-4"/></g>
+<g><title>200 Days Badge</title><text x="636" y="218" font-size="15" font-weight="600" fill="#f1d198">200 Days Badge</text></g></g>
 </svg>

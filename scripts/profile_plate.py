@@ -1,22 +1,36 @@
-"""Shared drawing primitives for the identity, honors, language and contact plates.
+"""Shared typesetting and composition for the 860-wide profile artwork.
 
-[INPUT]: Editorial text and local snapshots supplied by the generator.
-[OUTPUT]: Self-contained 860-wide SVG. Default artwork is the final, still composition.
-[POS]: Imported by the four profile plate generators; no runtime or remote assets.
+[INPUT]: theme supplies the frame, fonts, palette and motion controls. data/ supplies snapshots.
+[OUTPUT]: snapshot and count validate records. text and label escape copy. plate clips artwork and adds its description. write saves the result.
+[POS]: Identity, honors, highlights, languages and contact cards use the same margins and type scale.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
+import json
 from html import escape
 from pathlib import Path
 
+from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
+
 ROOT = Path(__file__).resolve().parent.parent
-PAPER = "#eef4e8"
-MUTED = "#b3c5b9"
-PINE = "#9cf2ad"
-GOLD = "#f0cd83"
-INK = "#101713"
-RULE = "#384b40"
-MONO = "ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace"
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+PAPER, MUTED, INK = P("ink"), P("muted"), P("chassis")
+PINE, GOLD, BLUE, RULE = P("sage_hi"), P("champagne"), P("steel_hi"), P("rule")
+
+
+def snapshot(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def count(data, name):
+    val = data.get(name) if isinstance(data, dict) else None
+    return val if type(val) is int and val >= 0 else None
+
+
+def metric(value, suffix=""):
+    return f"{value:,}{suffix}" if value is not None else "—"
 
 
 def text(x, y, value, size=14, color=PAPER, *, mono=False, weight=400, spacing=None, anchor=None):
@@ -29,29 +43,21 @@ def text(x, y, value, size=14, color=PAPER, *, mono=False, weight=400, spacing=N
 
 
 def label(x, y, value, color=MUTED, anchor=None):
-    return text(x, y, value, 11.5, color, mono=True, spacing=".7", weight=500, anchor=anchor)
+    return text(x, y, value, 12, color, mono=True, spacing=".9", weight=550, anchor=anchor)
 
 
 def plate(height, title, description, body, *, defs="", motion="", static=False):
     css = ""
     if motion and not static:
-        css = f'<style>@media (prefers-reduced-motion:no-preference){{{motion}}} #still:target *{{animation:none!important}}</style>'
-    markup = f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}"
-  id="still" role="img" aria-labelledby="plate-title plate-desc">
-  <title id="plate-title">{escape(title)}</title>
-  <desc id="plate-desc">{escape(description)}</desc>
-  <defs>
-    <pattern id="dimples" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#78927e" opacity=".35"/></pattern>
-    <clipPath id="page"><rect x=".5" y=".5" width="859" height="{height-1}" rx="16"/></clipPath>
-    {defs}
-  </defs>{css}
-  <g clip-path="url(#page)">
-    <rect width="860" height="{height}" fill="{INK}"/>
-    {body}
-  </g>
-  <rect x=".5" y=".5" width="859" height="{height-1}" rx="16" fill="none" stroke="{RULE}"/>
-</svg>
-'''
+        css = f"@media (prefers-reduced-motion:no-preference){{{motion}}}"
+    clip = f'<clipPath id="page"><rect x="1" y="1" width="858" height="{height-2}" rx="13"/></clipPath>'
+    markup = (
+        open_svg(860, height, title, css, clip + defs)
+        + f'<desc>{escape(description)}</desc>\n'
+        + chassis_rect(860, height)
+        + f'\n<g clip-path="url(#page)">{body}</g>\n'
+        + close_svg()
+    )
     return "\n".join(line.rstrip() for line in markup.splitlines() if line.strip()) + "\n"
 
 

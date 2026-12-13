@@ -1,59 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" role="img" aria-label="Soumya Chakraborty: Engineering Dossier" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <title>Soumya Chakraborty: Engineering Dossier</title>
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f4f6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    .label, .technical { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { font-size: 10px; letter-spacing: 1px; font-weight: 600; fill: #a1a9b8; }
-    .lead { font-size: 15px; font-weight: 600; }
-    .detail { font-size: 13px; fill: #a1a9b8; }
-    .technical { font-size: 11px; fill: #a1a9b8; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  </style>
-  <defs>
-    <linearGradient id="plate" x2="0%" y2="100%"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
-    <linearGradient id="medal" x1="0%" y1="0%" x2="100%" y2="85%"><stop stop-color="#efe3cf"/><stop offset=".55" stop-color="#e0cfb4"/><stop offset="1" stop-color="#a69377"/></linearGradient>
-  </defs>
-  <rect x=".5" y=".5" width="859" height="285" rx="6" fill="url(#plate)" stroke="#373f52"/>
-  <g class="label">
-    <text class="label" x="24" y="25">ENGINEERING DOSSIER</text>
-    <text class="label" x="836" y="25" text-anchor="end">PROFILE &amp; ARCHITECTURE SPEC</text>
-  </g>
-  <path d="M24 38.5H836 M325.5 53V266 M579.5 53V266 M344 155.5H836" fill="none" stroke="#373f52"/>
-  <text x="24" y="67" class="label">IDENTITY</text>
-  <text x="23" y="98" font-size="25" font-weight="700">Soumya Chakraborty</text>
-  <text x="24" y="122" class="detail">B.Tech CSE · Kolkata, IN</text>
-  <text x="24" y="143" class="technical">soumyachakraborty.dev</text>
-
-  <path d="M24.5 162.5H295.5L307.5 174.5V263.5H24.5Z" fill="#151820" stroke="#4a443d"/>
-  <g transform="translate(59 204)" aria-hidden="true">
-    <path d="m-13 11-6 28 12-7 6 6 4-26m0-2 7 27 5-7 10 2-11-26" fill="#595043" stroke="#a69377" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="m0-24 20 11v23L0 22l-20-12v-23Z" fill="url(#medal)"/>
-    <path d="m0-18 15 8V8L0 17l-15-9v-18Z" fill="#191d27"/>
-    <path d="M0-13 3-3 11 0 3 3 0 12-3 3-11 0-3-3Z" fill="#efe3cf"/>
-  </g>
-  <text x="95" y="184" class="label" style="fill:#e0cfb4">DEEPMIND × CLOUD '26</text>
-  <text x="94" y="209" font-size="19" font-weight="700" fill="#efe3cf" style="fill:#efe3cf">Regional Finalist</text>
-  <text x="95" y="231" class="detail">DrishtiNet · 10 City Buildathons</text>
-  <text x="95" y="250" class="technical">Nov 28, 2026 · Pitch Showcase</text>
-
-  <g transform="translate(347 0)">
-    <text y="68" class="label">LANGUAGES</text>
-    <text y="96" class="lead">Rust · TypeScript · Swift</text>
-    <text y="118" class="detail">Python · Go / C++ · SQL</text>
-    <text y="138" class="technical">macOS · Linux · Windows</text>
-    <text y="182" class="label">ENGINEERING FOCUS</text>
-    <text y="210" class="lead">Multi-Agent Orchestration</text>
-    <text y="232" class="detail">Deterministic Static Analysis</text>
-    <text y="252" class="technical">Attack-Path Risk &amp; x402 Vaults</text>
-  </g>
-  <g transform="translate(602 0)">
-    <text y="68" class="label">RUNTIMES &amp; SYNC</text>
-    <text y="96" class="lead">Hydra · GPUI · Tauri v2</text>
-    <text y="118" class="detail">Loro CRDT · SQLite Local-First</text>
-    <text y="138" class="technical">Parallel Git Worktree Isolation</text>
-    <text y="182" class="label">SHIP LOG &amp; TELEMETRY</text>
-    <text y="210" class="lead">FusioniX '26 Joint Winner</text>
-    <text y="232" class="detail">Credow · Algorand track</text>
-    <text y="252" class="technical">13,210 contributions · 256d streak</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="336" viewBox="0 0 860 336" role="img" aria-label="Soumya Chakraborty · Engineering profile" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Soumya Chakraborty · Engineering profile</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion:no-preference){@keyframes orbit {from {stroke-dashoffset:18} to {stroke-dashoffset:-284}}.spark {animation:orbit 1.7s ease-out 1}}</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+<clipPath id="page"><rect x="1" y="1" width="858" height="334" rx="13"/></clipPath>
+  <radialGradient id="ocean" cx=".25" cy=".18" r=".85">
+    <stop stop-color="#306482"/><stop offset=".65" stop-color="#112b42"/>
+    <stop offset="1" stop-color="#071420"/>
+  </radialGradient>
+  <linearGradient id="orbit" x2="1" y2="0">
+    <stop stop-color="#45788e"/><stop offset=".33" stop-color="#9bf4de"/>
+    <stop offset=".74" stop-color="#65a7c4"/><stop offset="1" stop-color="#26526a"/>
+  </linearGradient>
+  <radialGradient id="atmosphere">
+    <stop stop-color="#4cb8d7" stop-opacity=".52"/><stop offset="1" stop-color="#164062" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<desc>Desktop systems, developer tools and static analysis in Kolkata. GitHub contributions 13,210. GitHub current streak 256 days.</desc>
+<rect x=".5" y=".5" width="859" height="335" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+      <g transform="translate(143 136)" aria-hidden="true">
+        <circle r="157" fill="url(#atmosphere)"/>
+        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
+          <ellipse rx="128" ry="29" stroke-width="1.7"/>
+          <ellipse rx="116" ry="26" opacity=".6"/>
+        </g>
+        <circle r="87" fill="url(#ocean)" stroke="#92cce5" stroke-width="1.5"/>
+        <g transform="rotate(17)" fill="none" stroke="#7fcfda" stroke-width=".85" opacity=".62">
+          <path d="M0-87V87"/><path d="M-22.52 -84.04Q0 -75.04 22.52 -84.04"/><path d="M-43.50 -75.34Q0 -66.34 43.50 -75.34"/><path d="M-61.52 -61.52Q0 -52.52 61.52 -61.52"/><path d="M-75.34 -43.50Q0 -34.50 75.34 -43.50"/><path d="M-84.04 -22.52Q0 -13.52 84.04 -22.52"/><path d="M-87.00 0.00Q0 9.00 87.00 0.00"/><path d="M-84.04 22.52Q0 31.52 84.04 22.52"/><ellipse rx="22.52" ry="87"/><path d="M-75.34 43.50Q0 52.50 75.34 43.50"/><ellipse rx="43.50" ry="87"/><path d="M-61.52 61.52Q0 70.52 61.52 61.52"/><ellipse rx="61.52" ry="87"/><path d="M-43.50 75.34Q0 84.34 43.50 75.34"/><ellipse rx="75.34" ry="87"/><path d="M-22.52 84.04Q0 93.04 22.52 84.04"/><ellipse rx="84.04" ry="87"/>
+        </g>
+        <circle r="82" stroke="#cae6ff" stroke-opacity=".25" fill="none"/>
+        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
+          <path d="M-128 0A128 29 0 0 0 128 0" stroke-width="2"/>
+          <path d="M-116 0A116 26 0 0 0 116 0" opacity=".6"/>
+          <path class="spark" d="M-128 0A128 29 0 0 0 128 0" stroke-width="3" stroke="#efffff"
+            stroke-dasharray="18 300" stroke-dashoffset="-284" pathLength="260"/>
+          <circle cx="-81" cy="22.5" r="5" fill="#86ddc2"/>
+        </g>
+        <g transform="translate(30 -26)" stroke="#f1d198">
+          <circle r="19" fill="#fec36d" fill-opacity=".07" stroke-opacity=".28"/>
+          <circle r="11" fill="#ffdda3" fill-opacity=".19"/>
+          <circle r="4.5" fill="#ffe7bb"/>
+        </g>
+      </g>
+      <text x="143" y="252" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="550" fill="#96c7f1" letter-spacing=".9" text-anchor="middle">KOLKATA, INDIA</text>
+      <text x="289" y="54" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#f3f6fa" letter-spacing="-1.15">Soumya Chakraborty</text>
+      <text x="291" y="82" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#b1bfce">B.Tech CSE</text>
+      <text x="416" y="82" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#86ddc2">soumyachakraborty.dev</text>
+      <path d="M397 69v16M291 104.5H830" stroke="#2b3b4b"/>
+      <text x="291" y="136" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#f3f6fa">I build desktop tools for parallel coding agents.</text>
+      <text x="291" y="162" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#f3f6fa">Hydra gives each agent its own Git worktree.</text>
+      <text x="291" y="196" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="550" fill="#96c7f1" letter-spacing=".9">LANGUAGES</text>
+      <text x="415" y="196" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">Rust, Swift, TypeScript, Python, Go, C++ and SQL</text>
+      <text x="291" y="224" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="550" fill="#96c7f1" letter-spacing=".9">RUNTIMES</text>
+      <text x="415" y="224" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">GPUI, Tauri v2, Loro CRDT and SQLite</text>
+      <text x="291" y="252" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="550" fill="#96c7f1" letter-spacing=".9">PLATFORMS</text>
+      <text x="415" y="252" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">macOS, Linux and Windows</text>
+      <path d="M30 276.5H830" stroke="#2b3b4b"/>
+      <text x="30" y="310" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="650" fill="#86ddc2">GitHub</text>
+      <text x="110" y="310" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce">13,210 contributions  ·  256d current streak</text>
+      <text x="829" y="310" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#f1d198" text-anchor="end">FusioniX joint winner  ·  Buildathon regional finalist</text>
+    </g>
 </svg>

@@ -1,47 +1,197 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="GITHUB SHIPPING VELOCITY: 256 day current streak" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>GITHUB SHIPPING VELOCITY: 256 day current streak</title>
-<style>text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-    text { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }
-    .label { fill: #a1a9b8; font-size: 11px; font-weight: 600; letter-spacing: .65px; }
-    .note { fill: #a1a9b8; font-size: 12px; }</style>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="GitHub activity: Current streak in days, 256" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>GitHub activity: Current streak in days, 256</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+@media (prefers-reduced-motion: no-preference) {
+  .reflect { animation: sweep 1.25s .12s cubic-bezier(.3,.7,.3,1); }
+  @keyframes sweep { to { transform: translateX(450px); } }
+}
+</style>
 <defs>
-  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12151c"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
-  <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191d27"/><stop offset="100%" stop-color="#151820"/></linearGradient>
-<linearGradient id="plate" x2="0" y2="1"><stop stop-color="#151820"/><stop offset="1" stop-color="#0c0e12"/></linearGradient></defs>
 
-<rect x=".5" y=".5" width="859" height="187" rx="6" fill="url(#plate)" stroke="#373f52"/>
-<path d="M1 38.5H859" stroke="#242936"/>
-<g fill="none" stroke="#80bd9c" stroke-width="1.5">
-  <path d="M23 13v14m0-6c0-4 8-1 8-7"/>
-  <circle cx="23" cy="13" r="2" fill="#151820"/><circle cx="31" cy="13" r="2" fill="#151820"/><circle cx="23" cy="27" r="2" fill="#151820"/>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+
+<linearGradient id="column" x2="0" y2="1">
+  <stop stop-color="#86ddc2"/><stop offset="1" stop-color="#327568"/>
+</linearGradient>
+</defs>
+
+<desc>Contributions: 13,210, Last 12 months. Current streak in days: 256, Best streak · 256 days. Best day: 769, Last 12 months</desc>
+<rect x=".5" y=".5" width="859" height="213" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g fill="#f3f6fa" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<g stroke="#86ddc2" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M32 25v11m1-4c6 0 13 0 13-7"/><circle cx="32" cy="22" r="3"/><circle cx="46" cy="22" r="3"/><circle cx="32" cy="39" r="3"/></g>
+<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub activity</text>
+<text x="832" y="38" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce" font-size="14">@soumyachk101</text>
+<path d="M28 58.5H832" stroke="#43596c"/>
+<g transform="translate(28 0)">
+  <text y="95" font-size="17" fill="#b1bfce">Current streak in days</text>
+  <text x="-2" y="148" fill="#86ddc2" font-size="46.0" font-weight="650" letter-spacing="-1.5">256</text>
+  <text y="181" font-size="15" fill="#b1bfce">Best streak · 256 days</text>
 </g>
-<text x="44" y="24" class="label" style="fill:#f3f4f6">GITHUB SHIPPING VELOCITY</text>
-<text x="836" y="24" class="note" text-anchor="end">@soumyachk101</text>
-<path d="M19 56H369L385 72V168H19Z" fill="#080a0d" stroke="#373f52"/>
-<text x="37" y="80" class="label" style="fill:#80bd9c">DAY CURRENT STREAK</text>
-<text x="33" y="133" fill="#f3f4f6" font-size="58" font-weight="700" letter-spacing="-3">256</text>
-<text x="37" y="155" class="note">daily active shipping</text>
-<g><title>Current streak: 256 of 256 days</title>
-  <text x="360" y="81" text-anchor="end" fill="#a1a9b8" font-size="9" letter-spacing=".6">CURRENT / LONGEST</text>
-  <path d="M208 124H358" fill="none" stroke="#596273"/>
-  <g color="#667181"><g id="commit-branch" fill="#080a0d" stroke="currentColor" stroke-width="1.8">
-    <path d="M208 124H224C236 124 240 97 253 97H281C294 97 300 124 312 124H358" fill="none"/>
-    <circle cx="208" cy="124" r="3"/><circle cx="253" cy="97" r="3.5"/>
-    <circle cx="281" cy="97" r="3.5"/><circle cx="312" cy="124" r="3.5"/>
-  </g></g>
-  <clipPath id="streak-progress"><rect x="203" y="90" width="155.00" height="40"/></clipPath>
-    <use href="#commit-branch" clip-path="url(#streak-progress)" color="#80bd9c"/>
-  <path d="M358 119l5 5-5 5-5-5Z" fill="#080a0d" stroke="#64a382" stroke-width="1.8"/>
+<path d="M224 84v102M466 84v102" stroke="#2b3b4b"/>
+<g transform="translate(251 0)">
+  <text y="95" font-size="17" fill="#b1bfce">Contributions</text>
+  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">13,210</text>
+  <text y="181" font-size="15" fill="#b1bfce">Last 12 months</text>
 </g>
-<path d="M616.5 68V155" stroke="#242936"/>
 <g>
-  <text x="411" y="81" class="label">TOTAL CONTRIBUTIONS</text>
-  <text x="409" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">13,210</text>
-  <text x="411" y="153" class="note" style="font-size:12.0px">last 12 months</text>
+  <text x="506" y="84" font-size="16">Daily contributions</text>
+  <text x="839" y="84" text-anchor="end" font-size="13" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce">Nov 16 – Dec 13</text>
+  <path d="M506 100H839M506 132H839" stroke="#43596c" stroke-dasharray="2 5"/>
+  <path d="M505 166H839" stroke="#43596c"/>
+  <g transform="translate(506 165)">
+  <title>2026-11-16: 13 contributions</title>
+  <rect y="-4.55" width="7" height="4.55" fill="url(#column)"/>
+  <path d="M7 0l3-2v-4.55l-3 2Z" fill="#377366"/>
+  <path d="M0 -4.55l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(518 165)">
+  <title>2026-11-17: 33 contributions</title>
+  <rect y="-11.54" width="7" height="11.54" fill="url(#column)"/>
+  <path d="M7 0l3-2v-11.54l-3 2Z" fill="#377366"/>
+  <path d="M0 -11.54l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(530 165)">
+  <title>2026-11-18: 51 contributions</title>
+  <rect y="-17.84" width="7" height="17.84" fill="url(#column)"/>
+  <path d="M7 0l3-2v-17.84l-3 2Z" fill="#377366"/>
+  <path d="M0 -17.84l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(542 165)">
+  <title>2026-11-19: 60 contributions</title>
+  <rect y="-20.98" width="7" height="20.98" fill="url(#column)"/>
+  <path d="M7 0l3-2v-20.98l-3 2Z" fill="#377366"/>
+  <path d="M0 -20.98l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(554 165)">
+  <title>2026-11-20: 28 contributions</title>
+  <rect y="-9.79" width="7" height="9.79" fill="url(#column)"/>
+  <path d="M7 0l3-2v-9.79l-3 2Z" fill="#377366"/>
+  <path d="M0 -9.79l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(566 165)">
+  <title>2026-11-21: 63 contributions</title>
+  <rect y="-22.03" width="7" height="22.03" fill="url(#column)"/>
+  <path d="M7 0l3-2v-22.03l-3 2Z" fill="#377366"/>
+  <path d="M0 -22.03l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(578 165)">
+  <title>2026-11-22: 25 contributions</title>
+  <rect y="-8.74" width="7" height="8.74" fill="url(#column)"/>
+  <path d="M7 0l3-2v-8.74l-3 2Z" fill="#377366"/>
+  <path d="M0 -8.74l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(590 165)">
+  <title>2026-11-23: 10 contributions</title>
+  <rect y="-3.50" width="7" height="3.50" fill="url(#column)"/>
+  <path d="M7 0l3-2v-3.50l-3 2Z" fill="#377366"/>
+  <path d="M0 -3.50l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(602 165)">
+  <title>2026-11-24: 13 contributions</title>
+  <rect y="-4.55" width="7" height="4.55" fill="url(#column)"/>
+  <path d="M7 0l3-2v-4.55l-3 2Z" fill="#377366"/>
+  <path d="M0 -4.55l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(614 165)">
+  <title>2026-11-25: 21 contributions</title>
+  <rect y="-7.34" width="7" height="7.34" fill="url(#column)"/>
+  <path d="M7 0l3-2v-7.34l-3 2Z" fill="#377366"/>
+  <path d="M0 -7.34l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(626 165)">
+  <title>2026-11-26: 30 contributions</title>
+  <rect y="-10.49" width="7" height="10.49" fill="url(#column)"/>
+  <path d="M7 0l3-2v-10.49l-3 2Z" fill="#377366"/>
+  <path d="M0 -10.49l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(638 165)">
+  <title>2026-11-27: 45 contributions</title>
+  <rect y="-15.74" width="7" height="15.74" fill="url(#column)"/>
+  <path d="M7 0l3-2v-15.74l-3 2Z" fill="#377366"/>
+  <path d="M0 -15.74l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(650 165)">
+  <title>2026-11-28: 30 contributions</title>
+  <rect y="-10.49" width="7" height="10.49" fill="url(#column)"/>
+  <path d="M7 0l3-2v-10.49l-3 2Z" fill="#377366"/>
+  <path d="M0 -10.49l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(662 165)">
+  <title>2026-11-29: 30 contributions</title>
+  <rect y="-10.49" width="7" height="10.49" fill="url(#column)"/>
+  <path d="M7 0l3-2v-10.49l-3 2Z" fill="#377366"/>
+  <path d="M0 -10.49l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(674 165)">
+  <title>2026-11-30: 31 contributions</title>
+  <rect y="-10.84" width="7" height="10.84" fill="url(#column)"/>
+  <path d="M7 0l3-2v-10.84l-3 2Z" fill="#377366"/>
+  <path d="M0 -10.84l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(686 165)">
+  <title>2026-12-01: 38 contributions</title>
+  <rect y="-13.29" width="7" height="13.29" fill="url(#column)"/>
+  <path d="M7 0l3-2v-13.29l-3 2Z" fill="#377366"/>
+  <path d="M0 -13.29l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(698 165)">
+  <title>2026-12-02: 45 contributions</title>
+  <rect y="-15.74" width="7" height="15.74" fill="url(#column)"/>
+  <path d="M7 0l3-2v-15.74l-3 2Z" fill="#377366"/>
+  <path d="M0 -15.74l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(710 165)">
+  <title>2026-12-03: 106 contributions</title>
+  <rect y="-37.07" width="7" height="37.07" fill="url(#column)"/>
+  <path d="M7 0l3-2v-37.07l-3 2Z" fill="#377366"/>
+  <path d="M0 -37.07l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(722 165)">
+  <title>2026-12-04: 143 contributions</title>
+  <rect y="-50.01" width="7" height="50.01" fill="url(#column)"/>
+  <path d="M7 0l3-2v-50.01l-3 2Z" fill="#377366"/>
+  <path d="M0 -50.01l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(734 165)">
+  <title>2026-12-05: 183 contributions</title>
+  <rect y="-64.00" width="7" height="64.00" fill="url(#column)"/>
+  <path d="M7 0l3-2v-64.00l-3 2Z" fill="#377366"/>
+  <path d="M0 -64.00l3-2h7l-3 2Z" fill="#f1d198"/>
+</g><g transform="translate(746 165)">
+  <title>2026-12-06: 90 contributions</title>
+  <rect y="-31.48" width="7" height="31.48" fill="url(#column)"/>
+  <path d="M7 0l3-2v-31.48l-3 2Z" fill="#377366"/>
+  <path d="M0 -31.48l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(758 165)">
+  <title>2026-12-07: 54 contributions</title>
+  <rect y="-18.89" width="7" height="18.89" fill="url(#column)"/>
+  <path d="M7 0l3-2v-18.89l-3 2Z" fill="#377366"/>
+  <path d="M0 -18.89l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(770 165)">
+  <title>2026-12-08: 53 contributions</title>
+  <rect y="-18.54" width="7" height="18.54" fill="url(#column)"/>
+  <path d="M7 0l3-2v-18.54l-3 2Z" fill="#377366"/>
+  <path d="M0 -18.54l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(782 165)">
+  <title>2026-12-09: 47 contributions</title>
+  <rect y="-16.44" width="7" height="16.44" fill="url(#column)"/>
+  <path d="M7 0l3-2v-16.44l-3 2Z" fill="#377366"/>
+  <path d="M0 -16.44l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(794 165)">
+  <title>2026-12-10: 60 contributions</title>
+  <rect y="-20.98" width="7" height="20.98" fill="url(#column)"/>
+  <path d="M7 0l3-2v-20.98l-3 2Z" fill="#377366"/>
+  <path d="M0 -20.98l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(806 165)">
+  <title>2026-12-11: 119 contributions</title>
+  <rect y="-41.62" width="7" height="41.62" fill="url(#column)"/>
+  <path d="M7 0l3-2v-41.62l-3 2Z" fill="#377366"/>
+  <path d="M0 -41.62l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(818 165)">
+  <title>2026-12-12: 117 contributions</title>
+  <rect y="-40.92" width="7" height="40.92" fill="url(#column)"/>
+  <path d="M7 0l3-2v-40.92l-3 2Z" fill="#377366"/>
+  <path d="M0 -40.92l3-2h7l-3 2Z" fill="#c4f2e7"/>
+</g><g transform="translate(830 165)">
+  <title>2026-12-13: 117 contributions</title>
+  <rect y="-40.92" width="7" height="40.92" fill="url(#column)"/>
+  <path d="M7 0l3-2v-40.92l-3 2Z" fill="#377366"/>
+  <path d="M0 -40.92l3-2h7l-3 2Z" fill="#c4f2e7"/>
 </g>
-<g>
-  <text x="641" y="81" class="label">DAY LONGEST STREAK</text>
-  <text x="639" y="127" fill="#f3f4f6" font-size="40" font-weight="600" letter-spacing="-2">256</text>
-  <text x="641" y="153" class="note" style="font-size:12.0px">best day 769 contributions</text>
+  <text x="506" y="191" font-size="15" fill="#b1bfce">Period peak <tspan fill="#f1d198">183</tspan></text>
+  <text x="839" y="191" text-anchor="end" font-size="15" fill="#b1bfce">12-month peak <tspan fill="#f3f6fa">769</tspan></text>
+</g>
+<clipPath id="limit"><rect x="506" y="164" width="333" height="4"/></clipPath>
+<g clip-path="url(#limit)">
+  <path class="reflect" d="M452 166h45" stroke="#86ddc2" stroke-width="2"/>
+</g>
 </g>
 </svg>

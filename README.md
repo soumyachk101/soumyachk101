@@ -1,9 +1,11 @@
-<!-- Live metrics are rendered by the soumya-leetcode Vercel service.
-     This repository owns the profile layout, project art, achievements and data snapshots. -->
+<!-- [INPUT]: The hourly workflow supplies local artwork. Seven links open the live cards.
+     [OUTPUT]: GitHub profile with local SVGs and reduced-motion variants.
+     [POS]: Selected project links also feed scripts/fetch_languages.py.
+     [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty: Systems and AI Engineer" /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer in Kolkata. I build desktop apps and developer tools and contribute to open source." /></picture>
 <br>
 <code>
 <a href="#whoami">[&nbsp;whoami&nbsp;]</a> &middot; <a href="#projects">[&nbsp;projects&nbsp;]</a> &middot; <a href="#open-source">[&nbsp;open source&nbsp;]</a> &middot; <a href="#hackathons">[&nbsp;hackathons&nbsp;]</a> &middot; <a href="#metrics">[&nbsp;metrics&nbsp;]</a> &middot; <a href="#languages">[&nbsp;languages&nbsp;]</a> &middot; <a href="#contact">[&nbsp;contact&nbsp;]</a>
@@ -15,7 +17,7 @@
 <a id="whoami"></a>
 <h3>Who Am I</h3>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101" width="860" alt="Soumya Chakraborty's engineering profile, languages, projects and hackathon achievements" /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="Soumya Chakraborty's engineering profile, languages, projects and hackathon achievements" /></picture>
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
@@ -31,7 +33,7 @@
 <br><br>
 <a href="https://github.com/soumyachk101/Credow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-credow.svg#still"><img src="./assets/card-credow.svg" width="860" alt="soumyachk101/Credow: corporate credit on Algorand with x402 settlement, FusioniX '26 Joint Winner" /></picture></a><br><a href="https://credow.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="Credow live demo" /></a>
 <br><br>
-<a href="https://github.com/soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: attack-path graph risk engine, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
+<a href="https://github.com/soumyachk101/DrishtiNet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-drishtinet.svg#still"><img src="./assets/card-drishtinet.svg" width="860" alt="soumyachk101/DrishtiNet: local network flow analysis, Python, Innofusion 3.0 and Google DeepMind x Cloud Buildathon '26 Regional Finalist" /></picture></a><br><a href="https://drishti-net.vercel.app/"><img src="./assets/dock-btn-live.svg" alt="DrishtiNet live demo" /></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -113,23 +115,40 @@
 <a id="metrics"></a><a id="leetcode"></a>
 <h3>Telemetry</h3>
 
-<a href="https://leetcode.com/u/soumya-chk101/"><img src="https://soumya-leetcode.vercel.app/card.svg?user=soumya-chk101" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-card.svg#still"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></picture></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/badges.svg?user=soumya-chk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/badges.svg?user=soumya-chk101" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-badges.svg#still"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a>
 <br><br>
-<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a>
+<a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a>
 <br><br>
 <a id="contributions"></a>
-<a href="https://github.com/soumyachk101"><img src="https://soumya-leetcode.vercel.app/github-streak.svg?gh_user=soumyachk101" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></a>
+<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./streak-card.svg#still"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></picture></a>
 <br><br>
-<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/github-heatmap.svg?gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/github-heatmap.svg?gh_user=soumyachk101" width="860" alt="GitHub contribution matrix and weekly velocity, last 12 months" /></picture></a>
+<a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contributions by day and weekly totals over the last 12 months" /></picture></a>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
 <br><br>
 
 <a id="highlights"></a>
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/highlights.svg?user=soumya-chk101&amp;gh_user=soumyachk101&amp;static=1"><img src="https://soumya-leetcode.vercel.app/highlights.svg?user=soumya-chk101&amp;gh_user=soumyachk101" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./highlights-card.svg#still"><img src="./highlights-card.svg" width="860" alt="Engineering Highlights: Ensembyte, Orbit, SwarmAI, VERCODE, Credow, DrishtiNet, DeepMind x Cloud Buildathon '26 Regional Finalist, GitHub and LeetCode telemetry" /></picture>
+
+<details>
+  <summary><strong>Open live cards</strong> · The profile above refreshes hourly</summary>
+  <p>
+    <strong>GitHub</strong> &nbsp;
+    <a href="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101">Profile</a> ·
+    <a href="https://soumya-leetcode.vercel.app/github-streak.svg?gh_user=soumyachk101">Streak</a> ·
+    <a href="https://soumya-leetcode.vercel.app/github-heatmap.svg?gh_user=soumyachk101">Contributions</a> ·
+    <a href="https://soumya-leetcode.vercel.app/highlights.svg?user=soumya-chk101&amp;gh_user=soumyachk101">Highlights</a>
+    <br>
+    <strong>LeetCode</strong> &nbsp;
+    <a href="https://soumya-leetcode.vercel.app/card.svg?user=soumya-chk101">Problems</a> ·
+    <a href="https://soumya-leetcode.vercel.app/badges.svg?user=soumya-chk101">Badges</a> ·
+    <a href="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101">Streak</a>
+  </p>
+</details>
+
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -138,7 +157,7 @@
 <a id="languages"></a>
 <h3>Languages</h3>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="Core language stack: Rust, TypeScript, Swift, Python, Go / C++" /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="GitHub Linguist byte shares for Rust, TypeScript, Swift, Python and Go / C++ across selected projects" /></picture>
 
 <br><br>
 <img src="./divider.svg" width="860" alt="section divider" />
@@ -150,6 +169,6 @@
 <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>&nbsp;<a href="https://x.com/soumya_chk"><img src="./badges/x.svg" alt="X / Twitter" /></a>&nbsp;<a href="https://leetcode.com/u/soumya-chk101/"><img src="./badges/leetcode.svg" alt="LeetCode profile" /></a>&nbsp;<a href="mailto:soumya.chk101@gmail.com"><img src="./badges/email.svg" alt="Email Soumya" /></a>
 
 <br><br>
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./footer-card.svg#still"><img src="./footer-card.svg" width="860" alt="Soumya Chakraborty: Kolkata, India · Open for systems and devtools collaboration" /></picture><br>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./footer-card.svg#still"><img src="./footer-card.svg" width="860" alt="Howrah Bridge at dusk in Kolkata, India. Soumya Chakraborty is open to systems and developer tools collaborations." /></picture><br>
 
 </div>

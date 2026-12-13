@@ -1,8 +1,15 @@
-"""Offline contract check for the README SVG embeds."""
+"""Check the artwork before the hourly job commits a refresh.
 
+[INPUT]: README.md, standalone SVGs and the set of public card URLs.
+[OUTPUT]: Offline contract tests for default images, separate live links and SVG paint references.
+[POS]: The profile workflow runs this suite after generation. The tests never request live data.
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+"""
+
+import re
+import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-import unittest
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree as ET
 
@@ -19,71 +26,98 @@ LIVE = {
     "/info-card.svg": GH,
     "/highlights.svg": LC | GH,
 }
+PANELS = {
+    "hero-sc.svg", "info-card.svg", "hackathons-card.svg", "highlights-card.svg",
+    "languages-card.svg", "footer-card.svg", "contrib-heatmap.svg", "streak-card.svg",
+    "leetcode-card.svg", "leetcode-badges.svg", "leetcode-streak.svg",
+}
+SVG = "{http://www.w3.org/2000/svg}"
 
 
 class ReadmeImages(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.svg = []
-        self.pictures = []
-        self.current = None
+        self.links = []
+        self.collapsed = False
+        self.variant = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "picture":
-            self.current = {}
+        if tag == "details":
+            self.collapsed = "open" not in attrs
+        elif tag == "a" and ".svg" in attrs.get("href", ""):
+            self.links.append((urlsplit(attrs["href"]), self.collapsed))
+        elif tag == "source":
+            self.variant = attrs
         elif tag == "img" and ".svg" in attrs.get("src", ""):
-            self.svg.append(attrs)
-            if self.current is not None:
-                self.current["img"] = attrs["src"]
-        elif tag == "source" and self.current is not None:
-            self.current["source"] = attrs
+            self.svg.append((attrs, self.variant, self.collapsed))
 
     def handle_endtag(self, tag):
-        if tag == "picture" and self.current and "img" in self.current:
-            self.pictures.append(self.current)
-            self.current = None
+        if tag == "picture":
+            self.variant = None
+        elif tag == "details":
+            self.collapsed = False
 
 
 class ProfileSVGWiringTests(unittest.TestCase):
     def setUp(self):
         self.readme = ReadmeImages()
-        self.readme.feed((ROOT / "README.md").read_text())
+        self.readme.feed((ROOT / "README.md").read_text(encoding="utf-8"))
 
-    def test_live_embeds_use_the_expected_account_and_routes(self):
+    def test_live_routes_open_separately_for_the_expected_accounts(self):
         saw = {}
-        for img in self.readme.svg:
-            url = urlsplit(img["src"])
+        for url, collapsed in self.readme.links:
             if url.netloc:
-                self.assertTrue(img["alt"])
+                self.assertTrue(collapsed, url.path)
                 self.assertEqual((url.scheme, url.netloc), ("https", HOST))
                 self.assertNotIn(url.path, saw)
                 saw[url.path] = parse_qs(url.query)
         self.assertEqual(saw, LIVE)
 
-    def test_local_cards_have_svg_roots_and_still_targets_exist(self):
-        for img in self.readme.svg:
+    def test_default_artwork_is_local_in_both_motion_modes(self):
+        visible = set()
+        for img, source, collapsed in self.readme.svg:
             self.assertTrue(img["alt"].strip())
             url = urlsplit(img["src"])
-            if url.netloc:
-                continue
-            p = (ROOT / url.path).resolve()
-            self.assertTrue(p.is_relative_to(ROOT))
-            root = ET.parse(p).getroot()
-            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
-        for picture in self.readme.pictures:
-            source = picture["source"]
-            self.assertEqual(source.get("media"), "(prefers-reduced-motion: reduce)")
-            url = urlsplit(source["srcset"])
-            displayed = urlsplit(picture["img"])
-            self.assertEqual(url.path, displayed.path)
-            if url.netloc:
-                self.assertEqual((url.scheme, url.netloc), ("https", HOST))
-                self.assertEqual(parse_qs(url.query), LIVE[url.path] | {"static": ["1"]})
-            else:
-                self.assertEqual(url.fragment, "still")
-                root = ET.parse(ROOT / url.path).getroot()
-                self.assertTrue(any(el.get("id") == "still" for el in root.iter()), url.path)
+            self.assertFalse(url.netloc or url.scheme, img["src"])
+            path = (ROOT / url.path).resolve()
+            self.assertTrue(path.is_relative_to(ROOT))
+            root = ET.parse(path).getroot()
+            self.assertEqual(root.tag, SVG + "svg")
+            if not collapsed:
+                visible.add(path.relative_to(ROOT).as_posix())
+            if root.get("id") == "still" or source:
+                self.assertEqual(root.get("id"), "still")
+                self.assertIsNotNone(source, img["src"])
+                self.assertEqual(source["media"], "(prefers-reduced-motion: reduce)")
+                self.assertEqual(source["srcset"], img["src"] + "#still")
+        self.assertFalse(PANELS - visible, PANELS - visible)
+
+    def test_all_artwork_is_self_contained(self):
+        for folder in (ROOT, ROOT / "assets", ROOT / "badges"):
+            for file in folder.glob("*.svg"):
+                with self.subTest(file=file.name):
+                    markup = file.read_text(encoding="utf-8")
+                    root = ET.fromstring(markup)
+                    self.assertEqual(root.tag, SVG + "svg")
+                    self.assertTrue(root.findtext(SVG + "title"))
+                    self.assertEqual(root.get("viewBox"), f'0 0 {root.get("width")} {root.get("height")}')
+                    ids = [node.attrib["id"] for node in root.iter() if "id" in node.attrib]
+                    self.assertEqual(len(ids), len(set(ids)))
+                    refs = set(re.findall(r"url\(#([^)]+)\)", markup))
+                    for node in root.iter():
+                        href = node.get("href")
+                        if href and href.startswith("#"):
+                            refs.add(href[1:])
+                        elif href:
+                            self.assertTrue(href.startswith("data:image/png;base64,"))
+                    self.assertFalse(refs - set(ids), refs - set(ids))
+                    if "@keyframes" in markup:
+                        self.assertEqual(root.get("id"), "still")
+                        self.assertIn("prefers-reduced-motion", markup)
+                        self.assertIn(":target", markup)
+                        self.assertNotIn("infinite", markup)
 
 
 if __name__ == "__main__":
