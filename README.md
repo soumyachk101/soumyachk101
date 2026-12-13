@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>15 merged PRs</strong> · 4 projects</p>
+<p><strong>16 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/54842"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-cli-startup.svg#still"><img src="./assets/card-t3code-cli-startup.svg" width="860" alt="T3 Code: merged PR #54842 stops a trailing space from opening the wrong startup folder" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/54854"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-viewed-revision.svg#still"><img src="./assets/card-t3code-viewed-revision.svg" width="860" alt="T3 Code: merged PR #54854 prevents stale revisions when marking a PR file Viewed" /></picture></a>
 
 <details>
-  <summary><strong>View 14 more PRs</strong></summary>
+  <summary><strong>View 15 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54842">#54842 · Correct startup folder for paths ending in whitespace</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54823">#54823 · Correct Git origin during onboarding</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54427">#54427 · Accurate trace summary windows</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54293">#54293 · JFIF photo previews in chat</a></li>
