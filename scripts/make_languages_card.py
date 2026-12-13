@@ -1,6 +1,6 @@
 """Show one hundred percentage points as a tray of colored glass tiles.
 
-[INPUT]: data/languages.json supplies rounded GitHub Linguist shares for five groups.
+[INPUT]: data/languages.json supplies rounded GitHub Linguist shares and dates for pinned records.
 [OUTPUT]: languages-card.svg. The legend and tray consume the same validated shares.
 [POS]: The profile's language panel follows the selected repositories in README.md.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -109,8 +109,13 @@ def build_svg(data, static=False):
         body += text(412,y+19,detail,14,MUTED)
         if i < len(LANGS)-1:
             body += f'<path d="M376 {y+28}.5H829" stroke="{RULE}"/>'
-    footnote = "Share of bytes in these five language groups across the selected projects."
+    footnote = "Byte share within these five language groups."
     body += f'<path d="M31 340.5H829" stroke="{RULE}"/>' + text(31,370,footnote,15,MUTED)
+    pinned = data.get("pinned", {}) if isinstance(data, dict) else {}
+    if pinned:
+        note = " · ".join(f"{repo.split('/')[-1]} snapshot {date}" for repo, date in pinned.items())
+        body += text(829,370,note,14,GOLD,anchor="end")
+        footnote += " " + note + "."
     summary = ", ".join(f"{k} {display(k)}" for k in shares)
     return plate(391,"Language mix · "+summary,footnote+" "+caption+".",body,defs=TILE,static=static,
                  motion="@keyframes lower {from {transform:translateY(-8px)} to {transform:translateY(0)}}.tiles {animation:lower .9s ease-out 1}")
