@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>19 merged PRs</strong> · 4 projects</p>
+<p><strong>20 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/54906"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-worktree-import.svg#still"><img src="./assets/card-t3code-worktree-import.svg" width="860" alt="T3 Code: merged PR #54906 restores Claude sessions in Git worktrees with trailing spaces" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/54918"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-codex-usage.svg#still"><img src="./assets/card-t3code-codex-usage.svg" width="860" alt="T3 Code: merged PR #54918 stops late Codex usage reports from double-counting tokens" /></picture></a>
 
 <details>
-  <summary><strong>View 18 more PRs</strong></summary>
+  <summary><strong>View 19 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54906">#54906 · Claude sessions in worktrees with trailing spaces</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54891">#54891 · Scheduled tasks across daylight-saving changes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54880">#54880 · Case-insensitive thread search during message scans</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54854">#54854 · Avoid stale revisions when marking PR files Viewed</a></li>
