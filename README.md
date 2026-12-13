@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>13 merged PRs</strong> · 4 projects</p>
+<p><strong>14 merged PRs</strong> · 4 projects</p>
 
 <a href="https://github.com/promptfoo/promptfoo/pull/13168"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-promptfoo-eval-reruns.svg#still"><img src="./assets/card-promptfoo-eval-reruns.svg" width="860" alt="Promptfoo: merged PR #13168 makes eval reruns fail when previous results cannot be read" /></picture></a>
 
 <details>
-  <summary><strong>View 12 earlier PRs</strong></summary>
+  <summary><strong>View 13 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54823">#54823 · Correct Git origin during onboarding</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54427">#54427 · Accurate trace summary windows</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54293">#54293 · JFIF photo previews in chat</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54261">#54261 · Accurate filenames in ACP search</a></li>
