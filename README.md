@@ -40,15 +40,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>17 merged PRs</strong> · 4 projects</p>
+<p><strong>18 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/54880"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-thread-search.svg#still"><img src="./assets/card-t3code-thread-search.svg" width="860" alt="T3 Code: merged PR #54880 keeps case-insensitive matches when thread search scans messages" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/54891"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-schedule-dst.svg#still"><img src="./assets/card-t3code-schedule-dst.svg" width="860" alt="T3 Code: merged PR #54891 keeps fixed-time tasks on their scheduled weekday when clocks spring forward" /></picture></a>
 
 <details>
-  <summary><strong>View 16 more PRs</strong></summary>
+  <summary><strong>View 17 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/54880">#54880 · Case-insensitive thread search during message scans</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54854">#54854 · Avoid stale revisions when marking PR files Viewed</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54842">#54842 · Correct startup folder for paths ending in whitespace</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/54823">#54823 · Correct Git origin during onboarding</a></li>
