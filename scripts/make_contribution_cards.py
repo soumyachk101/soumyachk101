@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-whole-word-indexing", "T3 Code", 55758, "search",
+          ("Whole-word regex matches", "stay consistent while indexing."),
+          "Merged PR #55758 fixes missing whole-word regex matches while the workspace index builds."),
     Merge("t3code-review-diff-filenames", "T3 Code", 55730, "docs",
           ("Chat review diffs keep", "the full filename."),
           "Merged PR #55730 preserves filenames containing tabs or line breaks in chat review diff excerpts."),
