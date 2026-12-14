@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-bangla-dictation", "T3 Code", 55599, "mic",
+          ("Automatic dictation keeps", "Bangla words separated."),
+          "Merged PR #55599 preserves Bangla word spacing in automatic dictation, including mixed Bangla–English drafts."),
     Merge("t3code-service-env-multiline", "T3 Code", 55093, "settings",
           ("LAN changes preserve", "multiline service.env values."),
           "Merged PR #55093 preserves multiline service.env values when changing LAN settings."),
