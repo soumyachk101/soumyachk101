@@ -1,12 +1,12 @@
 {
  "username": "soumya-chk101",
- "fetched": "2026-12-14T00:49:13.360604+00:00",
+ "fetched": "2026-12-14T09:57:12.807315+00:00",
  "ranking": 253997,
  "solved": {
-  "All": 467,
+  "All": 468,
   "Easy": 168,
   "Medium": 208,
-  "Hard": 91
+  "Hard": 92
  },
  "totals": {
   "All": 4142,
@@ -83,8 +83,8 @@
   }
  ],
  "calendar": {
-  "max_streak": 216,
-  "active_days": 238,
+  "max_streak": 217,
+  "active_days": 239,
   "active_years": [
    2026
   ]
