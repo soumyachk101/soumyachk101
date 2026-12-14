@@ -42,15 +42,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>32 merged PRs</strong> · 4 projects</p>
+<p><strong>33 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/55775"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-thread-show-zero-messages.svg#still"><img src="./assets/card-t3code-thread-show-zero-messages.svg" width="860" alt="T3 Code: merged PR #55775 skips fetching message history when no messages are requested" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55816"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-terminal-sidebar-contrast.svg#still"><img src="./assets/card-t3code-terminal-sidebar-contrast.svg" width="860" alt="T3 Code: merged PR #55816 keeps the active terminal visible in forced colors" /></picture></a>
 
 <details>
-  <summary><strong>View 31 more PRs</strong></summary>
+  <summary><strong>View 32 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55775">#55775 · Skip message history when no messages are requested</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55758">#55758 · Keep whole-word regex matches while indexing</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55730">#55730 · Preserve filenames in chat review diff excerpts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55684">#55684 · Correct PR matches after Git remote URL resets</a></li>

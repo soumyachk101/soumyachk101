@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-terminal-sidebar-contrast", "T3 Code", 55816, "terminal_outline",
+          ("The active terminal stays", "visible in forced colors."),
+          "Merged PR #55816 adds an inset outline to the active terminal row in forced colors."),
     Merge("t3code-thread-show-zero-messages", "T3 Code", 55775, "terminal",
           ("Thread status skips history", "when zero messages are requested."),
           "Merged PR #55775 avoids an extra history fetch in t3 thread show --messages 0."),
@@ -152,6 +155,7 @@ MERGES = (
 # --- Subject engravings in a 24-unit square ----------------------------------
 
 GLYPHS = {
+    "terminal_outline": "M2 3h20v18H2zM2 7h20M9 7v14M4 12h3v5H4zM12 11l3 2.5-3 2.5m5 1h3",
     "settings": "M2 5h3m5 0h12M2 12h12m5 0h3M2 19h3m5 0h12"
                 "M5 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"
                 "M14 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"
