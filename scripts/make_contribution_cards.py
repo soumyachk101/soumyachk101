@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-review-diff-filenames", "T3 Code", 55730, "docs",
+          ("Chat review diffs keep", "the full filename."),
+          "Merged PR #55730 preserves filenames containing tabs or line breaks in chat review diff excerpts."),
     Merge("t3code-git-remote-reset", "T3 Code", 55684, "branch",
           ("PR matching follows Git", "after a remote URL reset."),
           "Merged PR #55684 matches the correct pull request after a Git remote URL reset."),
