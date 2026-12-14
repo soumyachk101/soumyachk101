@@ -42,15 +42,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>34 merged PRs</strong> · 4 projects</p>
+<p><strong>35 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/55868"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-image-preview-pinch.svg#still"><img src="./assets/card-t3code-image-preview-pinch.svg" width="860" alt="T3 Code: merged PR #55868 keeps image previews fitted when zooming out" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55948"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-color-picker-thumb.svg#still"><img src="./assets/card-t3code-color-picker-thumb.svg" width="860" alt="T3 Code: merged PR #55948 keeps the selected color when grabbing a picker thumb" /></picture></a>
 
 <details>
-  <summary><strong>View 33 more PRs</strong></summary>
+  <summary><strong>View 34 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55868">#55868 · Keep image previews fitted when zooming out</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55816">#55816 · Keep the active terminal visible in high contrast</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55775">#55775 · Skip message history when no messages are requested</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55758">#55758 · Keep whole-word regex matches while indexing</a></li>
