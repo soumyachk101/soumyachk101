@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-image-preview-pinch", "T3 Code", 55868, "image_fit",
+          ("Image previews stay fitted", "when you pinch to zoom out."),
+          "Merged PR #55868 prevents zoom-out from enlarging a fitted image preview."),
     Merge("t3code-terminal-sidebar-contrast", "T3 Code", 55816, "terminal_outline",
           ("The active terminal stays", "visible in forced colors."),
           "Merged PR #55816 adds an inset outline to the active terminal row in forced colors."),
@@ -155,6 +158,7 @@ MERGES = (
 # --- Subject engravings in a 24-unit square ----------------------------------
 
 GLYPHS = {
+    "image_fit": "M7 3H3v4m14-4h4v4M3 17v4h4m10 0h4v-4M6 8h12v8H6zM7 15l4-4 2 2 2-2 2 3",
     "terminal_outline": "M2 3h20v18H2zM2 7h20M9 7v14M4 12h3v5H4zM12 11l3 2.5-3 2.5m5 1h3",
     "settings": "M2 5h3m5 0h12M2 12h12m5 0h3M2 19h3m5 0h12"
                 "M5 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"
