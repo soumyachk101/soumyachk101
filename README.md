@@ -42,15 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>35 merged PRs</strong> · 4 projects</p>
-
-<a href="https://github.com/pingdotgg/t3code/pull/55948"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-color-picker-thumb.svg#still"><img src="./assets/card-t3code-color-picker-thumb.svg" width="860" alt="T3 Code: merged PR #55948 keeps the selected color when grabbing a picker thumb" /></picture></a>
+<p><strong>36 merged PRs</strong> · 4 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/55992"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-hindi-dictation-spacing.svg#still"><img src="./assets/card-t3code-hindi-dictation-spacing.svg" width="860" alt="T3 Code: merged PR #55992 preserves Hindi word spacing in automatic dictation" /></picture></a>
 
 <details>
-  <summary><strong>View 34 more PRs</strong></summary>
+  <summary><strong>View 35 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55948">#55948 · Keep the selected color when grabbing a picker thumb</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55868">#55868 · Keep image previews fitted when zooming out</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55816">#55816 · Keep the active terminal visible in high contrast</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55775">#55775 · Skip message history when no messages are requested</a></li>
