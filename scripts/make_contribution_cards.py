@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-thread-show-zero-messages", "T3 Code", 55775, "terminal",
+          ("Thread status skips history", "when zero messages are requested."),
+          "Merged PR #55775 avoids an extra history fetch in t3 thread show --messages 0."),
     Merge("t3code-whole-word-indexing", "T3 Code", 55758, "search",
           ("Whole-word regex matches", "stay consistent while indexing."),
           "Merged PR #55758 fixes missing whole-word regex matches while the workspace index builds."),
