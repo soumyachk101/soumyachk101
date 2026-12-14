@@ -42,15 +42,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>28 merged PRs</strong> · 4 projects</p>
+<p><strong>29 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/55599"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-bangla-dictation.svg#still"><img src="./assets/card-t3code-bangla-dictation.svg" width="860" alt="T3 Code: merged PR #55599 preserves Bangla word spacing in automatic dictation" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55684"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-git-remote-reset.svg#still"><img src="./assets/card-t3code-git-remote-reset.svg" width="860" alt="T3 Code: merged PR #55684 matches the correct PR after a Git remote URL reset" /></picture></a>
 
 <details>
-  <summary><strong>View 27 more PRs</strong></summary>
+  <summary><strong>View 28 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55599">#55599 · Preserve Bangla word spacing in automatic dictation</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55268">#55268 · Show the matched pull request in thread search</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55093">#55093 · Preserve multiline service.env values on LAN changes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55032">#55032 · Quoted YAML version keys in CLI update mirrors</a></li>

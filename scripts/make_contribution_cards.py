@@ -32,6 +32,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("t3code-git-remote-reset", "T3 Code", 55684, "branch",
+          ("PR matching follows Git", "after a remote URL reset."),
+          "Merged PR #55684 matches the correct pull request after a Git remote URL reset."),
     Merge("t3code-bangla-dictation", "T3 Code", 55599, "mic",
           ("Automatic dictation keeps", "Bangla words separated."),
           "Merged PR #55599 preserves Bangla word spacing in automatic dictation, including mixed Bangla–English drafts."),
