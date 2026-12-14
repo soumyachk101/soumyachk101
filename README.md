@@ -42,15 +42,16 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>30 merged PRs</strong> · 4 projects</p>
+<p><strong>31 merged PRs</strong> · 4 projects</p>
 
-<a href="https://github.com/pingdotgg/t3code/pull/55730"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-review-diff-filenames.svg#still"><img src="./assets/card-t3code-review-diff-filenames.svg" width="860" alt="T3 Code: merged PR #55730 preserves filenames in chat review diff excerpts" /></picture></a>
+<a href="https://github.com/pingdotgg/t3code/pull/55758"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-whole-word-indexing.svg#still"><img src="./assets/card-t3code-whole-word-indexing.svg" width="860" alt="T3 Code: merged PR #55758 keeps whole-word regex matches while indexing" /></picture></a>
 
 <details>
-  <summary><strong>View 29 more PRs</strong></summary>
+  <summary><strong>View 30 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55730">#55730 · Preserve filenames in chat review diff excerpts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55684">#55684 · Correct PR matches after Git remote URL resets</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55599">#55599 · Preserve Bangla word spacing in automatic dictation</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55268">#55268 · Show the matched pull request in thread search</a></li>
