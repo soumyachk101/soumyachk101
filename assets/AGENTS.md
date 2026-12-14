@@ -20,6 +20,7 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `card-t3-code-trace-summary.svg` pingdotgg/t3code #54427 · Trace reports now exclude spans outside the time window.
 - `card-t3-code-voice-settings.svg` pingdotgg/t3code #53482 · Clarified when voice dictation updates the draft.
 - `card-t3-code-workspace-search.svg` pingdotgg/t3code #53442 · Fixed case-insensitive search for accented text.
+- `card-t3code-bangla-dictation.svg` pingdotgg/t3code #55599 · Automatic dictation keeps Bangla words separated.
 - `card-t3code-cli-startup.svg` pingdotgg/t3code #54842 · A trailing space no longer opens the wrong project folder.
 - `card-t3code-codex-usage.svg` pingdotgg/t3code #54918 · Late Codex usage reports no longer count the same response twice.
 - `card-t3code-gitlab-activity.svg` pingdotgg/t3code #54957 · GitLab issue timelines keep later closes and reopens.
