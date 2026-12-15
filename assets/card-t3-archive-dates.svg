@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
+<title id="t">T3 Code · Merged PR #56623</title><desc id="d">An inferred archive folder shows a dash instead of copying a child file’s modification date. The file date stays visible.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.focus{animation:show 670ms ease-out 1 both}@keyframes show{from{opacity:.22}to{opacity:1}}}:root:target .focus{animation:none!important}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14172a"/><stop offset="1" stop-color="#111a21"/></linearGradient><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#90d4c6" opacity=".24"/></pattern></defs>
+<rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#bg)" stroke="#435164"/><rect x="508" y="20" width="324" height="141" rx="9" fill="url(#grid)" stroke="#41596b"/>
+<g aria-hidden="true">
+<path d="M529 58h282M529 97h282" stroke="#45606c"/>
+<rect class="focus" x="528" y="67" width="284" height="24" rx="5" fill="#1c3739" stroke="#77baad"/>
+<path d="M539 75h7l3 3h11v9h-21z" stroke="#9ce6cb" stroke-linejoin="round" fill="none" stroke-width="1.3"/>
+<path d="M553 98v18h10M566 105h8l5 5v12h-13z" stroke="#77aaa8" fill="none" stroke-width="1.2" stroke-linejoin="round"/>
+<g font-family="monospace" font-size="11" fill="#b7cbd1"><text x="538" y="48">NAME</text><text x="720" y="48">MODIFIED</text><text x="567" y="84" fill="#9ce6cb">docs/</text><text x="584" y="118">intro.txt</text><text x="720" y="118">2022-01-02</text></g>
+<text x="719" y="86" fill="#f7d99b" font-family="monospace" font-size="17">–</text></g>
+<text x="30" y="45" font-family="monospace" font-size="12" fill="#9ce6cb" letter-spacing="2">T3 CODE / MERGED PR #56623</text>
+<text x="30" y="87" font-family="Arial,sans-serif" font-weight="700" font-size="33" fill="#f3f5fb">Keep folder dates honest</text>
+<text x="31" y="117" font-family="Arial,sans-serif" font-size="15" fill="#c1cbdc">An inferred folder no longer borrows a file’s date.</text>
+<text x="31" y="149" font-family="monospace" font-size="11" fill="#a4b6c9" letter-spacing="1.5">ARCHIVE PREVIEW / ZIP + TAR</text>
+</svg>
