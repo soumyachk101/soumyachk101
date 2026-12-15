@@ -42,14 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>42 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/rokartur/rscode/pull/559"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-rscode-windows-bundle.svg#still"><img src="./assets/card-rscode-windows-bundle.svg" width="860" alt="RSCode: merged PR #559 keeps root dependency versions intact in Windows bundles" /></picture></a>
+<p><strong>43 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/56532"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-pdf-fit.svg#still"><img src="./assets/card-t3-pdf-fit.svg" width="860" alt="T3 Code: merged PR #56532 preserves PDF Fit during pinch gestures" /></picture></a>
 
 <details>
-  <summary><strong>View 41 more PRs</strong></summary>
+  <summary><strong>View 42 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/559">#559 · Preserve root dependency versions in Windows bundles</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
     </ul>
     <h4>T3 Code</h4>
