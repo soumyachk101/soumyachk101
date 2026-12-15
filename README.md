@@ -42,14 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>36 merged PRs</strong> · 4 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/55992"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-hindi-dictation-spacing.svg#still"><img src="./assets/card-t3code-hindi-dictation-spacing.svg" width="860" alt="T3 Code: merged PR #55992 preserves Hindi word spacing in automatic dictation" /></picture></a>
+<p><strong>37 merged PRs</strong> · 4 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/56355"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-indic-read-aloud.svg#still"><img src="./assets/card-t3code-indic-read-aloud.svg" width="860" alt="T3 Code: merged PR #56355 fixes Hindi and Bengali sentence breaks in Read Aloud" /></picture></a>
 
 <details>
-  <summary><strong>View 35 more PRs</strong></summary>
+  <summary><strong>View 36 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/55992">#55992 · Preserve Hindi word spacing in automatic dictation</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55948">#55948 · Keep the selected color when grabbing a picker thumb</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55868">#55868 · Keep image previews fitted when zooming out</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55816">#55816 · Keep the active terminal visible in high contrast</a></li>
