@@ -42,7 +42,7 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>44 merged PRs</strong> · 5 projects</p>
+<p><strong>45 merged PRs</strong> · 5 projects</p>
 <a href="https://github.com/pingdotgg/t3code/pull/56573"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-cli-multiselect.svg#still"><img src="./assets/card-t3-cli-multiselect.svg" width="860" alt="T3 Code: merged PR #56573 keeps incomplete CLI multiselect answers pending" /></picture></a>
 
 <details>
@@ -50,6 +50,7 @@
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/656">#656 · Complete dotted and dashed dotenv keys in quotes</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/559">#559 · Preserve root dependency versions in Windows bundles</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
     </ul>
