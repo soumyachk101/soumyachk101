@@ -42,14 +42,19 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>40 merged PRs</strong> · 4 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/56486"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-markdown-sibling.svg#still"><img src="./assets/card-t3code-markdown-sibling.svg" width="860" alt="T3 Code: merged PR #56486 fixes missing sibling images in Markdown previews" /></picture></a>
+<p><strong>42 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/rokartur/rscode/pull/559"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-rscode-windows-bundle.svg#still"><img src="./assets/card-rscode-windows-bundle.svg" width="860" alt="RSCode: merged PR #559 keeps root dependency versions intact in Windows bundles" /></picture></a>
 
 <details>
-  <summary><strong>View 39 more PRs</strong></summary>
+  <summary><strong>View 41 more PRs</strong></summary>
   <div align="left">
+    <h4>RSCode</h4>
+    <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
+    </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/56486">#56486 · Load Markdown images beside POSIX files with backslashes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56444">#56444 · Show the correct file icon for env scripts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56402">#56402 · Clear erased output in saved Jupyter notebooks</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56355">#56355 · Preserve Hindi and Bengali sentence breaks in Read Aloud</a></li>

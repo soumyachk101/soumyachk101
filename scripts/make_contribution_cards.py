@@ -25,6 +25,7 @@ class Merge:
 
 
 REPOSITORIES = {
+    "RSCode": "rokartur/rscode",
     "T3 Code": "pingdotgg/t3code",
     "Promptfoo": "promptfoo/promptfoo",
     "Graphify Docs": "Graphify-Labs/docs",
@@ -32,6 +33,9 @@ REPOSITORIES = {
 }
 
 MERGES = (
+    Merge("rscode-windows-bundle", "RSCode", 559, "package_check",
+          ("Windows bundles keep the right", "version of each root dependency."),
+          "Merged PR #559 keeps nested dependencies from replacing root versions in Windows bundles."),
     Merge("t3code-hindi-dictation-spacing", "T3 Code", 55992, "speech_spacing",
           ("Automatic dictation keeps", "Hindi words separated."),
           "Merged PR #55992 preserves Devanagari word spacing in automatic dictation."),
@@ -164,6 +168,7 @@ MERGES = (
 # --- Subject engravings in a 24-unit square ----------------------------------
 
 GLYPHS = {
+    "package_check": "M3 7l9-5 9 5-9 5zM7.5 4.5l9 5M3 7v10l9 5v-10M21 7v5M15 18l2.5 2.5 5-6",
     "speech_spacing": "M2 4h20v13H11l-5 4v-4H2zM5 9h5m4 0h5M5 12h4m6 0h4M11 14h2",
     "color_thumb": "M3 3h18v12H3zM5 20h6m6 0h2M10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 20a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
     "image_fit": "M7 3H3v4m14-4h4v4M3 17v4h4m10 0h4v-4M6 8h12v8H6zM7 15l4-4 2 2 2-2 2 3",
