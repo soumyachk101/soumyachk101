@@ -74,11 +74,11 @@
 <g transform="translate(264 206)">
 <circle cx="5" cy="-6" r="4.5" fill="#f3a49e"/>
 <text x="19" font-weight="600" font-size="17">Hard</text>
-<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">92<tspan fill="#b1bfce" font-size="14"> / 1000</tspan></text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">92<tspan fill="#b1bfce" font-size="14"> / 1001</tspan></text>
 <text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f3a49e">9.2%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
-<rect y="11" width="27.048" height="8" rx="4" fill="#f3a49e"/>
-<rect y="11" width="27.048" height="8" rx="4" fill="url(#bevel)"/>
+<rect y="11" width="27.021" height="8" rx="4" fill="#f3a49e"/>
+<rect y="11" width="27.021" height="8" rx="4" fill="url(#bevel)"/>
 </g>
 <text x="610" y="89" class="caption" fill="#f1d198">GLOBAL RANK</text>
 <text x="608" y="130" font-size="39" font-weight="660" letter-spacing="-1">#252,173</text>
