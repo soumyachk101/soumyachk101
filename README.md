@@ -42,14 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>38 merged PRs</strong> · 4 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/56402"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-notebook-erases.svg#still"><img src="./assets/card-t3code-notebook-erases.svg" width="860" alt="T3 Code: merged PR #56402 clears stale text in saved Jupyter notebook output" /></picture></a>
+<p><strong>39 merged PRs</strong> · 4 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/56444"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-env-shebang.svg#still"><img src="./assets/card-t3code-env-shebang.svg" width="860" alt="T3 Code: merged PR #56444 shows the correct attachment icon for env scripts" /></picture></a>
 
 <details>
-  <summary><strong>View 37 more PRs</strong></summary>
+  <summary><strong>View 38 more PRs</strong></summary>
   <div align="left">
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/56402">#56402 · Clear erased output in saved Jupyter notebooks</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56355">#56355 · Preserve Hindi and Bengali sentence breaks in Read Aloud</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55992">#55992 · Preserve Hindi word spacing in automatic dictation</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/55948">#55948 · Keep the selected color when grabbing a picker thumb</a></li>
