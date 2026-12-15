@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>45 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/56573"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-cli-multiselect.svg#still"><img src="./assets/card-t3-cli-multiselect.svg" width="860" alt="T3 Code: merged PR #56573 keeps incomplete CLI multiselect answers pending" /></picture></a>
+<p><strong>46 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/56623"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-archive-dates.svg#still"><img src="./assets/card-t3-archive-dates.svg" width="860" alt="T3 Code: merged PR #56623 fixes dates on inferred archive folders" /></picture></a>
 
 <details>
-  <summary><strong>View 43 more PRs</strong></summary>
+  <summary><strong>View 45 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -56,6 +56,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/56573">#56573 · Keep incomplete CLI multiselect answers pending</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56532">#56532 · Keep PDFs fitted when pinching past zoom limits</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56486">#56486 · Load Markdown images beside POSIX files with backslashes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56444">#56444 · Show the correct file icon for env scripts</a></li>
