@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
+<title id="t">T3 Code · Merged PR #57264</title><desc id="d">RTF cell text retains its column when an item name contains a tab. Green Apples remains the item and 3 remains the quantity.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.focus{animation:show 670ms ease-out 1 both}@keyframes show{from{opacity:.22}to{opacity:1}}}:root:target .focus{animation:none!important}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14172a"/><stop offset="1" stop-color="#111a21"/></linearGradient><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#90d4c6" opacity=".24"/></pattern></defs>
+<rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#bg)" stroke="#435164"/><rect x="508" y="20" width="324" height="141" rx="9" fill="url(#grid)" stroke="#41596b"/>
+<g aria-hidden="true">
+<path d="M529 58h282M529 97h282M698 36v103" stroke="#45606c"/>
+<rect class="focus" x="528" y="66" width="284" height="25" rx="5" fill="#1c3739" stroke="#77baad"/>
+<g font-family="monospace" font-size="12" fill="#b7cbd1"><text x="542" y="48">ITEM</text><text x="725" y="48">QTY</text><text x="542" y="84" fill="#9ce6cb">Green Apples</text><text x="725" y="84" fill="#f7d99b">3</text><text x="542" y="124">No extra column</text></g>
+</g>
+<text x="30" y="45" font-family="monospace" font-size="12" fill="#9ce6cb" letter-spacing="2">T3 CODE / MERGED PR #57264</text>
+<text x="30" y="87" font-family="Arial,sans-serif" font-weight="700" font-size="33" fill="#f3f5fb">Keep RTF columns aligned</text>
+<text x="31" y="117" font-family="Arial,sans-serif" font-size="15" fill="#c1cbdc">A tab inside a cell no longer shifts the next column.</text>
+<text x="31" y="149" font-family="monospace" font-size="11" fill="#a4b6c9" letter-spacing="1.5">ATTACHMENTS / RTF TABLES</text>
+</svg>
