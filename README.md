@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>48 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/57301"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-terminal-insert.svg#still"><img src="./assets/card-t3-terminal-insert.svg" width="860" alt="T3 Code: merged PR #57301 preserves command text when inserting terminal cells" /></picture></a>
+<p><strong>49 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/57608"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-plan-filename.svg#still"><img src="./assets/card-t3-plan-filename.svg" width="860" alt="T3 Code: merged PR #57608 avoids reserved Windows device names when saving proposed plans" /></picture></a>
 
 <details>
-  <summary><strong>View 47 more PRs</strong></summary>
+  <summary><strong>View 48 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -56,6 +56,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/57301">#57301 · Preserve command text when inserting terminal cells</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/57264">#57264 · Keep RTF table values in their columns</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56623">#56623 · Keep dates accurate for inferred archive folders</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/56573">#56573 · Keep incomplete CLI multiselect answers pending</a></li>
