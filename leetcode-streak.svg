@@ -30,7 +30,7 @@
 </linearGradient>
 </defs>
 
-<desc>Active days: 241, Days with submissions. Longest streak in days: 219. Problems solved: 470, 210 medium · 92 hard</desc>
+<desc>Active days: 241, Days with submissions. Longest streak in days: 219. Problems solved: 473, 210 medium · 92 hard</desc>
 <rect x=".5" y=".5" width="859" height="213" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
 <g fill="#f3f6fa" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
 <g stroke="#f1d198" stroke-linecap="round" fill="none" stroke-width="2.2"><rect x="29" y="22" width="21" height="19" rx="3"/><path d="M34 19v7m11-7v7M29 30h21M34 35h4"/></g>
@@ -78,7 +78,7 @@
 </g>
 <g transform="translate(603 0)">
   <text y="95" font-size="17" fill="#b1bfce">Problems solved</text>
-  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">470</text>
+  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">473</text>
   <text y="181" font-size="15" fill="#b1bfce">210 medium · 92 hard</text>
 </g>
 <clipPath id="limit"><rect x="40" y="101" width="231" height="4"/></clipPath>
