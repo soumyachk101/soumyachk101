@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="256" viewBox="0 0 860 256" role="img" aria-label="LeetCode: 473 solved (92 hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>LeetCode: 473 solved (92 hard)</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="256" viewBox="0 0 860 256" role="img" aria-label="LeetCode: 474 solved (92 hard)" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>LeetCode: 474 solved (92 hard)</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}.caption { font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
 @media (prefers-reduced-motion: no-preference) {
   .reflection { animation: turn 1.3s cubic-bezier(.2,.6,.3,1); }
@@ -35,18 +35,18 @@
 <rect x=".5" y=".5" width="859" height="255" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
 <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
 <g transform="translate(130 128)" text-anchor="middle">
-<title>Solved by difficulty: Easy 171, Medium 210, Hard 92</title>
+<title>Solved by difficulty: Easy 171, Medium 211, Hard 92</title>
 <circle cy="4" r="106" fill="#060910" opacity=".6"/>
 <circle r="106" fill="url(#dial)" stroke="url(#metal)" stroke-width="2"/>
 <circle r="99" fill="none" stroke="#b1bfce" stroke-width="5" stroke-dasharray="1 4.184" opacity=".65"/>
 <circle r="84" fill="none" stroke="#070c13" stroke-width="21"/>
 <g class="reflection" transform="rotate(-85)"><path d="M-28 -102A106 106 0 0 1 28 -102" fill="none" stroke="#d5edff" stroke-width="1.6"/></g>
-<circle transform="rotate(-90)" r="84" fill="none" stroke="#96c7f1" stroke-width="15" stroke-dasharray="190.807 527.788" stroke-dashoffset="0.000"/>
-<circle transform="rotate(-90)" r="84" fill="none" stroke="#f1d198" stroke-width="15" stroke-dasharray="234.324 527.788" stroke-dashoffset="-190.807"/>
-<circle transform="rotate(-90)" r="84" fill="none" stroke="#f3a49e" stroke-width="15" stroke-dasharray="102.656 527.788" stroke-dashoffset="-425.131"/>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#96c7f1" stroke-width="15" stroke-dasharray="190.404 527.788" stroke-dashoffset="0.000"/>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#f1d198" stroke-width="15" stroke-dasharray="234.943 527.788" stroke-dashoffset="-190.404"/>
+<circle transform="rotate(-90)" r="84" fill="none" stroke="#f3a49e" stroke-width="15" stroke-dasharray="102.440 527.788" stroke-dashoffset="-425.348"/>
 <circle r="84" fill="none" stroke="url(#bevel)" stroke-width="15"/>
 <circle r="72" fill="none" stroke="url(#metal)"/>
-<text y="12" font-size="58.0" letter-spacing="-2" font-weight="700">473</text>
+<text y="12" font-size="58.0" letter-spacing="-2" font-weight="700">474</text>
 <text y="38" class="caption" fill="#b1bfce">SOLVED</text>
 </g>
 <path d="M275 28l-10 10 10 10m8-20 10 10-10 10" stroke="#f1d198" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
@@ -65,11 +65,11 @@
 <g transform="translate(264 149)">
 <circle cx="5" cy="-6" r="4.5" fill="#f1d198"/>
 <text x="19" font-weight="600" font-size="17">Medium</text>
-<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">210<tspan fill="#b1bfce" font-size="14"> / 2162</tspan></text>
-<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f1d198">9.7%</text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">211<tspan fill="#b1bfce" font-size="14"> / 2162</tspan></text>
+<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f1d198">9.8%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
-<rect y="11" width="28.557" height="8" rx="4" fill="#f1d198"/>
-<rect y="11" width="28.557" height="8" rx="4" fill="url(#bevel)"/>
+<rect y="11" width="28.693" height="8" rx="4" fill="#f1d198"/>
+<rect y="11" width="28.693" height="8" rx="4" fill="url(#bevel)"/>
 </g>
 <g transform="translate(264 206)">
 <circle cx="5" cy="-6" r="4.5" fill="#f3a49e"/>
@@ -83,9 +83,9 @@
 <text x="610" y="89" class="caption" fill="#f1d198">GLOBAL RANK</text>
 <text x="608" y="130" font-size="39" font-weight="660" letter-spacing="-1">#251,279</text>
 <text x="610" y="160" font-size="16" fill="#b1bfce">Best streak</text>
-<text x="830" y="160" text-anchor="end" font-size="17" font-weight="600">219 d</text>
+<text x="830" y="160" text-anchor="end" font-size="17" font-weight="600">220 d</text>
 <text x="610" y="186" font-size="16" fill="#b1bfce">Active days</text>
-<text x="830" y="186" text-anchor="end" font-size="17" font-weight="600">241</text>
+<text x="830" y="186" text-anchor="end" font-size="17" font-weight="600">242</text>
 <g transform="translate(610 218)" stroke="#f1d198" stroke-width="1.5" stroke-linejoin="round" fill="none">
 <path d="M3-3l-2 8 6-3 6 3-1-8"/><circle cx="7" cy="-7" r="6.5"/><path d="M4-7l2 2 4-4"/></g>
 <g><title>200 Days Badge</title><text x="636" y="218" font-size="15" font-weight="600" fill="#f1d198">200 Days Badge</text></g></g>
