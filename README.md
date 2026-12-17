@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>53 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/58517"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-cli-checkboxes.svg#still"><img src="./assets/card-t3-cli-checkboxes.svg" width="860" alt="T3 Code: merged PR #58517 makes the CLI select a named checkbox rather than sending the label as Other text" /></picture></a>
+<p><strong>54 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/58808"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-separate-git-dirs.svg#still"><img src="./assets/card-t3-separate-git-dirs.svg" width="860" alt="T3 Code: merged PR #58808 discovers independent checkouts with separate Git directories" /></picture></a>
 
 <details>
-  <summary><strong>View 52 more PRs</strong></summary>
+  <summary><strong>View 53 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -56,6 +56,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/58517">#58517 · Select the named checkbox in CLI answers</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58456">#58456 · Preserve subscripts and superscripts in Word attachments</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58379">#58379 · Preserve exponents in Word and PowerPoint equations</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58311">#58311 · Keep XLSX and ODS sheet names on one line</a></li>
