@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>56 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/58832"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-worktree-path-backslash.svg#still"><img src="./assets/card-t3code-worktree-path-backslash.svg" width="860" alt="T3 Code: merged PR #58832 preserves literal backslashes in nested worktree file search" /></picture></a>
+<p><strong>57 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/rokartur/rscode/pull/1110"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-rscode-dotenv-missing-sources.svg#still"><img src="./assets/card-rscode-dotenv-missing-sources.svg" width="860" alt="RSCode: merged PR #1110 keeps dotenv suggestions when an env file or directory disappears" /></picture></a>
 
 <details>
-  <summary><strong>View 55 more PRs</strong></summary>
+  <summary><strong>View 56 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -57,6 +57,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/58832">#58832 · Preserve literal backslashes in nested worktree file search</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58808">#58808 · Discover checkouts with separate Git directories</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58517">#58517 · Select the named checkbox in CLI answers</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58456">#58456 · Preserve subscripts and superscripts in Word attachments</a></li>
