@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
+<title id="t">T3 Code · Merged PR #58517</title><desc id="d">Sending the name of an offered checkbox in the T3 CLI selects that choice instead of sending it as Other text.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.selected{animation:select 620ms ease-out 1 both}@keyframes select{from{opacity:.4}to{opacity:1}}}:root:target .selected{animation:none!important}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151b2b"/><stop offset="1" stop-color="#142321"/></linearGradient></defs>
+<rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#bg)" stroke="#435164"/>
+<text x="30" y="45" font-family="monospace" font-size="12" fill="#a0e6ce" letter-spacing="2">T3 CODE / MERGED PR #58517</text>
+<text x="30" y="86" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#f1f5fa">Select the named checkbox</text>
+<text x="31" y="116" font-family="Arial,sans-serif" font-size="15" fill="#c1cbdc">A known CLI answer no longer lands in the Other field.</text>
+<text x="31" y="148" font-family="monospace" font-size="11" fill="#a4b6c9" letter-spacing="1.5">CLI / MULTI-SELECT</text>
+<g aria-hidden="true" font-family="monospace"><rect x="510" y="21" width="320" height="138" rx="9" fill="#121e26" stroke="#41596b"/>
+<text x="528" y="48" font-size="11" fill="#bdcbd7">Which checks should I run?</text><path d="M525 60h290" stroke="#40515c"/>
+<rect x="535" y="72" width="12" height="12" rx="2" fill="none" stroke="#77909c"/><text x="560" y="82" font-size="12" fill="#cad6df">Lint</text>
+<g class="selected"><rect x="526" y="93" width="286" height="29" rx="5" fill="#20433e" stroke="#71bba8"/><rect x="535" y="101" width="12" height="12" rx="2" fill="#a0e6ce"/><path d="M537.5 107l2.4 2.4 4.6-5" fill="none" stroke="#153630" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="111" font-size="12" fill="#d5f9ed">Unit tests</text></g>
+<rect x="535" y="132" width="12" height="12" rx="2" fill="none" stroke="#77909c"/><text x="560" y="142" font-size="12" fill="#cad6df">Other</text></g>
+</svg>
