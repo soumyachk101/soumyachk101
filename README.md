@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>50 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/58311"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-spreadsheet-sheet-names.svg#still"><img src="./assets/card-t3-spreadsheet-sheet-names.svg" width="860" alt="T3 Code: merged PR #58311 keeps XLSX and ODS sheet names from creating extra rows in extracted text" /></picture></a>
+<p><strong>51 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/58379"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3-office-math-powers.svg#still"><img src="./assets/card-t3-office-math-powers.svg" width="860" alt="T3 Code: merged PR #58379 keeps 10³ distinct from 103 in text extracted from Word and PowerPoint" /></picture></a>
 
 <details>
-  <summary><strong>View 49 more PRs</strong></summary>
+  <summary><strong>View 50 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -56,6 +56,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/58311">#58311 · Keep XLSX and ODS sheet names on one line</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/57608">#57608 · Avoid reserved Windows names when saving proposed plans</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/57301">#57301 · Preserve command text when inserting terminal cells</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/57264">#57264 · Keep RTF table values in their columns</a></li>
