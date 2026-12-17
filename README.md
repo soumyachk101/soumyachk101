@@ -42,14 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>55 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/rokartur/rscode/pull/1051"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-rscode-native-addon-packaging.svg#still"><img src="./assets/card-rscode-native-addon-packaging.svg" width="860" alt="RSCode: merged PR #1051 stops packaging from hanging when a native addon lacks binding.gyp" /></picture></a>
+<p><strong>56 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/58832"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-worktree-path-backslash.svg#still"><img src="./assets/card-t3code-worktree-path-backslash.svg" width="860" alt="T3 Code: merged PR #58832 preserves literal backslashes in nested worktree file search" /></picture></a>
 
 <details>
-  <summary><strong>View 54 more PRs</strong></summary>
+  <summary><strong>View 55 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/1051">#1051 · Stop packaging hangs when native addons lack binding.gyp</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/656">#656 · Complete dotted and dashed dotenv keys in quotes</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/559">#559 · Preserve root dependency versions in Windows bundles</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
