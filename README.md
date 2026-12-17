@@ -42,14 +42,15 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>57 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/rokartur/rscode/pull/1110"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-rscode-dotenv-missing-sources.svg#still"><img src="./assets/card-rscode-dotenv-missing-sources.svg" width="860" alt="RSCode: merged PR #1110 keeps dotenv suggestions when an env file or directory disappears" /></picture></a>
+<p><strong>58 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/58858"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-desktop-power-order.svg#still"><img src="./assets/card-t3code-desktop-power-order.svg" width="860" alt="T3 Code: merged PR #58858 keeps background Git pulls from getting stuck after a clock correction" /></picture></a>
 
 <details>
-  <summary><strong>View 56 more PRs</strong></summary>
+  <summary><strong>View 57 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/1110">#1110 · Keep dotenv suggestions when a source disappears</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1051">#1051 · Stop packaging hangs when native addons lack binding.gyp</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/656">#656 · Complete dotted and dashed dotenv keys in quotes</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/559">#559 · Preserve root dependency versions in Windows bundles</a></li>
