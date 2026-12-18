@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59141"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-office-left-scripts.svg#still"><img src="./assets/card-t3code-office-left-scripts.svg" width="860" alt="T3 Code: merged PR #59141 preserves left superscripts and subscripts in Word and PowerPoint equations" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/59171"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-search-warmup.svg#still"><img src="./assets/card-t3code-search-warmup.svg" width="860" alt="T3 Code: merged PR #59171 finds accented text while the workspace search index loads" /></picture></a></p>
 <details>
-  <summary><strong>59 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>60 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -44,6 +44,7 @@
       <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
     </ul>
     <h4>T3 Code</h4>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59141">#59141 · Preserve left superscripts and subscripts in Office equations</a></li>
     <ul>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58858">#58858 · Resume background Git pulls after a clock correction</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58832">#58832 · Preserve literal backslashes in nested worktree file search</a></li>
