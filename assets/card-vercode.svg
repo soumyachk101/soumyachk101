@@ -1,29 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="226" viewBox="0 0 860 226" role="img" aria-label="VERCODE: Pull request review" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>VERCODE: Pull request review</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="274" viewBox="0 0 860 274" role="img" aria-label="VERCODE · Pull request review" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>VERCODE · Pull request review</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
-  text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f6fa; }
-  .name { font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }
-  .summary { font-size: 19px; fill: #d3dee9; }
-  .category, .stack, .caption {
-    font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; font-weight: 550; fill: #b1bfce;
-  }
-  .category { font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }
-  .stack { letter-spacing: .7px; }
-  .caption {
-    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
-    paint-order: stroke; stroke: #0b1018; stroke-width: 3;
-  }
-  .award { font-size: 15px; font-weight: 620; fill: #f1d198; }
-
   @media (prefers-reduced-motion: no-preference) {
-    :root:not(:target) .signal {
-      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
-    }
-    @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
   }
 </style>
 <defs>
-
   <linearGradient id="gPlate" x2=".94" y2="1">
     <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
     <stop offset="1" stop-color="#0e1722"/>
@@ -32,91 +19,64 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-
-  <radialGradient id="bloom">
-    <stop stop-color="#86ddc2" stop-opacity=".16"/>
-    <stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
+  <clipPath id="page"><rect x="1" y="1" width="858" height="272" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="#c1aaff" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="#c1aaff" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#c1aaff" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="falloff">
-    <stop stop-color="white"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
-  </radialGradient>
-  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
-  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
-    <path d="M0 0 44 22M0 22 44 0" stroke="#86ddc2" stroke-opacity=".15" stroke-width=".75"/>
-    <circle cx="22" cy="11" r="1" fill="#86ddc2" fill-opacity=".4"/>
-  </pattern>
-  <linearGradient id="metal" x2="1" y2="1">
-    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
-    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="#c1aaff" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
   </linearGradient>
-  <linearGradient id="rim" x2=".35" y2="1">
-    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="#86ddc2"/>
-    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
+  <linearGradient id="header">
+    <stop stop-color="#c1aaff" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
   </linearGradient>
-  <linearGradient id="edge">
-    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
-    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
-    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
+  <linearGradient id="track">
+    <stop stop-color="#c1aaff" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#c1aaff" stop-opacity=".035"/>
   </linearGradient>
-  <linearGradient id="glass" x2=".75" y2="1">
-    <stop stop-color="#86ddc2" stop-opacity=".75"/><stop offset=".41" stop-color="#86ddc2" stop-opacity=".33"/>
-    <stop offset=".42" stop-color="#86ddc2" stop-opacity=".2"/><stop offset="1" stop-color="#86ddc2" stop-opacity=".04"/>
-  </linearGradient>
-  <linearGradient id="foil" x2="1" y2=".22">
-    <stop stop-color="#86ddc2"/><stop offset=".29" stop-color="#fff"/>
-    <stop offset=".54" stop-color="#86ddc2"/><stop offset="1" stop-color="#86ddc2" stop-opacity=".56"/>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="#c1aaff" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#c1aaff" stop-opacity="0"/>
   </linearGradient>
 </defs>
-<desc>Run static checks, then route diffs to an LLM. Post findings as inline PR comments. TYPESCRIPT  /  MONOREPO</desc>
-<rect x=".5" y=".5" width="859" height="225" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
-<g transform="translate(0 0.0)" aria-hidden="true">
-<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>
-<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>
-<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<path d="M99 96l82 41h51l79-39" stroke="#86ddc2" stroke-width="7" stroke-opacity=".08"/><path d="M99 96l82 41h51l79-39" stroke="#86ddc2" stroke-width="1.6"/><path d="M99 96l82 41h51l79-39" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
-
-        <g transform="translate(21 63) skewY(-15)">
-          <rect y="8" width="116" height="106" rx="8" fill="url(#edge)" stroke="#4c6175"/>
-          <rect y="4" width="116" height="106" rx="8" fill="url(#edge)" stroke="#637b92"/>
-          <rect width="116" height="106" rx="8" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M13 16h13m7 0h22M13 27h31m7 0h27M13 88h18m7 0h46" stroke="#849eb8" stroke-width="3"/>
-          <rect x="7" y="37" width="102" height="18" rx="2" fill="#462e3a" stroke="#f3a49e" stroke-opacity=".52"/>
-          <rect x="7" y="60" width="102" height="18" rx="2" fill="#133e3b" stroke="#86ddc2" stroke-opacity=".58"/>
-          <path d="M14 46h6m10 0h16m7 0h18" stroke="#f3a49e" stroke-width="2.4"/>
-          <path d="M14 69h6m-3-3v6m10-3h26m7 0h21m7 0h9" stroke="#86ddc2" stroke-width="2.4"/>
-        </g>
-
-    <g transform="translate(206 139) scale(0.66)">
-      <path d="M-70 0v10L0 45l70-35V0" fill="url(#edge)" stroke="#526c82"/>
-      <path d="M-70 0 0-35 70 0 0 35Z" fill="url(#metal)" stroke="url(#rim)"/>
-      <path d="M-57 0 0-28.5 57 0 0 28.5Z" fill="#0f1e2e" stroke="#4f697f"/>
-      <path d="M-60 9-7 35.5M7 35.5 60 9" stroke="#879aac" stroke-opacity=".47"/>
-    </g>
-
-        <path d="M165 124v9l41 21 41-21v-9" fill="url(#edge)" stroke="#86ddc2"/>
-        <path d="M165 124l41-21 41 21-41 21Z" fill="url(#metal)" stroke="#86ddc2"/>
-        <path d="M173 124l33-17 33 17-33 17Z" fill="url(#glass)" stroke="#86ddc2"/>
-        <path d="M206 112q0 12 22 12-22 0-22 12 0-12-22-12 22 0 22-12Z" fill="url(#foil)"/>
-        <g transform="translate(267 62) skewY(-15)">
-          <path d="M4 12q0-8 8-8h94q8 0 8 8v61q0 8-8 8H45L22 96V81H12q-8 0-8-8Z" fill="url(#edge)" stroke="#86ddc2"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="#173343" stroke="url(#rim)"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="url(#glass)"/>
-          <circle cx="21" cy="22" r="10" fill="#163b3e" stroke="#86ddc2"/>
-          <path d="M17 22l3 3 6-7" stroke="#86ddc2" stroke-width="2"/>
-          <path d="M39 21h40M15 44h79m-79 12h53" stroke="#d2ede6" stroke-width="3"/>
-        </g>
-<text x="78" y="199" class="caption" text-anchor="middle">PR diff</text>
-<text x="206" y="199" class="caption" text-anchor="middle">Routed LLM</text>
-<text x="318" y="199" class="caption" text-anchor="middle">Inline finding</text>
-</g></g>
-<g color="#86ddc2">
-<path transform="translate(33 24)" d="M1 3h16v10h-6l-4 4v-4H1ZM5 7h8m-8 3h5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="38" class="category" text-anchor="start">PULL REQUEST REVIEW</text>
+<desc>Pair static checks with AI review. Read comments on the lines you edit. TypeScript  /  Monorepo. Example review of a default value that overrides zero retries.</desc>
+<rect x=".5" y=".5" width="859" height="273" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+<rect width="860" height="274" fill="url(#backlight)"/>
+    <path transform="translate(33 35)" d="M1 2H17V13H9L5 17V13H1ZM5 6H13M5 9H10" fill="none" stroke="#c1aaff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="49" fill="#c1aaff" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">PULL REQUEST REVIEW</text>
+    <text x="30" y="107" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">VERCODE</text>
+    <text x="33" y="145" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Pair static checks with AI review.</text>
+    <text x="33" y="170" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Read comments on the lines you edit.</text>
+    <path d="M33 197.25H375" stroke="url(#rule)"/>
+    <path transform="translate(33 214)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="228" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript  /  Monorepo</text>
+  <g transform="translate(414 28)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    <path transform="translate(17 13)" d="M1 2H17V13H9L5 17V13H1ZM5 6H13M5 9H10" fill="none" stroke="#c1aaff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Inline review</text>
+    <text x="398" y="27" fill="#c1aaff" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">client/retry.ts</text>
+      <rect x="15" y="59" width="386" height="30" rx="4" fill="#301e27"/>
+      <rect x="15" y="89" width="386" height="30" rx="4" fill="#122f28"/>
+      <text x="30" y="79" fill="#f3a49e" font-size="16" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">−</text>
+      <text x="30" y="109" fill="#86ddc2" font-size="16" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">+</text>
+      <text x="58" y="79" fill="#f4b9b7" font-size="15.5" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">return retries</text>
+      <text x="58" y="109" fill="#a2e9cf" font-size="15.5" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">return retries || DEFAULT</text>
+      <path d="M36 120V152Q36 161 46 161H59" fill="none" stroke="#c1aaff" stroke-opacity=".65" stroke-width="1.5"/>
+      <circle cx="36" cy="120" r="3" fill="#c1aaff"/>
+      <g class="notice">
+        <rect x="58" y="135" width="342" height="66" rx="8" fill="#1b1c2f" stroke="#504971"/>
+        <path transform="translate(73 146)" d="M1 2H17V13H9L5 17V13H1ZM5 6H13M5 9H10" fill="none" stroke="#c1aaff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="100" y="160" fill="#c1aaff" font-size="14" font-weight="680" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0.3" text-anchor="start">VERCODE</text>
+        <text x="74" y="185" fill="#f3f6fa" font-size="16" font-weight="490" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Use ?? to keep zero retries valid.</text>
+      </g>
+  </g>
 </g>
-<text x="30" y="91" class="name" text-anchor="start">VERCODE</text>
-<text x="32" y="126" class="summary" text-anchor="start">Run static checks, then route diffs to an LLM.</text>
-<text x="32" y="151" class="summary" text-anchor="start">Post findings as inline PR comments.</text>
-<path transform="translate(33 181)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="195" class="stack" text-anchor="start">TYPESCRIPT  /  MONOREPO</text>
 </svg>

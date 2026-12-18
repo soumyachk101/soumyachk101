@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="494" viewBox="0 0 470 494" role="img" aria-label="Veylqorix · Security &amp; quality" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Veylqorix · Security &amp; quality</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  @media (prefers-reduced-motion: no-preference) {
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+  }
+</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+  <clipPath id="page"><rect x="1" y="1" width="468" height="492" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="#96c7f1" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="#96c7f1" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="#96c7f1" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  </linearGradient>
+  <linearGradient id="header">
+    <stop stop-color="#96c7f1" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="track">
+    <stop stop-color="#96c7f1" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#96c7f1" stop-opacity=".035"/>
+  </linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="#96c7f1" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<desc>Unify findings from multiple scanners. Enforce review rules in Rust. TypeScript  /  Rust. Example gate showing three passed checks.</desc>
+<rect x=".5" y=".5" width="469" height="493" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H456" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+<rect width="470" height="494" fill="url(#backlight)"/>
+    <path transform="translate(33 32)" d="M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5" fill="none" stroke="#96c7f1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="46" fill="#96c7f1" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">SECURITY &amp; QUALITY</text>
+    <text x="30" y="104" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">Veylqorix</text>
+    <text x="33" y="142" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Unify findings from multiple scanners.</text>
+    <text x="33" y="167" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Enforce review rules in Rust.</text>
+    <path d="M33 192.0H375" stroke="url(#rule)"/>
+    <path transform="translate(33 208)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="222" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript  /  Rust</text>
+  <g transform="translate(27 250)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    <path transform="translate(17 13)" d="M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5" fill="none" stroke="#96c7f1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Quality gate</text>
+    <text x="398" y="27" fill="#96c7f1" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Rust engine</text>
+      <g transform="translate(81 119)">
+        <circle r="54" fill="#18293e" stroke="#334e6d"/>
+        <circle r="48" fill="#0d1725" stroke="#6da6da" stroke-width="4" stroke-dasharray="1.2 3.825"/>
+        <circle r="40" fill="url(#track)"/>
+        <path d="M0-28 24-19V-3Q24 17 0 28Q-24 17-24-3V-19Z"
+          fill="#264668" stroke="#96c7f1" stroke-width="2"/>
+        <path class="check" d="M-10-1-3 6 11-9" stroke="#d7f0ff" stroke-width="4" stroke-linecap="round"
+          stroke-linejoin="round" fill="none"/>
+      </g>
+      <text x="81" y="198" fill="#96c7f1" font-size="16" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="middle">Gate passed</text>
+      <path d="M156 65V198M177 104.5H397M177 147.5H397" stroke="#253546"/>
+          <circle cx="187" cy="82" r="9" fill="#86ddc2" fill-opacity=".17"/>
+          <path transform="translate(178 73)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="207" y="87" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Source code</text>
+          <text x="394" y="87" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
+          <circle cx="187" cy="125" r="9" fill="#86ddc2" fill-opacity=".17"/>
+          <path transform="translate(178 116)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="207" y="130" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Dependencies</text>
+          <text x="394" y="130" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
+          <circle cx="187" cy="168" r="9" fill="#86ddc2" fill-opacity=".17"/>
+          <path transform="translate(178 159)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="207" y="173" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Secrets</text>
+          <text x="394" y="173" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
+  </g>
+</g>
+</svg>

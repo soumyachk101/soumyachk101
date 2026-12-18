@@ -1,4 +1,4 @@
-"""Draw a LeetCode dial and three individual completion scales.
+"""Draw a LeetCode dial with a brushed bezel and three difficulty scales.
 
 [INPUT]: data/leetcode.json supplies solved counts, problem totals, activity and badges.
 [OUTPUT]: Writes leetcode-card.svg. STATIC=1 omits the single reflection on the dial.
@@ -25,13 +25,22 @@ GLINT = """
 }
 """
 DIAL = f"""
-<linearGradient id="metal" x2=".7" y2="1">
-  <stop stop-color="#92a5b9"/><stop offset=".32" stop-color="#465465"/>
-  <stop offset=".56" stop-color="#17202c"/><stop offset=".9" stop-color="#5d7387"/>
-  <stop offset="1" stop-color="#8193a7"/>
+<linearGradient id="metal" x2=".78" y2=".93">
+  <stop stop-color="#487391"/><stop offset=".13" stop-color="#d7f6ff"/>
+  <stop offset=".21" stop-color="#77a9c9"/><stop offset=".36" stop-color="#203041"/>
+  <stop offset=".53" stop-color="#586b88"/><stop offset=".66" stop-color="#162c46"/>
+  <stop offset=".85" stop-color="#b9dded"/><stop offset="1" stop-color="#607896"/>
 </linearGradient>
-<radialGradient id="dial" cx=".4" cy=".25" r=".8">
-  <stop stop-color="#283749"/><stop offset="1" stop-color="{P("chassis")}"/>
+<radialGradient id="dial" cx=".34" cy=".2" r=".8">
+  <stop stop-color="#344f6c"/><stop offset=".55" stop-color="#15263a"/>
+  <stop offset="1" stop-color="{P('chassis')}"/>
+</radialGradient>
+<radialGradient id="halo" cx=".15" cy=".46" r=".22" gradientTransform="translate(0 -1.38) scale(1 4)">
+  <stop stop-color="#79e6fa" stop-opacity=".46"/><stop offset="1" stop-color="#437fb5" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glint">
+  <stop stop-color="#fff"/><stop offset=".17" stop-color="#b2fffa" stop-opacity=".8"/>
+  <stop offset="1" stop-color="#6ebbf9" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="bevel" x2="0" y2="1">
   <stop stop-color="#ffffff" stop-opacity=".4"/><stop offset=".46" stop-color="#ffffff" stop-opacity=".05"/>
@@ -64,8 +73,11 @@ def solved_dial(solved: dict, total: str) -> str:
     parts = [
         '<g transform="translate(130 128)" text-anchor="middle">',
         f'<title>Solved by difficulty: {summary}</title>',
-        '<circle cy="4" r="106" fill="#060910" opacity=".6"/>',
-        '<circle r="106" fill="url(#dial)" stroke="url(#metal)" stroke-width="2"/>',
+        '<ellipse rx="124" ry="114" transform="rotate(-19)" fill="none" stroke="#8cb8cf" stroke-dasharray="1 5" opacity=".55"/>',
+        '<circle cy="4" r="110" fill="#060910" opacity=".6"/>',
+        '<circle r="109" fill="#0a1726" stroke="url(#metal)" stroke-width="4"/>',
+        '<circle r="105" fill="url(#dial)" stroke="url(#metal)" stroke-width=".8"/>',
+        '<circle r="98" fill="none" stroke="#d8eaff" stroke-width="7" stroke-dasharray="2 59.575" opacity=".82"/>',
         f'<circle r="99" fill="none" stroke="{P("muted")}" stroke-width="5" stroke-dasharray="1 4.184" opacity=".65"/>',
         f'<circle r="84" fill="none" stroke="{P("well")}" stroke-width="21"/>',
         ('<g class="reflection" transform="rotate(-85)">'
@@ -87,7 +99,10 @@ def solved_dial(solved: dict, total: str) -> str:
         parts.append('<circle r="84" fill="none" stroke="url(#bevel)" stroke-width="15"/>')
     size = min(58, 127 / (.62 * len(total)))
     parts.extend([
-        '<circle r="72" fill="none" stroke="url(#metal)"/>',
+        '<circle r="72" fill="url(#dial)" stroke="url(#metal)" stroke-width="2"/>',
+        '<path d="M-65-20A68 68 0 0 1 47-49Q-27-60-65-20Z" fill="#cbeaff" opacity=".13"/>',
+        '<circle cx="-57" cy="-93" r="17" fill="url(#glint)"/>',
+        '<path d="M-68-93Q-57-93-57-101Q-57-93-46-93Q-57-93-57-85Q-57-93-68-93Z" fill="#fff"/>',
         f'<text y="12" font-size="{size:.1f}" letter-spacing="-2" font-weight="700">{total}</text>',
         f'<text y="38" class="caption" fill="{P("muted")}">SOLVED</text>',
         '</g>',
@@ -139,6 +154,7 @@ def build_svg(data: dict, static: bool) -> str:
         open_svg(W, H, title, extra_css=css + ("" if static else GLINT), extra_defs=DIAL),
         f'<desc>Ring segments show the solved mix. Each bar shows solved problems as a share of its tier. Rank {rank_label}.</desc>',
         chassis_rect(W, H, rx=14),
+        '<rect x="1" y="1" width="858" height="254" rx="13" fill="url(#halo)"/>',
         f'<g font-family="{SANS}" fill="{P("ink")}">',
         solved_dial(solved, metric(total_solved)),
         (f'<path d="M275 28l-10 10 10 10m8-20 10 10-10 10" stroke="{P("champagne")}" '

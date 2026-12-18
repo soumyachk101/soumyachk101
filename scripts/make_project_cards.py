@@ -1,8 +1,8 @@
-"""Illustrate each selected system as a cutaway of its architecture.
+"""Compose the selected projects with a small example of each product in use.
 
-[INPUT]: Project copy and vector paths use the frame, type and colors from theme.py.
-[OUTPUT]: main writes five 860px system plates and three 36px dock links in assets/.
-[POS]: The profile refresh builds self-contained images for README. STATIC=1 omits the signal pass.
+[INPUT]: theme supplies colors and typography. project_demos draws the treasury and network views.
+[OUTPUT]: Paired 860 x 274 and 470 x 494 project SVGs plus three dock buttons in assets/.
+[POS]: README links each project to its repository or demo. STATIC=1 omits the entrance motion.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
@@ -11,38 +11,35 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+import project_demos
 from theme import FRAME_PAINT, MONO, SANS, P, chassis_rect, close_svg, open_svg
 
 MINT, BLUE, GOLD = P("sage_hi"), P("steel_hi"), P("champagne")
 INK, MUTED, ROSE = P("ink"), P("muted"), P("garnet_hi")
-HEIGHT = 226
-CODE = "M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17"
-BRANCH = "M2 9h14M5 9q3 0 4-4t4-3h3M5 9q3 0 4 4t4 3h3"
+VIOLET = "#c1aaff"
+DESKTOP = (860, 274)
+MOBILE = (470, 494)
+
+# --- Outline symbols share an 18-unit square --------------------------------
+
+BRANCH = "M1 9H17M4 9Q7 9 8 6T13 2H17M4 9Q7 9 8 12T13 16H17M16 1v2M16 8v2M16 15v2"
 SHIELD = "M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5"
+REVIEW = "M1 2H17V13H9L5 17V13H1ZM5 6H13M5 9H10"
+CARD = "M1 3H17V15H1ZM1 7H17M4 11H7"
+NETWORK = "M1 2H6V7H1ZM12 2H17V7H12ZM7 12H12V17H7ZM6 4.5H12M4 7L8 12M14 7L11 12"
 TROPHY = "M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8"
+CODE = "M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17"
+DOCUMENT = "M3 1H10L15 6V17H3ZM10 1V6H15M6 10H12M6 13H10"
+CHECK = "M3.5 9 7 12.5 14.5 5"
 
-STYLES = f"""
-  text {{ font-family: {SANS}; fill: {INK}; }}
-  .name {{ font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }}
-  .summary {{ font-size: 19px; fill: #d3dee9; }}
-  .category, .stack, .caption {{
-    font-family: {MONO}; font-size: 14px; font-weight: 550; fill: {MUTED};
-  }}
-  .category {{ font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }}
-  .stack {{ letter-spacing: .7px; }}
-  .caption {{
-    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
-    paint-order: stroke; stroke: {P("chassis")}; stroke-width: 3;
-  }}
-  .award {{ font-size: 15px; font-weight: 620; fill: {GOLD}; }}
-"""
-
-SIGNAL_PASS = """
+MOTION = """
   @media (prefers-reduced-motion: no-preference) {
-    :root:not(:target) .signal {
-      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
-    }
-    @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
   }
 """
 
@@ -51,51 +48,14 @@ SIGNAL_PASS = """
 class Project:
     name: str
     category: str
-    glyph: str
+    symbol: str
+    accent: str
     copy: tuple[str, str]
     stack: str
-    accent: str
+    heading: str
+    context: str
+    illustration: str
     honor: str = ""
-
-
-def materials(accent):
-    """The glass, milled edges and circuit grid share the system's accent."""
-    return f"""
-  <radialGradient id="bloom">
-    <stop stop-color="{accent}" stop-opacity=".16"/>
-    <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="falloff">
-    <stop stop-color="white"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
-  </radialGradient>
-  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
-  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
-    <path d="M0 0 44 22M0 22 44 0" stroke="{accent}" stroke-opacity=".15" stroke-width=".75"/>
-    <circle cx="22" cy="11" r="1" fill="{accent}" fill-opacity=".4"/>
-  </pattern>
-  <linearGradient id="metal" x2="1" y2="1">
-    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
-    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
-  </linearGradient>
-  <linearGradient id="rim" x2=".35" y2="1">
-    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="{accent}"/>
-    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
-  </linearGradient>
-  <linearGradient id="edge">
-    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
-    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
-    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
-  </linearGradient>
-  <linearGradient id="glass" x2=".75" y2="1">
-    <stop stop-color="{accent}" stop-opacity=".75"/><stop offset=".41" stop-color="{accent}" stop-opacity=".33"/>
-    <stop offset=".42" stop-color="{accent}" stop-opacity=".2"/><stop offset="1" stop-color="{accent}" stop-opacity=".04"/>
-  </linearGradient>
-  <linearGradient id="foil" x2="1" y2=".22">
-    <stop stop-color="{accent}"/><stop offset=".29" stop-color="#fff"/>
-    <stop offset=".54" stop-color="{accent}"/><stop offset="1" stop-color="{accent}" stop-opacity=".56"/>
-  </linearGradient>
-"""
 
 
 def glyph(x, y, d, color):
@@ -103,306 +63,213 @@ def glyph(x, y, d, color):
             'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def text(x, y, style, value, anchor="start"):
-    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(value)}</text>'
+def text(x, y, value, size, color=INK, *, weight=500, mono=False, spacing=0, anchor="start"):
+    return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" '
+            f'font-family="{MONO if mono else SANS}" letter-spacing="{spacing}" '
+            f'text-anchor="{anchor}">{escape(value)}</text>')
 
 
-def label(x, y, value):
-    return text(x, y, "caption", value, "middle")
-
-
-def trace(d, color):
-    """Keep the complete route visible if the image viewer ignores CSS or animation."""
-    signal = ""
-    if os.environ.get("STATIC") != "1":
-        signal = (f'<path d="{d}" class="signal" pathLength="100" stroke="#f7fcff" '
-                  'stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>')
-    return (f'<path d="{d}" stroke="{color}" stroke-width="7" stroke-opacity=".08"/>'
-            f'<path d="{d}" stroke="{color}" stroke-width="1.6"/>{signal}')
-
-
-def base(x, y, scale=1):
-    """Isometric socket with a front bevel and recessed top."""
+def definitions(accent, width, height):
     return f"""
-    <g transform="translate({x} {y}) scale({scale})">
-      <path d="M-70 0v10L0 45l70-35V0" fill="url(#edge)" stroke="#526c82"/>
-      <path d="M-70 0 0-35 70 0 0 35Z" fill="url(#metal)" stroke="url(#rim)"/>
-      <path d="M-57 0 0-28.5 57 0 0 28.5Z" fill="#0f1e2e" stroke="#4f697f"/>
-      <path d="M-60 9-7 35.5M7 35.5 60 9" stroke="#879aac" stroke-opacity=".47"/>
-    </g>"""
+  <clipPath id="page"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="{accent}" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="{accent}" stop-opacity=".07"/>
+    <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="{accent}" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  </linearGradient>
+  <linearGradient id="header">
+    <stop stop-color="{accent}" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="track">
+    <stop stop-color="{accent}" stop-opacity=".18"/>
+    <stop offset="1" stop-color="{accent}" stop-opacity=".035"/>
+  </linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="{accent}" stop-opacity=".36"/>
+    <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+  </linearGradient>
+"""
 
 
-def dossier(out_dir, project, diagram):
-    height = HEIGHT + (29 if project.honor else 0)
-    title = f"{project.name}: {project.category}"
-    description = " ".join((*project.copy, project.stack, project.honor)).strip()
-    css = STYLES if os.environ.get("STATIC") == "1" else STYLES + SIGNAL_PASS
-    svg = open_svg(860, height, title, css, materials(project.accent))
-    parts = [
-        svg,
-        f"<desc>{escape(description)}</desc>",
-        chassis_rect(860, height, rx=14),
-        f'<g transform="translate(0 {(height-HEIGHT)/2})" aria-hidden="true">',
-        '<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>',
-        '<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>',
-        '<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">',
-        *diagram,
-        '</g></g>',
-        f'<g color="{project.accent}">',
-        glyph(33, 24, project.glyph, project.accent),
-        text(62, 38, "category", project.category.upper()),
-        '</g>',
-        text(30, 91, "name", project.name),
-        text(32, 126, "summary", project.copy[0]),
-        text(32, 151, "summary", project.copy[1]),
-        glyph(33, 181, CODE, MUTED),
-        text(62, 195, "stack", project.stack),
-    ]
+def title_block(project, mobile):
+    y = 0 if project.honor else 9
+    if mobile:
+        y -= 3
+    award_y = 228 if mobile else 244
+    award = ""
     if project.honor:
-        parts.extend([glyph(33, 209, TROPHY, GOLD), text(62, 224, "award", project.honor)])
-    output = "\n".join(part.rstrip() for part in parts + [close_svg()]) + "\n"
-    (out_dir / f"card-{project.name.lower()}.svg").write_text(output, encoding="utf-8")
+        award = glyph(33, award_y-14, TROPHY, GOLD) + text(60, award_y, project.honor, 15, GOLD, weight=600)
+    return f"""
+    {glyph(33,26+y,project.symbol,project.accent)}
+    {text(61,40+y,project.category.upper(),13,project.accent,mono=True,weight=600,spacing=1.25)}
+    {text(30,98+y,project.name,48,weight=690,spacing=-1.7)}
+    {text(33,136+y,project.copy[0],18,"#d4deeb",weight=420)}
+    {text(33,161+y,project.copy[1],18,"#d4deeb",weight=420)}
+    <path d="M33 {181.5+1.75*y}H375" stroke="url(#rule)"/>
+    {glyph(33,196+2*y,CODE,MUTED)}
+    {text(61,210+2*y,project.stack,14,MUTED,mono=True)}
+    {award}
+    """
 
 
-def make_ensembyte(out_dir):
-    project = Project("Ensembyte", "Agent orchestration", BRANCH,
-                      ("Run coding agents in parallel.",
-                       "Hydra isolates each agent in a Git worktree."),
-                      "SWIFT  /  RUST", MINT)
-    diagram = [
-        '<path d="M12 72 89 110 12 148M37 59l77 39M37 161l77-39" stroke="#577e86" opacity=".65"/>',
-        trace("M99 111 197 62h46l44-22", MINT),
-        trace("M99 111H321", BLUE),
-        trace("M99 111 197 160h46l44 22", MINT),
-        f'<path d="M176 106v10m6-10v10m6-10v10M208 57v10m0 88v10" stroke="{MINT}" opacity=".6"/>',
-        base(99, 117, 1.1),
-        base(99, 104, .94),
-        f"""
-        <path d="M45 86v15l54 27 54-27V86Z" fill="url(#edge)" stroke="{MINT}"/>
-        <path d="M45 86 99 59 153 86 99 113Z" fill="#142c36" stroke="{MINT}"/>
-        <path d="M45 86 99 59 153 86 99 113Z" fill="url(#glass)"/>
-        <path d="M54 86 99 63.5 144 86 99 108.5Z" stroke="url(#rim)" stroke-opacity=".56"/>
-        <path d="M78 86h43M92 86l14-9h8m-22 9 14 9h8" stroke="#d6fff5" stroke-width="2.5"/>
-        <path d="M51 96l43 21.5m10 0L147 96" stroke="{MINT}" stroke-dasharray="2 3"/>
-        """,
-        label(99, 190, "Hydra"),
+def app_window(project, demo, mobile):
+    x, y = (27, 250) if mobile else (414, 28)
+    return f"""
+  <g transform="translate({x} {y})" aria-hidden="true" font-family="{SANS}" fill="{INK}">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    {glyph(17,13,project.symbol,project.accent)}
+    {text(46,28,project.heading,17,weight=620,spacing=-.25)}
+    {text(398,27,project.context,13,project.accent,mono=True,anchor="end")}
+    {demo}
+  </g>
+    """
+
+
+def write_project(out_dir, project, demo, *, mobile=False):
+    width, height = MOBILE if mobile else DESKTOP
+    motion = "" if os.getenv("STATIC") == "1" else MOTION
+    description = " ".join(filter(None, (*project.copy, project.stack + ".", project.honor, project.illustration)))
+    defs = definitions(project.accent, width, height)
+    # theme automatically supplies the frame and still target only at full width.
+    if mobile:
+        defs = FRAME_PAINT + defs
+    opening = open_svg(width, height, f"{project.name} · {project.category}", motion, defs)
+    if mobile and not motion:
+        opening = opening.replace("<svg ", '<svg id="still" ', 1)
+    body = [
+        opening,
+        f"<desc>{escape(description)}</desc>",
+        chassis_rect(width, height, fill="url(#gPlate)", stroke="url(#gRim)"),
+        '<g clip-path="url(#page)">',
+        f'<rect width="{width}" height="{height}" fill="url(#backlight)"/>',
+        title_block(project, mobile),
+        app_window(project, demo, mobile),
+        '</g>',
+        close_svg(),
     ]
-    for x, y, color in [(287, 40, MINT), (321, 111, BLUE), (287, 182, MINT)]:
-        diagram.extend([
-            base(x, y, .62),
-            f"""
-            <g transform="translate({x} {y-8})">
-              <path d="M-37 0v6L0 25 37 6V0Z" fill="url(#edge)" stroke="{color}" stroke-opacity=".65"/>
-              <path d="M-37 0 0-19 37 0 0 19Z" fill="#173143" stroke="{color}" stroke-width="1.35"/>
-              <path d="M-37 0 0-19 37 0 0 19Z" fill="{color}" fill-opacity=".17"/>
-              <g transform="matrix(1 .5 -1 .5 0 0)" stroke="{color}" stroke-width="2">
-                <path d="M-6-4V4m0 0q0-5 6-5t6-4"/>
-                <circle cx="-6" cy="-7" r="2.5"/><circle cx="-6" cy="7" r="2.5"/>
-                <circle cx="6" cy="-7" r="2.5"/>
-              </g>
-            </g>""",
-        ])
-    diagram.append(label(225, 136, "Worktrees"))
-    dossier(out_dir, project, diagram)
+    prefix = "mobile" if mobile else "card"
+    lines = "\n".join(body).splitlines()
+    output = "\n".join(line.rstrip() for line in lines if line.strip()) + "\n"
+    (out_dir / f"{prefix}-{project.name.lower()}.svg").write_text(output, encoding="utf-8")
 
 
-def make_veylqorix(out_dir):
-    project = Project("Veylqorix", "Security & quality", SHIELD,
-                      ("Unify scanner findings in a single schema.",
-                       "A Rust engine applies deterministic rules."),
-                      "TYPESCRIPT  /  RUST", BLUE)
-    diagram = []
-    for y, color in [(57, BLUE), (110, MINT), (163, GOLD)]:
-        diagram.append(trace(f"M46 {y}h35L134 110", color))
-        diagram.append(f"""
-        <g transform="translate(46 {y})">
-          <path d="M-23-1v7L0 18 23 6V-1Z" fill="url(#edge)" stroke="#587796"/>
-          <path d="M-23-1 0-13 23-1 0 11Z" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M-12-1 0-7 12-1 0 5Z" fill="{color}" stroke="#d6e7f4"/>
-        </g>""")
-    diagram.extend([
-        label(50, 201, "Scanners"),
-        trace("M134 110H292", MINT),
-        base(209, 144, 1.15),
-        '<ellipse cx="209" cy="144" rx="46" ry="22" stroke="#9fcee9" stroke-dasharray="3 4"/>',
-    ])
-    for i in range(3):
-        diagram.append(f"""
-        <g transform="translate({167 + 33 * i} {35 + 13 * i}) skewY(-25)">
-          <rect x="-24" width="48" height="104" rx="5" fill="url(#glass)" stroke="url(#rim)"/>
-          <rect x="-20" y="4" width="40" height="96" rx="3" stroke="#d8eeff" stroke-opacity=".4"/>
-          <path d="M-14 14H4m-18 6h9M8 90h7m-7 4h7" stroke="#daefff" stroke-width="1.5"/>
-        </g>""")
-    diagram.extend([
-        f"""
-        <g transform="translate(237 108) skewY(-25)">
-          <path d="M0-31 26-20v16Q26 20 0 34-26 20-26-4v-16Z" fill="#112c45" stroke="url(#rim)" stroke-width="2"/>
-          <path d="M0-26 21-17v13Q21 17 0 29-21 17-21-4v-13Z" fill="url(#glass)" stroke="{BLUE}"/>
-          <path d="M-11-1-3 7 11-9" stroke="#f4fbff" stroke-width="3.5"/>
-        </g>
-        <path d="M292 110l39-27h20M292 110l39 27h20" stroke="{BLUE}" stroke-width="1.6"/>
-        <circle cx="351" cy="83" r="11" fill="#173a3a" stroke="{MINT}"/>
-        <path d="M346 82l4 4 6-7" stroke="{MINT}" stroke-width="2"/>
-        <circle cx="351" cy="137" r="11" fill="#37222e" stroke="{ROSE}"/>
-        <path d="M347 133l8 8m0-8-8 8" stroke="{ROSE}" stroke-width="2"/>
-        """,
-        label(210, 213, "Rust gate"),
-        label(351, 58, "Pass"),
-        label(351, 172, "Block"),
-    ])
-    dossier(out_dir, project, diagram)
+# --- App examples ------------------------------------------------------------
 
-
-def make_vercode(out_dir):
-    review = "M1 3h16v10h-6l-4 4v-4H1ZM5 7h8m-8 3h5"
-    project = Project("VERCODE", "Pull request review", review,
-                      ("Run static checks, then route diffs to an LLM.",
-                       "Post findings as inline PR comments."),
-                      "TYPESCRIPT  /  MONOREPO", MINT)
-    diagram = [
-        trace("M99 96l82 41h51l79-39", MINT),
-        f"""
-        <g transform="translate(21 63) skewY(-15)">
-          <rect y="8" width="116" height="106" rx="8" fill="url(#edge)" stroke="#4c6175"/>
-          <rect y="4" width="116" height="106" rx="8" fill="url(#edge)" stroke="#637b92"/>
-          <rect width="116" height="106" rx="8" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M13 16h13m7 0h22M13 27h31m7 0h27M13 88h18m7 0h46" stroke="#849eb8" stroke-width="3"/>
-          <rect x="7" y="37" width="102" height="18" rx="2" fill="#462e3a" stroke="{ROSE}" stroke-opacity=".52"/>
-          <rect x="7" y="60" width="102" height="18" rx="2" fill="#133e3b" stroke="{MINT}" stroke-opacity=".58"/>
-          <path d="M14 46h6m10 0h16m7 0h18" stroke="{ROSE}" stroke-width="2.4"/>
-          <path d="M14 69h6m-3-3v6m10-3h26m7 0h21m7 0h9" stroke="{MINT}" stroke-width="2.4"/>
-        </g>
-        """,
-        base(206, 139, .66),
-        f"""
-        <path d="M165 124v9l41 21 41-21v-9" fill="url(#edge)" stroke="{MINT}"/>
-        <path d="M165 124l41-21 41 21-41 21Z" fill="url(#metal)" stroke="{MINT}"/>
-        <path d="M173 124l33-17 33 17-33 17Z" fill="url(#glass)" stroke="{MINT}"/>
-        <path d="M206 112q0 12 22 12-22 0-22 12 0-12-22-12 22 0 22-12Z" fill="url(#foil)"/>
-        <g transform="translate(267 62) skewY(-15)">
-          <path d="M4 12q0-8 8-8h94q8 0 8 8v61q0 8-8 8H45L22 96V81H12q-8 0-8-8Z" fill="url(#edge)" stroke="{MINT}"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="#173343" stroke="url(#rim)"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="url(#glass)"/>
-          <circle cx="21" cy="22" r="10" fill="#163b3e" stroke="{MINT}"/>
-          <path d="M17 22l3 3 6-7" stroke="{MINT}" stroke-width="2"/>
-          <path d="M39 21h40M15 44h79m-79 12h53" stroke="#d2ede6" stroke-width="3"/>
-        </g>""",
-        label(78, 199, "PR diff"),
-        label(206, 199, "Routed LLM"),
-        label(318, 199, "Inline finding"),
+def hydra():
+    rows = [
+        ("Build settings view", "ui/settings", "Coding", MINT, CODE),
+        ("Test sync changes", "test/sync", "Testing", BLUE, "M6 1h6M8 1V7L3 16H15L10 7V1M6 11H12"),
+        ("Update the guide", "docs/setup", "Ready", "#bfb3f5", DOCUMENT),
     ]
-    dossier(out_dir, project, diagram)
-
-
-def make_credow(out_dir):
-    card = "M1 3h16v12H1Zm0 4h16M4 11h3"
-    project = Project("Credow", "On-chain corporate credit", card,
-                      ("Issue corporate credit on Algorand.",
-                       "Claim via x402 and keep the rest in a vault."),
-                      "TYPESCRIPT  /  ALGORAND", GOLD, "FusioniX ’26 · Joint Winner")
-    diagram = [
-        trace("M100 114h92l87-44", GOLD),
-        trace("M192 114l87 44", BLUE),
-        f"""
-        <circle cx="192" cy="114" r="4" fill="#182538" stroke="{GOLD}" stroke-width="2"/>
-        <g transform="translate(21 84) skewY(-20)">
-          <rect x="6" y="9" width="144" height="92" rx="10" fill="url(#metal)" stroke="#697e91"/>
-          <rect x="3" y="5" width="144" height="92" rx="10" fill="url(#edge)" stroke="#a38d70"/>
-          <rect width="144" height="92" rx="10" fill="#342d27" stroke="url(#rim)" stroke-width="1.4"/>
-          <rect width="144" height="92" rx="10" fill="url(#glass)"/>
-          <rect x="13" y="17" width="26" height="20" rx="4" fill="url(#foil)"/>
-          <path d="M13 27h26M20 17v20m12-20v20" stroke="#9e8156"/>
-          <path d="M48 23q3 4 0 8m4-12q5 8 0 16m4-20q7 12 0 24" stroke="{GOLD}" stroke-width="1.5"/>
-          <g fill="none" stroke="{GOLD}" stroke-opacity=".44">
-            <path d="M64 0Q125 58 90 92M75 0q57 51 26 92M86 0q53 45 26 92M97 0q49 40 26 92M108 0q44 36 26 92"/>
-          </g>
-          <path d="M15 62h16m8 0h16m8 0h16m-64 14h39" stroke="url(#foil)" stroke-width="3.5"/>
-        </g>
-        """,
-        label(95, 202, "Treasury"),
+    parts = [
+        ('<path d="M25 64V169Q25 184 42 184H51M25 113Q25 131 42 131H51M25 61Q25 78 42 78H51" '
+         'stroke="#48776c" stroke-width="1.7" fill="none"/>'),
+        '<circle cx="25" cy="61" r="3" fill="#9fe9d0"/>',
+        '<path d="M54 104.5H399M54 157.5H399" stroke="#233140"/>',
     ]
-    for i in range(4):
-        diagram.append(f"""
-        <g transform="translate(278 {61-9*i})">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="{GOLD}"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="{GOLD}"/>
-        </g>""")
-    diagram.extend([
-        f"""
-        <ellipse cx="278" cy="34" rx="27" ry="10" fill="url(#glass)" stroke="{GOLD}"/>
-        <path d="M267 34l11-6 11 6-11 6Z" fill="url(#foil)"/>
-        <g transform="translate(243 131)">
-          <path d="M0 0l46-23 48 21-46 23Z" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M0 0v58l48 21V21Z" fill="url(#edge)" stroke="#748aa0"/>
-          <g transform="translate(48 21) skewY(-26.565) scale(1.4375 1)">
-            <rect width="32" height="58" fill="url(#metal)" stroke="url(#rim)"/>
-            <rect x="3" y="5" width="26" height="48" rx="2" fill="#172639" stroke="{BLUE}"/>
-            <g transform="translate(16 29) scale(.64 1)" stroke="{GOLD}">
-              <circle r="14" fill="url(#metal)"/><circle r="11" fill="#102134"/>
-              <path d="M0-12V12M-10-6 10 6m0-12-20 12" stroke-width="2.5"/>
-              <circle r="4" fill="url(#foil)"/>
-            </g>
-          </g>
-          <path d="M8 16l30 13M8 22l30 13M8 28l30 13" stroke="#738da1"/>
-        </g>""",
-        label(357, 56, "x402 claim"),
-        label(368, 146, "Yield"),
-        label(368, 162, "vault"),
-    ])
-    dossier(out_dir, project, diagram)
+    for i, (task, branch, state, color, icon) in enumerate(rows):
+        y = 78 + i*53
+        marker = [
+            '<path class="run" d="M0-6A6 6 0 1 1-6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+            '<path d="M-5 3V0M0 5V-5M5 3V-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+            glyph(-9,-9,CHECK,color),
+        ][i]
+        parts.append(f"""
+        <rect x="51" y="{y-16}" width="32" height="32" rx="8" fill="{color}" fill-opacity=".11"/>
+        {glyph(58,y-9,icon,color)}
+        {text(96,y-2,task,16,weight=590)}
+        {text(96,y+16,branch,13,MUTED,mono=True)}
+        <g transform="translate(318 {y})" color="{color}">{marker}</g>
+        {text(333,y+5,state,14.5,color,weight=560)}
+        """)
+    return "".join(parts)
 
 
-def make_drishtinet(out_dir):
-    network = "M1 4h5v5H1ZM12 1h5v5h-5ZM9 12h5v5H9ZM6 6l6-2M5 9l4 4m5-7-2 6"
-    project = Project("DrishtiNet", "Local network evidence", network,
-                      ("Trace network flows and paths locally.",
-                       "Export a redacted report you can share."),
-                      "TAURI  /  PYTHON  /  SQLITE", ROSE, "Buildathon ’26 · Regional Finalist")
-    diagram = [
-        """
-        <g stroke="#7391b0" opacity=".52">
-          <ellipse cx="190" cy="112" rx="177" ry="75" stroke-dasharray="1 6"/>
-          <ellipse cx="190" cy="112" rx="151" ry="62"/>
-          <ellipse cx="190" cy="112" rx="126" ry="50" stroke-dasharray="5 4"/>
-          <path d="M42 111 151 165 239 121M151 58v107L335 73M42 111 237 44 294 147 151 165"/>
-          <path d="M237 44 151 58l143 89 41-74" stroke-dasharray="3 3"/>
-        </g>
-        """,
-        trace("M42 111 151 58 239 121 335 73", ROSE),
-        f"""
-        <path d="M9 111h9m175-82v8m164 74h9m-173 76v8" stroke="#829eb7"/>
-        <path d="M90 82l8 2-4 8M194 82l3 9-9 1M283 93l8 2-3 8" stroke="{ROSE}" stroke-width="2"/>
-        """,
-    ]
-    for x, y, scale, color in [(237, 44, .4, BLUE), (294, 147, .48, BLUE),
-                               (151, 165, .8, BLUE), (151, 58, .9, ROSE),
-                               (42, 111, 1, ROSE), (239, 121, 1, ROSE)]:
-        diagram.append(f"""
-        <g transform="translate({x} {y}) scale({scale})">
-          <ellipse rx="30" ry="15" stroke="{color}" stroke-opacity=".53"/>
-          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="{color}"/>
-          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="{color}"/>
-          <ellipse cy="-5" rx="10" ry="5" fill="{color}"/>
-        </g>""")
-    diagram.extend([
-        base(335, 86, .66),
-        f"""
-        <ellipse cx="335" cy="86" rx="34" ry="17" fill="url(#glass)" stroke="{ROSE}"/>
-        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="#41202c" stroke="{ROSE}"/>
-        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="url(#glass)"/>
-        <path d="M310 57a25 10 0 0 0 50 0m-50 13a25 10 0 0 0 50 0" stroke="{ROSE}"/>
-        <ellipse cx="335" cy="44" rx="25" ry="10" fill="#985459" stroke="#ffd3cb" stroke-width="1.5"/>
-        <ellipse cx="335" cy="44" rx="20" ry="7" fill="url(#glass)" stroke="{ROSE}"/>
-        <path d="M353 54v2m0 11v2m0 11v2" stroke="#ffd3cb" stroke-width="3"/>
-        """,
-        label(45, 149, "Gateway"),
-        label(150, 27, "Identity"),
-        label(151, 202, "API"),
-        label(239, 160, "Service"),
-        label(338, 136, "Critical DB"),
-    ])
-    dossier(out_dir, project, diagram)
+def gate():
+    checks = []
+    for i, name in enumerate(("Source code", "Dependencies", "Secrets")):
+        y = 87 + i*43
+        checks.append(f"""
+          <circle cx="187" cy="{y-5}" r="9" fill="{MINT}" fill-opacity=".17"/>
+          {glyph(178,y-14,CHECK,MINT)}
+          {text(207,y,name,15.5,weight=530)}
+          {text(394,y,"Pass",14,MINT,anchor="end")}
+        """)
+    return f"""
+      <g transform="translate(81 119)">
+        <circle r="54" fill="#18293e" stroke="#334e6d"/>
+        <circle r="48" fill="#0d1725" stroke="#6da6da" stroke-width="4" stroke-dasharray="1.2 3.825"/>
+        <circle r="40" fill="url(#track)"/>
+        <path d="M0-28 24-19V-3Q24 17 0 28Q-24 17-24-3V-19Z"
+          fill="#264668" stroke="{BLUE}" stroke-width="2"/>
+        <path class="check" d="M-10-1-3 6 11-9" stroke="#d7f0ff" stroke-width="4" stroke-linecap="round"
+          stroke-linejoin="round" fill="none"/>
+      </g>
+      {text(81,198,"Gate passed",16,BLUE,weight=650,anchor="middle")}
+      <path d="M156 65V198M177 104.5H397M177 147.5H397" stroke="#253546"/>
+      {''.join(checks)}
+    """
+
+
+def review():
+    return f"""
+      <rect x="15" y="59" width="386" height="30" rx="4" fill="#301e27"/>
+      <rect x="15" y="89" width="386" height="30" rx="4" fill="#122f28"/>
+      {text(30,79,"−",16,ROSE,mono=True)}
+      {text(30,109,"+",16,MINT,mono=True)}
+      {text(58,79,"return retries",15.5,"#f4b9b7",mono=True)}
+      {text(58,109,"return retries || DEFAULT",15.5,"#a2e9cf",mono=True)}
+      <path d="M36 120V152Q36 161 46 161H59" fill="none" stroke="{VIOLET}" stroke-opacity=".65" stroke-width="1.5"/>
+      <circle cx="36" cy="120" r="3" fill="{VIOLET}"/>
+      <g class="notice">
+        <rect x="58" y="135" width="342" height="66" rx="8" fill="#1b1c2f" stroke="#504971"/>
+        {glyph(73,146,REVIEW,VIOLET)}
+        {text(100,160,"VERCODE",14,VIOLET,weight=680,spacing=.3)}
+        {text(74,185,"Use ?? to keep zero retries valid.",16,INK,weight=490)}
+      </g>
+    """
+
+
+def projects():
+    yield Project(
+        "Ensembyte", "Agent orchestration", BRANCH, MINT,
+        ("Run coding agents in parallel.", "Hydra gives each its own Git worktree."),
+        "Swift  /  Rust", "Hydra workspace", "Worktrees",
+        "Example agent tasks run on separate Git branches.",
+    ), hydra()
+    yield Project(
+        "Veylqorix", "Security & quality", SHIELD, BLUE,
+        ("Unify findings from multiple scanners.", "Enforce review rules in Rust."),
+        "TypeScript  /  Rust", "Quality gate", "Rust engine",
+        "Example gate showing three passed checks.",
+    ), gate()
+    yield Project(
+        "VERCODE", "Pull request review", REVIEW, VIOLET,
+        ("Pair static checks with AI review.", "Read comments on the lines you edit."),
+        "TypeScript  /  Monorepo", "Inline review", "client/retry.ts",
+        "Example review of a default value that overrides zero retries.",
+    ), review()
+    yield Project(
+        "Credow", "Corporate credit", CARD, GOLD,
+        ("Issue corporate credit on Algorand.", "Claim via x402. Save the rest in a vault."),
+        "TypeScript  /  Algorand", "Treasury", "Algorand",
+        "Example credit claim and vault allocation.", "FusioniX ’26 · Joint Winner",
+    ), project_demos.credow()
+    yield Project(
+        "DrishtiNet", "Network evidence", NETWORK, ROSE,
+        ("Trace network traffic locally.", "Share findings in a redacted report."),
+        "Tauri  /  Python  /  SQLite", "Network paths", "Local",
+        "Example network path traced between hosts.", "Buildathon ’26 · Regional Finalist",
+    ), project_demos.drishtinet()
 
 
 def make_dock_buttons(out_dir):
@@ -426,9 +293,11 @@ def make_dock_buttons(out_dir):
 def main():
     out_dir = Path(__file__).resolve().parent.parent / "assets"
     out_dir.mkdir(exist_ok=True)
-    for generate in (make_ensembyte, make_veylqorix, make_vercode, make_credow, make_drishtinet, make_dock_buttons):
-        generate(out_dir)
-    print("wrote five 860px system plates and three navigation buttons to assets/")
+    for project, demo in projects():
+        write_project(out_dir, project, demo)
+        write_project(out_dir, project, demo, mobile=True)
+    make_dock_buttons(out_dir)
+    print("wrote five paired project miniatures and three navigation buttons to assets/")
 
 
 if __name__ == "__main__":

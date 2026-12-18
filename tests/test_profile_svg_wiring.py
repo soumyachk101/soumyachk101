@@ -1,7 +1,7 @@
 """Check the artwork before the hourly job commits a refresh.
 
-[INPUT]: README.md, language snapshot dates, standalone SVGs and the set of public card URLs.
-[OUTPUT]: Offline contract tests for default images, separate live links and SVG paint references.
+[INPUT]: README.md, standalone SVGs and the set of public card URLs.
+[OUTPUT]: Offline checks for ordered mobile and still sources, live links and SVG paint references.
 [POS]: The profile workflow runs this suite after generation. The tests never request live data.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -26,6 +26,12 @@ LIVE = {
     "/info-card.svg": GH,
     "/highlights.svg": LC | GH,
 }
+MOBILE = "(max-width: 600px)"
+REDUCED = "(prefers-reduced-motion: reduce)"
+PROJECTS = {
+    f"assets/card-{slug}.svg": f"./assets/mobile-{slug}.svg"
+    for slug in ("ensembyte", "veylqorix", "vercode", "credow", "drishtinet")
+}
 PANELS = {
     "hero-sc.svg", "info-card.svg", "hackathons-card.svg", "highlights-card.svg",
     "languages-card.svg", "footer-card.svg", "contrib-heatmap.svg", "streak-card.svg",
@@ -40,7 +46,7 @@ class ReadmeImages(HTMLParser):
         self.svg = []
         self.links = []
         self.collapsed = False
-        self.variant = None
+        self.sources = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -49,13 +55,13 @@ class ReadmeImages(HTMLParser):
         elif tag == "a" and ".svg" in attrs.get("href", ""):
             self.links.append((urlsplit(attrs["href"]), self.collapsed))
         elif tag == "source":
-            self.variant = attrs
+            self.sources.append((attrs.get("media"), attrs.get("srcset")))
         elif tag == "img" and ".svg" in attrs.get("src", ""):
-            self.svg.append((attrs, self.variant, self.collapsed))
+            self.svg.append((attrs, self.sources.copy(), self.collapsed))
 
     def handle_endtag(self, tag):
         if tag == "picture":
-            self.variant = None
+            self.sources = []
         elif tag == "details":
             self.collapsed = False
 
@@ -75,24 +81,40 @@ class ProfileSVGWiringTests(unittest.TestCase):
                 saw[url.path] = parse_qs(url.query)
         self.assertEqual(saw, LIVE)
 
+    def local_svg(self, src):
+        url = urlsplit(src)
+        self.assertFalse(url.netloc or url.scheme, src)
+        path = (ROOT / url.path).resolve()
+        self.assertTrue(path.is_relative_to(ROOT))
+        root = ET.parse(path).getroot()
+        self.assertEqual(root.tag, SVG + "svg")
+        return path.relative_to(ROOT).as_posix(), root
+
     def test_default_artwork_is_local_in_both_motion_modes(self):
         visible = set()
-        for img, source, collapsed in self.readme.svg:
-            self.assertTrue(img["alt"].strip())
-            url = urlsplit(img["src"])
-            self.assertFalse(url.netloc or url.scheme, img["src"])
-            path = (ROOT / url.path).resolve()
-            self.assertTrue(path.is_relative_to(ROOT))
-            root = ET.parse(path).getroot()
-            self.assertEqual(root.tag, SVG + "svg")
-            if not collapsed:
-                visible.add(path.relative_to(ROOT).as_posix())
-            if root.get("id") == "still" or source:
-                self.assertEqual(root.get("id"), "still")
-                self.assertIsNotNone(source, img["src"])
-                self.assertEqual(source["media"], "(prefers-reduced-motion: reduce)")
-                self.assertEqual(source["srcset"], img["src"] + "#still")
-        self.assertFalse(PANELS - visible, PANELS - visible)
+        for img, sources, collapsed in self.readme.svg:
+            with self.subTest(src=img["src"]):
+                self.assertTrue(img["alt"].strip())
+                filename, root = self.local_svg(img["src"])
+                if not collapsed:
+                    visible.add(filename)
+                expected = []
+                if filename in PROJECTS:
+                    self.assertEqual(img["width"], "860")
+                    self.assertEqual(root.get("width"), "860")
+                    mobile = PROJECTS[filename]
+                    _, mobile_root = self.local_svg(mobile)
+                    self.assertEqual(mobile_root.get("width"), "470")
+                    self.assertEqual(mobile_root.get("id"), "still")
+                    # The browser selects the first matching source.
+                    expected.append((f"{MOBILE} and {REDUCED}", mobile + "#still"))
+                    expected.append((MOBILE, mobile))
+                if sources or expected or filename in PANELS or root.get("id") == "still":
+                    self.assertEqual(root.get("id"), "still")
+                    expected.append((REDUCED, img["src"] + "#still"))
+                self.assertEqual(sources, expected)
+        missing = PANELS.union(PROJECTS) - visible
+        self.assertFalse(missing, missing)
 
     def test_all_artwork_is_self_contained(self):
         for folder in (ROOT, ROOT / "assets", ROOT / "badges"):

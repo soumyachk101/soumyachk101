@@ -1,4 +1,4 @@
-"""Render the GitHub contribution calendar above a week-aligned activity trace.
+"""Render glass contribution tiles above a week-aligned GitHub activity trace.
 
 [INPUT]: data/contributions.json supplies the dated contribution series and summaries.
 [OUTPUT]: build_svg returns SVG text. main writes contrib-heatmap.svg.
@@ -225,14 +225,21 @@ def build_svg(data: dict) -> str:
                 peak_note = f"{ties} weeks tied for peak"
 
     css = ""
-    defs = f"""<linearGradient id="weekly-ink" x2="0" y2="1">
+    defs = f"""<radialGradient id="backlight" cx=".09" cy=".15" r=".47">
+  <stop stop-color="{P('sage_hi')}" stop-opacity=".12"/><stop offset="1" stop-color="{P('sage_hi')}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
+  <stop stop-color="{P("sage_hi")}" stop-opacity=".72"/><stop offset=".53" stop-color="{P('rule_hi')}"/>
+  <stop offset="1" stop-color="{P('rule')}"/>
+</linearGradient>
+<linearGradient id="weekly-ink" x2="0" y2="1">
   <stop stop-color="{P("sage")}" stop-opacity=".5"/>
   <stop offset="1" stop-color="{P("sage")}" stop-opacity=".05"/>
 </linearGradient>"""
     for index, color in enumerate(LEVEL_COLORS):
-        defs += f"""<linearGradient id="tier{index}" x2="0" y2="1">
-  <stop stop-color="{color}"/><stop offset=".75" stop-color="{color}" stop-opacity=".92"/>
-  <stop offset="1" stop-color="{color}" stop-opacity=".7"/>
+        defs += f"""<linearGradient id="tier{index}" x2=".28" y2="1">
+  <stop stop-color="{color}"/><stop offset=".44" stop-color="{color}" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="{color}" stop-opacity=".88"/><stop offset="1" stop-color="{color}" stop-opacity=".73"/>
 </linearGradient>"""
     if not static:
         defs += '<clipPath id="weekly-glint"><rect class="sweep" x="-50" y="291" width="45" height="63"/></clipPath>'
@@ -254,9 +261,13 @@ def build_svg(data: dict) -> str:
         f"<desc>{summary}</desc>",
         chassis_rect(W, H, rx=14),
         f'<g font-family="{SANS}" fill="{P("ink")}">',
-        '<text x="28" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub contributions</text>',
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="13" fill="url(#backlight)"/>',
+        (f'<g transform="translate(29 20)" fill="{P("sage_hi")}">'
+         '<rect width="9" height="9" rx="2" opacity=".5"/><rect x="12" width="9" height="9" rx="2" opacity=".8"/>'
+         '<rect y="12" width="9" height="9" rx="2" opacity=".72"/><rect x="12" y="12" width="9" height="9" rx="2"/></g>'),
+        '<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub contributions</text>',
         f'<text x="832" y="38" font-family="{MONO}" text-anchor="end" font-size="14" fill="{P("muted")}">{period}</text>',
-        f'<path d="M28 58.5H832" stroke="{P("rule_hi")}"/>',
+        '<path d="M28 58.5H832" stroke="url(#line)"/>',
     ]
     for x, width, value, label, accent in (
         (28, 169, total_label, measured, "sage_hi"),

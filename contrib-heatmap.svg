@@ -14,32 +14,41 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
+<radialGradient id="backlight" cx=".09" cy=".15" r=".47">
+  <stop stop-color="#86ddc2" stop-opacity=".12"/><stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
+  <stop stop-color="#86ddc2" stop-opacity=".72"/><stop offset=".53" stop-color="#43596c"/>
+  <stop offset="1" stop-color="#2b3b4b"/>
+</linearGradient>
 <linearGradient id="weekly-ink" x2="0" y2="1">
   <stop stop-color="#61bba6" stop-opacity=".5"/>
   <stop offset="1" stop-color="#61bba6" stop-opacity=".05"/>
-</linearGradient><linearGradient id="tier0" x2="0" y2="1">
-  <stop stop-color="#101925"/><stop offset=".75" stop-color="#101925" stop-opacity=".92"/>
-  <stop offset="1" stop-color="#101925" stop-opacity=".7"/>
-</linearGradient><linearGradient id="tier1" x2="0" y2="1">
-  <stop stop-color="#397e77"/><stop offset=".75" stop-color="#397e77" stop-opacity=".92"/>
-  <stop offset="1" stop-color="#397e77" stop-opacity=".7"/>
-</linearGradient><linearGradient id="tier2" x2="0" y2="1">
-  <stop stop-color="#49a291"/><stop offset=".75" stop-color="#49a291" stop-opacity=".92"/>
-  <stop offset="1" stop-color="#49a291" stop-opacity=".7"/>
-</linearGradient><linearGradient id="tier3" x2="0" y2="1">
-  <stop stop-color="#76cfb6"/><stop offset=".75" stop-color="#76cfb6" stop-opacity=".92"/>
-  <stop offset="1" stop-color="#76cfb6" stop-opacity=".7"/>
-</linearGradient><linearGradient id="tier4" x2="0" y2="1">
-  <stop stop-color="#b2f4d8"/><stop offset=".75" stop-color="#b2f4d8" stop-opacity=".92"/>
-  <stop offset="1" stop-color="#b2f4d8" stop-opacity=".7"/>
+</linearGradient><linearGradient id="tier0" x2=".28" y2="1">
+  <stop stop-color="#101925"/><stop offset=".44" stop-color="#101925" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="#101925" stop-opacity=".88"/><stop offset="1" stop-color="#101925" stop-opacity=".73"/>
+</linearGradient><linearGradient id="tier1" x2=".28" y2="1">
+  <stop stop-color="#397e77"/><stop offset=".44" stop-color="#397e77" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="#397e77" stop-opacity=".88"/><stop offset="1" stop-color="#397e77" stop-opacity=".73"/>
+</linearGradient><linearGradient id="tier2" x2=".28" y2="1">
+  <stop stop-color="#49a291"/><stop offset=".44" stop-color="#49a291" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="#49a291" stop-opacity=".88"/><stop offset="1" stop-color="#49a291" stop-opacity=".73"/>
+</linearGradient><linearGradient id="tier3" x2=".28" y2="1">
+  <stop stop-color="#76cfb6"/><stop offset=".44" stop-color="#76cfb6" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="#76cfb6" stop-opacity=".88"/><stop offset="1" stop-color="#76cfb6" stop-opacity=".73"/>
+</linearGradient><linearGradient id="tier4" x2=".28" y2="1">
+  <stop stop-color="#b2f4d8"/><stop offset=".44" stop-color="#b2f4d8" stop-opacity=".99"/>
+  <stop offset=".45" stop-color="#b2f4d8" stop-opacity=".88"/><stop offset="1" stop-color="#b2f4d8" stop-opacity=".73"/>
 </linearGradient><clipPath id="weekly-glint"><rect class="sweep" x="-50" y="291" width="45" height="63"/></clipPath></defs>
 
 <desc>13,701 contributions, 367 active days over 53 weeks · 2025-12-14 – 2026-12-18. Best day 2026-11-02 with 769 contributions.  Last updated 2026-12-18. 370 days recorded.</desc>
 <rect x=".5" y=".5" width="859" height="422" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
 <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
-<text x="28" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub contributions</text>
+<rect x="1" y="1" width="858" height="421" rx="13" fill="url(#backlight)"/>
+<g transform="translate(29 20)" fill="#86ddc2"><rect width="9" height="9" rx="2" opacity=".5"/><rect x="12" width="9" height="9" rx="2" opacity=".8"/><rect y="12" width="9" height="9" rx="2" opacity=".72"/><rect x="12" y="12" width="9" height="9" rx="2"/></g>
+<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub contributions</text>
 <text x="832" y="38" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" font-size="14" fill="#b1bfce">53 weeks · 2025-12-14 – 2026-12-18</text>
-<path d="M28 58.5H832" stroke="#43596c"/>
+<path d="M28 58.5H832" stroke="url(#line)"/>
 <text x="27" y="104" font-size="38.0" font-weight="660" letter-spacing="-1" fill="#86ddc2">13,701</text>
 <text x="28" y="129" font-size="16" fill="#b1bfce">Contributions</text>
 <text x="216" y="104" font-size="38.0" font-weight="660" letter-spacing="-1" fill="#f3f6fa">367</text>

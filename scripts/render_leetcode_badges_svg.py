@@ -1,4 +1,4 @@
-"""Render the highest LeetCode milestone with a chased gold rim and the other earned badges in date order per category.
+"""Render the highest LeetCode milestone with gold laurels and the other earned badges in date order per category.
 
 [INPUT]: data/leetcode.json supplies earned badges and icon URLs. The last render retains their thumbnails.
 [OUTPUT]: main writes the standalone leetcode-badges.svg. STATIC=1 omits the rim reflection.
@@ -29,8 +29,12 @@ OUT_PATH = ROOT / "leetcode-badges.svg"
 W = 860
 COLS, CELL_W, ROW_H = 3, 202, 90
 MEDAL_LIGHT = f"""
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
+  <stop stop-color="{P('champagne')}" stop-opacity=".72"/><stop offset=".53" stop-color="{P('rule_hi')}"/>
+  <stop offset="1" stop-color="{P('rule')}"/>
+</linearGradient>
 <radialGradient id="medalLight">
-  <stop stop-color="#9c7d4a" stop-opacity=".5"/>
+  <stop stop-color="#d39545" stop-opacity=".72"/>
   <stop offset="1" stop-color="#a47e49" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="struckRim" x2=".85" y2="1">
@@ -48,6 +52,28 @@ MEDAL_LIGHT = f"""
 <radialGradient id="enamel" cx=".3" cy=".25" r=".8">
   <stop stop-color="#3c4653"/><stop offset="1" stop-color="{P("well")}"/>
 </radialGradient>
+<radialGradient id="glint">
+  <stop stop-color="#fff"/><stop offset=".18" stop-color="#ffedbf" stop-opacity=".88"/>
+  <stop offset="1" stop-color="#f6c575" stop-opacity="0"/>
+</radialGradient>
+<path id="laurel" d="M0 0Q-8-7-5-19Q3-14 0 0Z" fill="url(#struckRim)"/>
+<g id="wreath">
+  <path d="M-39 85Q-116 47-90-34" stroke="#c99e68" fill="none"/>
+  <use href="#laurel" transform="translate(-90 -34) rotate(30)"/>
+  <use href="#laurel" transform="translate(-93 -20) rotate(-15)"/>
+  <use href="#laurel" transform="translate(-94 -13) rotate(45)"/>
+  <use href="#laurel" transform="translate(-95 -3) rotate(-23)"/>
+  <use href="#laurel" transform="translate(-94 4) rotate(40)"/>
+  <use href="#laurel" transform="translate(-92 14) rotate(-30)"/>
+  <use href="#laurel" transform="translate(-90 22) rotate(29)"/>
+  <use href="#laurel" transform="translate(-86 32) rotate(-41)"/>
+  <use href="#laurel" transform="translate(-82 39) rotate(23)"/>
+  <use href="#laurel" transform="translate(-76 49) rotate(-54)"/>
+  <use href="#laurel" transform="translate(-72 54) rotate(13)"/>
+  <use href="#laurel" transform="translate(-63 65) rotate(-64)"/>
+  <use href="#laurel" transform="translate(-58 69) rotate(4)"/>
+  <use href="#laurel" transform="translate(-48 79) rotate(-77)"/>
+</g>
 <clipPath id="upperBevel">
   <path d="M-70 0a70 70 0 0 1 140 0h-13a57 57 0 0 0-114 0Z"/>
 </clipPath>
@@ -171,7 +197,8 @@ def featured_medal(badge: dict, icons: dict[str, str], alone: bool, static: bool
     )
     return f"""<g text-anchor="middle" transform="translate({cx:g} 159)">
   <title>{escape(badge_name(badge))} · {escape(date_earned(badge) or "N/A")}</title>
-  <circle r="111" fill="url(#medalLight)"/>
+  <circle r="120" fill="url(#medalLight)"/>
+  <use href="#wreath"/><use href="#wreath" transform="scale(-1 1)"/>
   <g fill="url(#ribbon)" stroke="#ca9862" stroke-linejoin="round">
     <path d="M-32 45l-21 63 22-10 12 17L0 50Z"/>
     <path d="M32 45l21 63-22-10-12 17L0 50Z"/>
@@ -181,6 +208,8 @@ def featured_medal(badge: dict, icons: dict[str, str], alone: bool, static: bool
   <circle r="66" fill="none" stroke="#4e2a16" stroke-width="5" stroke-dasharray="1.1 2.67" opacity=".72"/>
   <circle r="62" fill="none" stroke="#fff1cc"/>
   {glint}
+  <circle cx="-33" cy="-63" r="21" fill="url(#glint)"/>
+  <path d="M-46-63Q-33-63-33-73Q-33-63-20-63Q-33-63-33-53Q-33-63-46-63Z" fill="#fff"/>
   <circle r="58" fill="url(#enamel)" stroke="#5d4029" stroke-width="2"/>
   <circle r="54" fill="none" stroke="{P("champagne")}" stroke-opacity=".48" stroke-dasharray="1 3"/>
   {icon_svg(badge, 0, 0, 96, icons)}
@@ -216,9 +245,11 @@ def build_svg(data: dict, cached_icons: dict[str, str] | None = None, static: bo
                  extra_css=RIM_MOTION if not static else ""),
         chassis_rect(W, height, rx=14),
         f'<g font-family="{SANS}">',
-        f'<text x="27" y="40" font-size="26" font-weight="660" letter-spacing="-.6" fill="{P("ink")}">LeetCode medals</text>',
+        (f'<path transform="translate(29 20)" d="M2 0H8L12 7M19 0H13L9 7M10.5 7a7 7 0 1 1 0 14a7 7 0 1 1 0-14M8 14l2 2 3-4" '
+         f'stroke="{P("champagne")}" stroke-width="2" stroke-linecap="round" fill="none"/>'),
+        f'<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6" fill="{P("ink")}">LeetCode medals</text>',
         f'<text x="832" y="38" text-anchor="end" font-family="{MONO}" font-size="14" fill="{P("champagne")}">{earned}</text>',
-        f'<path d="M28 58.5h804" stroke="{P("rule_hi")}"/>',
+        '<path d="M28 58.5h804" stroke="url(#line)"/>',
     ]
     if badges:
         featured = max(badges, key=milestone_days)

@@ -1,15 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
-<title id="t">T3 Code · Merged PR #59141</title><desc id="d">Word and PowerPoint equation extraction keeps the raised and lowered numbers beside the base.</desc>
-<style>@media(prefers-reduced-motion:no-preference){.selected{animation:select 620ms ease-out 1 both}@keyframes select{from{opacity:.4}to{opacity:1}}}:root:target .selected{animation:none!important}</style>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151b2b"/><stop offset="1" stop-color="#142321"/></linearGradient></defs>
-<rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#bg)" stroke="#435164"/>
-<text x="30" y="45" font-family="monospace" font-size="12" fill="#a0e6ce" letter-spacing="2">T3 CODE / MERGED PR #59141</text>
-<text x="30" y="86" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#f1f5fa">Keep Office equations readable</text>
-<text x="31" y="116" font-family="Arial,sans-serif" font-size="15" fill="#c1cbdc">Left superscripts and subscripts survive text extraction.</text>
-<text x="31" y="148" font-family="monospace" font-size="11" fill="#a4b6c9" letter-spacing="1.5">ATTACHMENTS / OFFICE MATH</text>
-<g aria-hidden="true" font-family="monospace"><rect x="510" y="21" width="320" height="138" rx="9" fill="#121e26" stroke="#41596b"/>
-<text x="528" y="48" font-size="11" fill="#bdcbd7">Word / PowerPoint · isotope notation</text><path d="M525 60h290" stroke="#40515c"/>
-<text x="530" y="81" font-size="10" fill="#bdcbd7">BEFORE</text><text x="600" y="82" font-size="12" fill="#e8b6ab">614C</text>
-<g class="selected"><rect x="526" y="93" width="286" height="29" rx="5" fill="#20433e" stroke="#71bba8"/><text x="535" y="111" font-size="10" fill="#a0e6ce">AFTER</text><text x="600" y="111" font-size="12" fill="#d5f9ed">¹⁴₆C</text></g>
-<text x="530" y="141" font-size="12" fill="#9ab0bd">Keep the mass and atomic numbers distinct</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d" text-rendering="geometricPrecision">
+  <!-- [INPUT]: pingdotgg/t3code PR #59141 describes Office Math attachment extraction.
+       [OUTPUT]: Featured contribution with a carbon-14 example in isotope notation.
+       [POS]: README.md links the illustration directly to the merged pull request.
+       [PROTOCOL]: Update this header on change, then check AGENTS.md -->
+  <title id="t">T3 Code · Merged PR #59141</title>
+  <desc id="d">Word and PowerPoint equation extraction keeps left superscripts and subscripts beside the base. In carbon-14, the mass number 14 stays above the atomic number 6.</desc>
+  <style>
+    text {font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+    .mono {font-family:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}
+    @media (prefers-reduced-motion:no-preference) {
+      .orbit {animation:tilt 1.8s cubic-bezier(.22,.72,.31,1) 1}
+      @keyframes tilt {from {transform:rotate(5deg)} to {transform:rotate(0)}}
+    }
+    :root:target .orbit {animation:none!important}
+  </style>
+  <defs>
+    <linearGradient id="plate" x2=".94" y2="1">
+      <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/><stop offset="1" stop-color="#0e1722"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".65" y2="1">
+      <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+      <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+    </linearGradient>
+    <radialGradient id="field">
+      <stop stop-color="#3c647d"/><stop offset=".55" stop-color="#1a3953"/>
+      <stop offset="1" stop-color="#0d2139" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streak" x2="1" y2=".43">
+      <stop stop-color="#6392c6"/><stop offset=".37" stop-color="#b1ccff"/>
+      <stop offset=".72" stop-color="#68bcb7"/><stop offset="1" stop-color="#beffef"/>
+    </linearGradient>
+    <radialGradient id="bead" cx=".28" cy=".26" r=".8">
+      <stop stop-color="white"/><stop offset=".35" stop-color="#9af5e5"/><stop offset="1" stop-color="#29889d"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#d1fffb"/><stop offset=".38" stop-color="#67e5ef" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#679bca" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".4" cy=".4" r=".67">
+      <stop stop-color="#24405c"/><stop offset=".63" stop-color="#10223d"/>
+      <stop offset=".86" stop-color="#315976"/><stop offset=".93" stop-color="#3a8097"/><stop offset="1" stop-color="#0e2c41"/>
+    </radialGradient>
+    <linearGradient id="letter" x2="0" y2="1">
+      <stop stop-color="#fffcf4"/><stop offset=".49" stop-color="#bfdbfa"/><stop offset="1" stop-color="#fbfffe"/>
+    </linearGradient>
+    <g id="electron">
+      <circle r="19" fill="url(#halo)"/>
+      <circle r="4.8" fill="url(#bead)" stroke="#b2fff4" stroke-width=".8"/>
+    </g>
+    <g id="plane">
+      <ellipse rx="134" ry="37" stroke="url(#streak)" fill="none" stroke-width="1.45"/>
+      <ellipse rx="140" ry="41" stroke="url(#streak)" fill="none" stroke-width=".65" stroke-dasharray="2 4" opacity=".76"/>
+      <path d="M-134 0A134 37 0 0 0 134 0" stroke="url(#streak)" fill="none" stroke-width="5" opacity=".13"/>
+    </g>
+    <clipPath id="edge"><rect x="1" y="1" width="858" height="178" rx="13"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#plate)" stroke="url(#rim)"/>
+  <g clip-path="url(#edge)" aria-hidden="true">
+    <g transform="translate(655 90)">
+      <ellipse rx="224" ry="124" fill="url(#field)"/>
+      <path d="M-157-68h.1M-189-3h.1M-108-30h.1M-97 29h.1M152 35h.1M80-65h.1M-143 33h.1M-61-39h.1M32-72h.1M102 16h.1M171-33h.1M62 44h.1M73 81h.1M154 69h.1M-181 61h.1M-65 65h.1M-35-61h.1M140-55h.1M28 66h.1M-113 72h.1" stroke="#96c7f1" stroke-width="1.8" stroke-linecap="round"/>
+      <g class="orbit">
+        <g transform="rotate(-25)">
+          <use href="#plane"/><use href="#electron" x="-116" y="-18.5"/><use href="#electron" x="116" y="18.5"/>
+        </g>
+        <g transform="rotate(25)">
+          <use href="#plane"/><use href="#electron" x="-130" y="-9"/><use href="#electron" x="130" y="9"/>
+        </g>
+        <g transform="rotate(-3) scale(1.2 1)">
+          <use href="#plane"/>
+        </g>
+        <use href="#electron" x="159" y="-3"/><use href="#electron" x="-159" y="3"/>
+      </g>
+      <circle r="55" fill="#0c2035" stroke="url(#streak)" stroke-width="1.4"/>
+      <circle r="52" fill="url(#glass)" stroke="#497e9c"/>
+      <path d="M-44-17Q-35-45 2-48Q-20-43-44-17Z" fill="#d4fffe" opacity=".5"/>
+      <path d="M-38 36A52 52 0 0 0 38 36" fill="none" stroke="#95def2" stroke-width="1.5"/>
+      <text x="-11" y="21" fill="url(#letter)" font-weight="650" font-size="63">C</text>
+      <g class="mono" font-size="21" text-anchor="end" font-weight="650">
+        <text x="-12" y="-7" fill="#f1d198" class="mono">14</text>
+        <text x="-12" y="26" fill="#96edcf" class="mono">6</text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(31 21)" fill="none" stroke="#86ddc2" stroke-width="1.9">
+    <circle cx="3" cy="3" r="2.6"/><circle cx="3" cy="16" r="2.6"/><circle cx="16" cy="12" r="2.6"/>
+    <path d="M3 5v8M3 5Q5 12 13 12"/>
+  </g>
+  <text class="mono" x="59" y="35" font-size="13.5" font-weight="650" fill="#86ddc2" letter-spacing="1.3">T3 CODE · MERGED PR #59141</text>
+  <text x="29" y="84" fill="#f3f6fa" font-size="35" font-weight="680" letter-spacing="-1">Readable Office equations</text>
+  <g fill="#d9e4ee" font-size="18.5">
+    <text x="31" y="119">Text extracted from Word and PowerPoint</text>
+    <text x="31" y="144">keeps left superscripts and subscripts in place.</text>
+  </g>
 </svg>
