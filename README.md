@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59507"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-office-math-groups.svg#still"><img src="./assets/card-t3code-office-math-groups.svg" width="860" alt="T3 Code: merged PR #59507 preserves equation grouping marks in Word and PowerPoint text extracts" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/59599"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-notebook-control-text.svg#still"><img src="./assets/card-t3code-notebook-control-text.svg" width="860" alt="T3 Code: merged PR #59599 keeps terminal cursor controls out of notebook text extracts" /></picture></a></p>
 <details>
-  <summary><strong>66 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>67 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59507">#59507 · Preserve equation grouping marks in Word and PowerPoint text extracts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59473">#59473 · Preserve terminal output when Reverse Index scrolls the top row</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59452">#59452 · Recognize extensionless shell scripts with CRLF shebangs</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59369">#59369 · Find CLI projects from explicitly tracked sibling folders</a></li>
