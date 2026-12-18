@@ -1,113 +1,130 @@
-"""Draw a personal profile with a tilted wire globe above Kolkata.
+"""Draw the engineering introduction and a miniature glass processor.
 
-[INPUT]: profile_plate supplies type, color and validated GitHub contribution counts.
-[OUTPUT]: info-card.svg. STATIC=1 leaves the orbit at rest.
-[POS]: The README shows this introduction before the five selected projects.
+[INPUT]: profile_plate supplies type, material colors, the clipped frame and motion controls.
+[OUTPUT]: info-card.svg shows the worktree model, languages, tools and platforms. STATIC=1 omits the reflection.
+[POS]: This panel connects the identity plate to the five project illustrations.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
-import math
+
 import os
 
 from profile_plate import (
     BLUE,
-    GOLD,
     MUTED,
     PAPER,
     PINE,
-    ROOT,
     RULE,
-    count,
     label,
-    metric,
     plate,
-    snapshot,
     text,
     write,
 )
 
-GLOBE = """
-  <radialGradient id="ocean" cx=".25" cy=".18" r=".85">
-    <stop stop-color="#306482"/><stop offset=".65" stop-color="#112b42"/>
-    <stop offset="1" stop-color="#071420"/>
+STACK = (
+    ("Languages", "Rust, Swift, TypeScript, Python, Go, C++ and SQL"),
+    ("Tools", "GPUI, Tauri v2, Loro CRDT and SQLite"),
+    ("Platforms", "macOS, Linux and Windows"),
+)
+
+PAINT = """
+  <radialGradient id="pool">
+    <stop stop-color="#3a7c89"/><stop offset=".56" stop-color="#12324a"/>
+    <stop offset="1" stop-color="#132538" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="orbit" x2="1" y2="0">
-    <stop stop-color="#45788e"/><stop offset=".33" stop-color="#9bf4de"/>
-    <stop offset=".74" stop-color="#65a7c4"/><stop offset="1" stop-color="#26526a"/>
+  <linearGradient id="edge" x2="1" y2="0">
+    <stop stop-color="#4a718e"/><stop offset=".05" stop-color="#304960"/>
+    <stop offset=".46" stop-color="#192e44"/><stop offset=".5" stop-color="#a2c5d5"/>
+    <stop offset=".51" stop-color="#0b192a"/><stop offset=".96" stop-color="#21374c"/>
+    <stop offset="1" stop-color="#6da2b5"/>
   </linearGradient>
-  <radialGradient id="atmosphere">
-    <stop stop-color="#4cb8d7" stop-opacity=".52"/><stop offset="1" stop-color="#164062" stop-opacity="0"/>
+  <linearGradient id="wafer" x2=".8" y2="1">
+    <stop stop-color="#366e89"/><stop offset=".48" stop-color="#152d42"/><stop offset="1" stop-color="#152433"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".4" y2="1">
+    <stop stop-color="#87eeea"/><stop offset=".35" stop-color="#357682"/>
+    <stop offset=".65" stop-color="#204b5f"/><stop offset="1" stop-color="#65bcba"/>
+  </linearGradient>
+  <linearGradient id="gold">
+    <stop stop-color="#8e6746"/><stop offset=".44" stop-color="#ffe7b7"/><stop offset="1" stop-color="#b39061"/>
+  </linearGradient>
+  <radialGradient id="glint">
+    <stop stop-color="white"/><stop offset=".2" stop-color="#abfdf6" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#54d7de" stop-opacity="0"/>
   </radialGradient>
+  <clipPath id="lid"><path d="M-59 0 0-32 59 0 0 32Z"/></clipPath>
+"""
+
+MOTION = """
+  @keyframes polish {to {transform:translateX(188px)}}
+  .polish {animation:polish 1.8s cubic-bezier(.25,.55,.34,1) 1}
 """
 
 
-def globe():
-    lines = []
-    for angle in range(-75, 90, 15):
-        lat = math.radians(angle)
-        dy, r = 87*math.sin(lat), 87*math.cos(lat)
-        lines.append(f'<path d="M{-r:.2f} {dy:.2f}Q0 {dy+9:.2f} {r:.2f} {dy:.2f}"/>')
-        if angle > 0:
-            lines.append(f'<ellipse rx="{dy:.2f}" ry="87"/>')
+def processor():
+    # Gold contact rows follow the two exposed sides of the silicon die.
+    pins = "".join(
+        f'<rect x="{side*i*5-1.6}" y="{34-i*2.7:.1f}" width="3.2" height="12" fill="url(#gold)"/>'
+        for side in (-1, 1)
+        for i in range(1, 12)
+    )
     return f"""
-      <g transform="translate(143 136)" aria-hidden="true">
-        <circle r="157" fill="url(#atmosphere)"/>
-        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
-          <ellipse rx="128" ry="29" stroke-width="1.7"/>
-          <ellipse rx="116" ry="26" opacity=".6"/>
-        </g>
-        <circle r="87" fill="url(#ocean)" stroke="#92cce5" stroke-width="1.5"/>
-        <g transform="rotate(17)" fill="none" stroke="#7fcfda" stroke-width=".85" opacity=".62">
-          <path d="M0-87V87"/>{''.join(lines)}
-        </g>
-        <circle r="82" stroke="#cae6ff" stroke-opacity=".25" fill="none"/>
-        <g transform="rotate(-24)" fill="none" stroke="url(#orbit)">
-          <path d="M-128 0A128 29 0 0 0 128 0" stroke-width="2"/>
-          <path d="M-116 0A116 26 0 0 0 116 0" opacity=".6"/>
-          <path class="spark" d="M-128 0A128 29 0 0 0 128 0" stroke-width="3" stroke="#efffff"
-            stroke-dasharray="18 300" stroke-dashoffset="-284" pathLength="260"/>
-          <circle cx="-81" cy="22.5" r="5" fill="{PINE}"/>
-        </g>
-        <g transform="translate(30 -26)" stroke="{GOLD}">
-          <circle r="19" fill="#fec36d" fill-opacity=".07" stroke-opacity=".28"/>
-          <circle r="11" fill="#ffdda3" fill-opacity=".19"/>
-          <circle r="4.5" fill="#ffe7bb"/>
+      <g transform="translate(100 89)" aria-hidden="true" stroke-linejoin="round">
+        <ellipse rx="130" ry="118" fill="url(#pool)" opacity=".85"/>
+        <path d="M-94 24 -64 40 -64 60 -29 79 M-85-3 -50 16 M94 24 64 40 64 60 29 79 M85-3 50 16"
+              stroke="#6da4b9" fill="none" opacity=".49"/>
+        <ellipse cy="56" rx="70" ry="19" fill="#060c16" opacity=".56"/>
+        <path d="M-78 25V35L0 77 78 35V25Z" fill="url(#edge)" stroke="#6d8eab"/>
+        <path d="M-78 25 0-17 78 25 0 67Z" fill="url(#wafer)" stroke="#9cbdcc"/>
+        <path d="M-70 25 0-13 70 25 0 63Z" fill="#0e192a" stroke="#6197aa"/>
+        <path d="M-69 25 0-12 69 25 0 62Z" fill="none" stroke="#7599ae" stroke-width="4" stroke-dasharray="1 4"/>
+        {pins}
+        <path d="M-64-6V4L0 39 64 4V-6Z" fill="url(#edge)" stroke="#75b7c8"/>
+        <path d="M-64-6 0-41 64-6 0 29Z" fill="url(#wafer)" stroke="#8ec3ce"/>
+        <path d="M-62 1 0 35 62 1" fill="none" stroke="#8fafc7" opacity=".5"/>
+        <path d="M-56-6 0-36 56-6 0 24Z" fill="#0b1927" stroke="#75dbd0" stroke-width="2"/>
+        <ellipse cy="22" rx="47" ry="14" fill="url(#glint)" opacity=".43"/>
+        <g transform="translate(0 -34)">
+          <path d="M-59 0V10L0 42 59 10V0Z" fill="url(#glass)" stroke="#84cad2"/>
+          <path d="M-59 6 0 38 59 6" stroke="#baf0df" opacity=".6" fill="none"/>
+          <g clip-path="url(#lid)">
+            <rect x="-60" y="-33" width="120" height="66" fill="url(#glass)"/>
+            <path d="M-51 0 0-28 51 0 0 28Z" fill="#122b43" stroke="#7bb1bd"/>
+            <path d="M-54-5 14-19 34-4-29 14Z" fill="#aef5ee" opacity=".09"/>
+            <path class="polish" d="M-85-33-119 33" stroke="white" stroke-width="18" opacity=".23"/>
+          </g>
+          <path d="M-59 0 0-32 59 0 0 32Z" fill="none" stroke="#ccfff6" stroke-width="1.4"/>
+          <path d="M-11-12-23 0-11 12M11-12 23 0 11 12M4-16-4 16"
+                transform="matrix(.92 .5 -.92 .5 0 0)" stroke="#c1fff7" stroke-width="5" fill="none"/>
+          <ellipse cx="42" cy="-9" rx="21" ry="9" fill="url(#glint)"/>
+          <path d="M42-17Q42-9 53-9Q42-9 42-1Q42-9 31-9Q42-9 42-17" fill="white"/>
         </g>
       </g>
     """
 
 
-def build_svg(data, static=False):
-    total = metric(count(data, "total"))
-    streak = count(data, "current_streak")
-    caption = "current streak"
-    if streak is None and count(data, "longest_streak") is not None:
-        streak, caption = count(data, "longest_streak"), "longest streak"
+def build_svg(static=False):
     body = f"""
-      {globe()}
-      {label(143,252,"KOLKATA, INDIA",BLUE,"middle")}
-      {text(289,54,"Soumya Chakraborty",34,PAPER,weight=650,spacing="-1.15")}
-      {text(291,82,"B.Tech CSE",16,MUTED)}
-      {text(416,82,"soumyachakraborty.dev",15,PINE,mono=True)}
-      <path d="M397 69v16M291 104.5H830" stroke="{RULE}"/>
-      {text(291,136,"I build desktop tools for parallel coding agents.",18,PAPER)}
-      {text(291,162,"Hydra gives each agent its own Git worktree.",18,PAPER)}
-      {label(291,196,"LANGUAGES",BLUE)}
-      {text(415,196,"Rust, Swift, TypeScript, Python, Go, C++ and SQL",16)}
-      {label(291,224,"RUNTIMES",BLUE)}
-      {text(415,224,"GPUI, Tauri v2, Loro CRDT and SQLite",16)}
-      {label(291,252,"PLATFORMS",BLUE)}
-      {text(415,252,"macOS, Linux and Windows",16)}
-      <path d="M30 276.5H830" stroke="{RULE}"/>
-      {text(30,310,"GitHub",18,PINE,weight=650)}
-      {text(110,310,f"{total} contributions  ·  {metric(streak,'d')} {caption}",15,MUTED)}
-      {text(829,310,"FusioniX joint winner  ·  Buildathon regional finalist",15,GOLD,anchor="end")}
+      {processor()}
+      {label(206,29,"B.TECH CSE   ·   KOLKATA, INDIA",PINE)}
+      {text(829,29,"soumyachakraborty.dev",13,BLUE,mono=True,anchor="end")}
+      {text(204,64,"I work on runtimes for coding agents.",29,PAPER,weight=640,spacing="-.9")}
+      {text(206,88,"I use Git worktrees to isolate edits and CRDTs to sync desktop clients.",17,MUTED)}
+      <path d="M206 103.5H829" stroke="{RULE}"/>
     """
-    return plate(336,"Soumya Chakraborty · Engineering profile",
-                 f"Desktop systems, developer tools and static analysis in Kolkata. GitHub contributions {total}. "
-                 f"GitHub {caption} {metric(streak,' days')}.",
-                 body, defs=GLOBE, static=static,
-                 motion="@keyframes orbit {from {stroke-dashoffset:18} to {stroke-dashoffset:-284}}.spark {animation:orbit 1.7s ease-out 1}")
+    for i, (role, detail) in enumerate(STACK):
+        y = 126 + i * 23
+        body += label(206, y, role.upper(), BLUE)
+        body += text(313, y, detail, 16, PAPER)
+    return plate(
+        192,
+        "Engineering profile · B.Tech CSE in Kolkata, India",
+        "Hydra runs coding agents in separate Git worktrees. " + ". ".join(value for _, value in STACK) + ".",
+        body,
+        defs=PAINT,
+        motion=MOTION,
+        static=static,
+    )
 
 
 if __name__ == "__main__":
-    write("info-card.svg", build_svg(snapshot(ROOT/"data"/"contributions.json"), os.getenv("STATIC") == "1"))
+    write("info-card.svg", build_svg(os.getenv("STATIC") == "1"))

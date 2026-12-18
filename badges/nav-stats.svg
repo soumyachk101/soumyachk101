@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="30" viewBox="0 0 80 30" role="img" aria-label="Stats" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Stats</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+</defs>
+
+  <rect x=".5" y=".5" width="79" height="29" rx="6" fill="#18232f" stroke="#2b3b4b"/>
+  <g transform="translate(12 8) scale(.78)" fill="none"
+     stroke="#96c7f1" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 15v-4m5 4V6m5 9V9m4 6V2" stroke-width="2.1"/>
+  </g>
+  <text x="30" y="19.25" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.25" font-weight="550"
+        fill="#f3f6fa">Stats</text>
+</svg>

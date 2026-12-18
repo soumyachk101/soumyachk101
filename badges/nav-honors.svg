@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="30" viewBox="0 0 75 30" role="img" aria-label="Honors" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Honors</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
+<defs>
+</defs>
+
+  <rect x=".5" y=".5" width="74" height="29" rx="6" fill="#18232f" stroke="#2b3b4b"/>
+  <g transform="translate(6 8) scale(.78)" fill="none"
+     stroke="#f1d198" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 2h8v5a4 4 0 0 1-8 0ZM5 4H1.5Q2 9 5 9m8-5h3.5Q16 9 13 9M9 11v5m-3 0h6"/>
+  </g>
+  <text x="24" y="19.25" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.25" font-weight="550"
+        fill="#f3f6fa">Honors</text>
+</svg>

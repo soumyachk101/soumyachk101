@@ -1,23 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="255" viewBox="0 0 860 255" role="img" aria-label="Credow: On-chain corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="204" viewBox="0 0 860 204" role="img" aria-label="Credow: On-chain corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
 <title>Credow: On-chain corporate credit</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
   text { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #f3f6fa; }
-  .name { font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }
-  .summary { font-size: 19px; fill: #d3dee9; }
-  .category, .stack, .caption {
-    font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; font-weight: 550; fill: #b1bfce;
+  .name { font-size: 46px; font-weight: 710; letter-spacing: -1.65px; }
+  .summary { font-size: 19px; fill: #d9e4ee; }
+  .category, .stack, .event {
+    font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13.5px; font-weight: 550; fill: #b1bfce;
   }
-  .category { font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }
-  .stack { letter-spacing: .7px; }
-  .caption {
-    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
-    paint-order: stroke; stroke: #0b1018; stroke-width: 3;
-  }
+  .category { font-weight: 650; letter-spacing: 1.3px; fill: currentColor; }
+  .stack { letter-spacing: .5px; }
   .award { font-size: 15px; font-weight: 620; fill: #f1d198; }
+  .event { font-size: 12.5px; fill: #d7c3a5; }
 
   @media (prefers-reduced-motion: no-preference) {
     :root:not(:target) .signal {
-      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
+      animation: flow 1.65s cubic-bezier(.34,.05,.45,.95) .1s both;
     }
     @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
   }
@@ -33,119 +30,154 @@
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
 
+  <clipPath id="aperture"><rect x="1" y="1" width="858" height="202" rx="13"/></clipPath>
   <radialGradient id="bloom">
-    <stop stop-color="#f1d198" stop-opacity=".16"/>
+    <stop stop-color="#f1d198" stop-opacity=".34"/>
+    <stop offset=".5" stop-color="#f1d198" stop-opacity=".115"/>
     <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="falloff">
-    <stop stop-color="white"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  <radialGradient id="shade">
+    <stop stop-color="#02050c"/><stop offset=".46" stop-color="#02050c" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#02050c" stop-opacity="0"/>
   </radialGradient>
-  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
-  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
-    <path d="M0 0 44 22M0 22 44 0" stroke="#f1d198" stroke-opacity=".15" stroke-width=".75"/>
-    <circle cx="22" cy="11" r="1" fill="#f1d198" fill-opacity=".4"/>
-  </pattern>
+  <radialGradient id="light">
+    <stop stop-color="#fff"/><stop offset=".11" stop-color="#f1d198" stop-opacity=".95"/>
+    <stop offset=".45" stop-color="#f1d198" stop-opacity=".27"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="metal" x2="1" y2="1">
-    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
-    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
+    <stop stop-color="#a3bace"/><stop offset=".27" stop-color="#4c647b"/>
+    <stop offset=".51" stop-color="#283e58"/><stop offset=".88" stop-color="#0f1b2c"/>
+    <stop offset="1" stop-color="#41546b"/>
   </linearGradient>
-  <linearGradient id="rim" x2=".35" y2="1">
-    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="#f1d198"/>
-    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
+  <linearGradient id="rim" x2=".74" y2="1">
+    <stop stop-color="#fff"/><stop offset=".24" stop-color="#f1d198"/>
+    <stop offset=".58" stop-color="#576d87"/><stop offset=".76" stop-color="#ceddec"/>
+    <stop offset="1" stop-color="#f1d198"/>
   </linearGradient>
   <linearGradient id="edge">
-    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
-    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
-    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
+    <stop stop-color="#62788e"/><stop offset=".06" stop-color="#122034"/>
+    <stop offset=".31" stop-color="#283954"/><stop offset=".48" stop-color="#33455d"/>
+    <stop offset=".5" stop-color="#6f879f"/><stop offset=".51" stop-color="#0e1625"/>
+    <stop offset=".94" stop-color="#182638"/><stop offset="1" stop-color="#5b7591"/>
   </linearGradient>
   <linearGradient id="glass" x2=".75" y2="1">
-    <stop stop-color="#f1d198" stop-opacity=".75"/><stop offset=".41" stop-color="#f1d198" stop-opacity=".33"/>
-    <stop offset=".42" stop-color="#f1d198" stop-opacity=".2"/><stop offset="1" stop-color="#f1d198" stop-opacity=".04"/>
+    <stop stop-color="#f7feff" stop-opacity=".86"/>
+    <stop offset=".14" stop-color="#f1d198" stop-opacity=".73"/>
+    <stop offset=".38" stop-color="#f1d198" stop-opacity=".36"/>
+    <stop offset=".39" stop-color="#f1d198" stop-opacity=".21"/>
+    <stop offset=".75" stop-color="#f1d198" stop-opacity=".055"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity=".46"/>
   </linearGradient>
   <linearGradient id="foil" x2="1" y2=".22">
-    <stop stop-color="#f1d198"/><stop offset=".29" stop-color="#fff"/>
-    <stop offset=".54" stop-color="#f1d198"/><stop offset="1" stop-color="#f1d198" stop-opacity=".56"/>
+    <stop stop-color="#f1d198"/><stop offset=".23" stop-color="#fffcf4"/>
+    <stop offset=".47" stop-color="#f1d198"/><stop offset=".78" stop-color="#f1d198" stop-opacity=".54"/>
+    <stop offset=".97" stop-color="#fffbe8"/>
   </linearGradient>
-</defs>
+  <g id="star">
+    <circle r="13" fill="url(#light)"/>
+    <path d="M-8 0Q0 0 0-6Q0 0 8 0Q0 0 0 6Q0 0-8 0" fill="#f7fbff"/>
+    <circle r="1.15" fill="#fff"/>
+  </g>
+
+      <linearGradient id="brass" x2=".96" y2=".13">
+        <stop stop-color="#765034"/><stop offset=".13" stop-color="#daa065"/>
+        <stop offset=".29" stop-color="#fff0b8"/><stop offset=".6" stop-color="#c89656"/>
+        <stop offset=".86" stop-color="#83582d"/><stop offset="1" stop-color="#e2b36b"/>
+      </linearGradient>
+      <clipPath id="credit"><rect width="173" height="102" rx="12"/></clipPath>
+    </defs>
 <desc>Issue corporate credit on Algorand. Claim via x402 and keep the rest in a vault. TYPESCRIPT  /  ALGORAND FusioniX ’26 · Joint Winner</desc>
-<rect x=".5" y=".5" width="859" height="254" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
-<g transform="translate(0 14.5)" aria-hidden="true">
-<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>
-<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>
-<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<path d="M100 114h92l87-44" stroke="#f1d198" stroke-width="7" stroke-opacity=".08"/><path d="M100 114h92l87-44" stroke="#f1d198" stroke-width="1.6"/><path d="M100 114h92l87-44" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
-<path d="M192 114l87 44" stroke="#96c7f1" stroke-width="7" stroke-opacity=".08"/><path d="M192 114l87 44" stroke="#96c7f1" stroke-width="1.6"/><path d="M192 114l87 44" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+<rect x=".5" y=".5" width="859" height="203" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#aperture)" aria-hidden="true">
+<ellipse cx="652" cy="105" rx="265" ry="164" fill="url(#bloom)"/>
+<g transform="translate(426 0)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 0h.3M62 120h.3M130 49h.3M204 197h.3M284 154h.3M370 125h.3M51 110h.3M149 109h.3M253 122h.3M363 149h.3M68 190h.3M190 40h.3M318 109h.3M41 192h.3M181 84h.3M327 195h.3M68 115h.3M226 49h.3M390 202h.3M149 164h.3M325 140h.3M96 130h.3M284 134h.3M67 152h.3M267 184h.3M62 25h.3M274 85h.3M81 159h.3M305 42h.3M124 144h.3M360 55h.3M191 185h.3M28 124h.3M282 77h.3M131 44h.3M397 25h.3M258 20h.3M125 29h.3M409 52h.3M288 89h.3M173 140h.3M64 0h.3M372 79h.3M275 172h.3M184 74h.3M99 195h.3M20 125h.3M358 69h.3M291 27h.3M230 204h.3M175 190h.3M126 190h.3M83 204h.3M46 27h.3M15 69h.3M401 125h.3M382 195h.3M369 74h.3M362 172h.3M361 79h.3M366 0h.3M377 140h.3M394 89h.3M6 52h.3M35 29h.3M70 20h.3M111 25h.3M158 44h.3M211 77h.3M270 124h.3M335 185h.3M406 55h.3M72 144h.3M155 42h.3M244 159h.3M339 85h.3M29 25h.3M136 184h.3M249 152h.3M368 134h.3M82 130h.3M213 140h.3M350 164h.3M82 202h.3M231 49h.3" stroke="#f1d198" opacity=".55" stroke-width="1.15"/>
 
-        <circle cx="192" cy="114" r="4" fill="#182538" stroke="#f1d198" stroke-width="2"/>
-        <g transform="translate(21 84) skewY(-20)">
-          <rect x="6" y="9" width="144" height="92" rx="10" fill="url(#metal)" stroke="#697e91"/>
-          <rect x="3" y="5" width="144" height="92" rx="10" fill="url(#edge)" stroke="#a38d70"/>
-          <rect width="144" height="92" rx="10" fill="#342d27" stroke="url(#rim)" stroke-width="1.4"/>
-          <rect width="144" height="92" rx="10" fill="url(#glass)"/>
-          <rect x="13" y="17" width="26" height="20" rx="4" fill="url(#foil)"/>
-          <path d="M13 27h26M20 17v20m12-20v20" stroke="#9e8156"/>
-          <path d="M48 23q3 4 0 8m4-12q5 8 0 16m4-20q7 12 0 24" stroke="#f1d198" stroke-width="1.5"/>
-          <g fill="none" stroke="#f1d198" stroke-opacity=".44">
-            <path d="M64 0Q125 58 90 92M75 0q57 51 26 92M86 0q53 45 26 92M97 0q49 40 26 92M108 0q44 36 26 92"/>
-          </g>
-          <path d="M15 62h16m8 0h16m8 0h16m-64 14h39" stroke="url(#foil)" stroke-width="3.5"/>
+      <g transform="translate(210 105) rotate(-10)" stroke="#f1d198">
+        <ellipse rx="183" ry="64" stroke-opacity=".31" stroke-width=".8"/>
+        <ellipse rx="190" ry="68" stroke-opacity=".35" stroke-dasharray=".8 5"/>
+        <path d="M-183 0a183 64 0 0 1 183 -64" stroke="url(#rim)" stroke-opacity=".6"/>
+        <circle cx="-183" r="2.3" fill="#f1d198"/>
+        <circle cx="183" r="2" fill="#f1d198"/>
+      </g>
+<path d="M104 108H215C253 108 241 59 310 59" stroke="#f1d198" stroke-width="15" stroke-opacity=".055"/><path d="M104 108H215C253 108 241 59 310 59" stroke="#f1d198" stroke-width="6" stroke-opacity=".18"/><path d="M104 108H215C253 108 241 59 310 59" stroke="#f1d198" stroke-width="2.2"/><path d="M104 108H215C253 108 241 59 310 59" stroke="#f9fdff" stroke-width=".68"/><path d="M104 108H215C253 108 241 59 310 59" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="3" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+<path d="M215 108C253 108 241 148 310 148" stroke="#96c7f1" stroke-width="15" stroke-opacity=".055"/><path d="M215 108C253 108 241 148 310 148" stroke="#96c7f1" stroke-width="6" stroke-opacity=".18"/><path d="M215 108C253 108 241 148 310 148" stroke="#96c7f1" stroke-width="2.2"/><path d="M215 108C253 108 241 148 310 148" stroke="#f9fdff" stroke-width=".68"/><path d="M215 108C253 108 241 148 310 148" class="signal" pathLength="100" stroke="#f7fcff" stroke-width="3" stroke-dasharray="10 120" stroke-dashoffset="15"/>
+<ellipse cx="101" cy="165" rx="96" ry="26" fill="url(#shade)"/>
+
+        <circle cx="215" cy="108" r="5" fill="#292028" stroke="#f1d198" stroke-width="2"/>
+        <g transform="translate(18 77) skewY(-17)">
+          <rect x="10" y="12" width="173" height="102" rx="12" fill="url(#metal)" stroke="#8396ad"/>
+          <rect x="6" y="7" width="173" height="102" rx="12" fill="url(#edge)" stroke="#b79c6d"/>
+          <rect x="2" y="3" width="173" height="102" rx="12" fill="url(#brass)" stroke="#f1d198"/>
+          <rect width="173" height="102" rx="12" fill="#352820" stroke="url(#foil)" stroke-width="2"/>
+          <rect width="173" height="102" rx="12" fill="url(#glass)"/>
+          <g clip-path="url(#credit)" stroke="#f1d198" stroke-width=".82" opacity=".6"><path d="M46 -5q82 61 21 119"/><path d="M52 -5q82 61 21 119"/><path d="M58 -5q82 61 21 119"/><path d="M64 -5q82 61 21 119"/><path d="M70 -5q82 61 21 119"/><path d="M76 -5q82 61 21 119"/><path d="M82 -5q82 61 21 119"/><path d="M88 -5q82 61 21 119"/><path d="M94 -5q82 61 21 119"/><path d="M100 -5q82 61 21 119"/><path d="M106 -5q82 61 21 119"/><path d="M112 -5q82 61 21 119"/><path d="M118 -5q82 61 21 119"/><path d="M124 -5q82 61 21 119"/><path d="M130 -5q82 61 21 119"/><path d="M136 -5q82 61 21 119"/><path d="M142 -5q82 61 21 119"/><path d="M148 -5q82 61 21 119"/><path d="M154 -5q82 61 21 119"/></g>
+          <rect x="16" y="20" width="33" height="25" rx="5" fill="url(#brass)" stroke="#fff4c8"/>
+          <path d="M16 32h33M25 20v25m14-25v25" stroke="#865938" stroke-width="1.6"/>
+          <rect x="24" y="26" width="16" height="13" rx="3" fill="url(#foil)" stroke="#865938"/>
+          <path d="M58 29q3 4 0 8m5-12q5 8 0 16m5-20q7 12 0 24" stroke="#fff1cb" stroke-width="2"/>
+          <path d="M18 68h16m8 0h16m8 0h16m8 0h16M18 84h32m7 0h12" stroke="url(#foil)" stroke-width="4"/>
         </g>
-<text x="95" y="202" class="caption" text-anchor="middle">Treasury</text>
+<use href="#star" transform="translate(129 43) scale(0.96)"/>
+<use href="#star" transform="translate(246 87) scale(0.88)"/>
+<ellipse cx="308" cy="80" rx="76" ry="21" fill="url(#shade)"/>
 
-        <g transform="translate(278 61)">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
-        </g>
-
-        <g transform="translate(278 52)">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
-        </g>
-
-        <g transform="translate(278 43)">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
-        </g>
-
-        <g transform="translate(278 34)">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="#f1d198"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="#f1d198"/>
+        <g transform="translate(309 68)">
+          <path d="M-42 0v10a42 15 0 0 0 84 0V0Z" fill="url(#brass)" stroke="#f1d198"/>
+          <path d="M-40 6a40 15 0 0 0 80 0" stroke="#76502c" stroke-width="6" stroke-dasharray=".75 3"/>
+          <ellipse rx="42" ry="15" fill="#916232" stroke="#ffe6ad" stroke-width="1.6"/>
         </g>
 
-        <ellipse cx="278" cy="34" rx="27" ry="10" fill="url(#glass)" stroke="#f1d198"/>
-        <path d="M267 34l11-6 11 6-11 6Z" fill="url(#foil)"/>
-        <g transform="translate(243 131)">
-          <path d="M0 0l46-23 48 21-46 23Z" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M0 0v58l48 21V21Z" fill="url(#edge)" stroke="#748aa0"/>
-          <g transform="translate(48 21) skewY(-26.565) scale(1.4375 1)">
-            <rect width="32" height="58" fill="url(#metal)" stroke="url(#rim)"/>
-            <rect x="3" y="5" width="26" height="48" rx="2" fill="#172639" stroke="#96c7f1"/>
-            <g transform="translate(16 29) scale(.64 1)" stroke="#f1d198">
-              <circle r="14" fill="url(#metal)"/><circle r="11" fill="#102134"/>
+        <g transform="translate(313 57)">
+          <path d="M-42 0v10a42 15 0 0 0 84 0V0Z" fill="url(#brass)" stroke="#f1d198"/>
+          <path d="M-40 6a40 15 0 0 0 80 0" stroke="#76502c" stroke-width="6" stroke-dasharray=".75 3"/>
+          <ellipse rx="42" ry="15" fill="#916232" stroke="#ffe6ad" stroke-width="1.6"/>
+        </g>
+
+        <g transform="translate(309 46)">
+          <path d="M-42 0v10a42 15 0 0 0 84 0V0Z" fill="url(#brass)" stroke="#f1d198"/>
+          <path d="M-40 6a40 15 0 0 0 80 0" stroke="#76502c" stroke-width="6" stroke-dasharray=".75 3"/>
+          <ellipse rx="42" ry="15" fill="#916232" stroke="#ffe6ad" stroke-width="1.6"/>
+        </g>
+
+        <g transform="translate(313 35)">
+          <path d="M-42 0v10a42 15 0 0 0 84 0V0Z" fill="url(#brass)" stroke="#f1d198"/>
+          <path d="M-40 6a40 15 0 0 0 80 0" stroke="#76502c" stroke-width="6" stroke-dasharray=".75 3"/>
+          <ellipse rx="42" ry="15" fill="#916232" stroke="#ffe6ad" stroke-width="1.6"/>
+        </g>
+
+        <ellipse cx="313" cy="35" rx="35" ry="11.5" fill="url(#glass)" stroke="#f1d198"/>
+        <path d="M296 35l17-7 17 7-17 7Z" fill="url(#foil)" stroke="#ffeab2"/>
+        <g transform="translate(268 124)">
+          <ellipse cx="51" cy="51" rx="82" ry="26" fill="url(#shade)"/>
+          <path d="M0 0l48-23 54 17-48 24Z" fill="url(#metal)" stroke="url(#rim)"/>
+          <path d="M0 0v48l54 18V18Z" fill="url(#edge)" stroke="#92a2b4"/>
+          <g transform="translate(54 18) skewY(-26.565)">
+            <rect width="48" height="48" fill="url(#metal)" stroke="url(#rim)"/>
+            <rect x="4" y="4" width="40" height="40" rx="2" fill="#132135" stroke="#96c7f1"/>
+            <g transform="translate(24 24)" stroke="#f1d198">
+              <circle r="15" fill="url(#metal)"/><circle r="12" fill="#102134"/>
               <path d="M0-12V12M-10-6 10 6m0-12-20 12" stroke-width="2.5"/>
               <circle r="4" fill="url(#foil)"/>
             </g>
           </g>
-          <path d="M8 16l30 13M8 22l30 13M8 28l30 13" stroke="#738da1"/>
+          <path d="M8 13l36 12M8 19l36 12M8 25l36 12" stroke="#91acbf" stroke-width="1.6"/>
         </g>
-<text x="357" y="56" class="caption" text-anchor="middle">x402 claim</text>
-<text x="368" y="146" class="caption" text-anchor="middle">Yield</text>
-<text x="368" y="162" class="caption" text-anchor="middle">vault</text>
+<use href="#star" transform="translate(295 21) scale(1.2)"/>
+<use href="#star" transform="translate(365 121) scale(0.8)"/>
 </g></g>
 <g color="#f1d198">
-<path transform="translate(33 24)" d="M1 3h16v12H1Zm0 4h16M4 11h3" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="38" class="category" text-anchor="start">ON-CHAIN CORPORATE CREDIT</text>
+<path transform="translate(31 19)" d="M1 3h16v12H1Zm0 4h16M4 11h3" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="33" class="category">ON-CHAIN CORPORATE CREDIT</text>
 </g>
-<text x="30" y="91" class="name" text-anchor="start">Credow</text>
-<text x="32" y="126" class="summary" text-anchor="start">Issue corporate credit on Algorand.</text>
-<text x="32" y="151" class="summary" text-anchor="start">Claim via x402 and keep the rest in a vault.</text>
-<path transform="translate(33 181)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="195" class="stack" text-anchor="start">TYPESCRIPT  /  ALGORAND</text>
-<path transform="translate(33 209)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="224" class="award" text-anchor="start">FusioniX ’26 · Joint Winner</text>
+<text x="28" y="82" class="name">Credow</text>
+<text x="31" y="116" class="summary">Issue corporate credit on Algorand.</text>
+<text x="31" y="140" class="summary">Claim via x402 and keep the rest in a vault.</text>
+<path transform="translate(31 162)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="176" class="stack">TYPESCRIPT  /  ALGORAND</text>
+<path d="M204 49v33" stroke="#f1d198" stroke-opacity=".38"/>
+<path transform="translate(220 52)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="245" y="63" class="event">FusioniX ’26</text>
+<text x="245" y="83" class="award">Joint Winner</text>
 </svg>

@@ -16,19 +16,27 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-
+<radialGradient id="backlight" cx="0.8" cy=".68" r=".33">
+  <stop stop-color="#86ddc2" stop-opacity=".15"/><stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
+  <stop stop-color="#86ddc2" stop-opacity=".72"/><stop offset=".53" stop-color="#43596c"/>
+  <stop offset="1" stop-color="#2b3b4b"/>
+</linearGradient>
 <linearGradient id="column" x2="0" y2="1">
-  <stop stop-color="#86ddc2"/><stop offset="1" stop-color="#327568"/>
+  <stop stop-color="#b3ffe5"/><stop offset=".1" stop-color="#86ddc2"/>
+  <stop offset="1" stop-color="#327568"/>
 </linearGradient>
 </defs>
 
 <desc>Contributions: 13,701, Last 12 months. Current streak in days: 261, Best streak · 261 days. Best day: 769, Last 12 months</desc>
 <rect x=".5" y=".5" width="859" height="213" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<rect x="1" y="1" width="858" height="212" rx="13" fill="url(#backlight)"/>
 <g fill="#f3f6fa" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
 <g stroke="#86ddc2" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M32 25v11m1-4c6 0 13 0 13-7"/><circle cx="32" cy="22" r="3"/><circle cx="46" cy="22" r="3"/><circle cx="32" cy="39" r="3"/></g>
 <text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub activity</text>
 <text x="832" y="38" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce" font-size="14">@soumyachk101</text>
-<path d="M28 58.5H832" stroke="#43596c"/>
+<path d="M28 58.5H832" stroke="url(#line)"/>
 <g transform="translate(28 0)">
   <text y="95" font-size="17" fill="#b1bfce">Current streak in days</text>
   <text x="-2" y="148" fill="#86ddc2" font-size="46.0" font-weight="650" letter-spacing="-1.5">261</text>

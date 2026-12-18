@@ -1,4 +1,4 @@
-"""Draw the LeetCode streak on split flaps and GitHub activity as daily columns.
+"""Draw the LeetCode streak on backlit split flaps and GitHub activity as beveled daily columns.
 
 [INPUT]: The two local snapshots supply streaks, solve totals and recent dated contributions.
 [OUTPUT]: render_card writes one 860px SVG. STATIC=1 omits the reflection.
@@ -21,6 +21,10 @@ FLAP = f"""
   <stop stop-color="{P("champagne")}"/><stop offset=".45" stop-color="#815e3e"/>
   <stop offset=".74" stop-color="#e3c08b"/><stop offset="1" stop-color="#694725"/>
 </linearGradient>
+<linearGradient id="glass" x2=".65" y2="1">
+  <stop stop-color="#edf7ff" stop-opacity=".19"/><stop offset=".4" stop-color="#d2deec" stop-opacity=".06"/>
+  <stop offset=".41" stop-color="#939cc5" stop-opacity="0"/>
+</linearGradient>
 <linearGradient id="flap" x2="0" y2="1">
   <stop stop-color="#394350"/><stop offset=".49" stop-color="#1c252f"/>
   <stop offset=".51" stop-color="#313b46"/><stop offset="1" stop-color="#1c232e"/>
@@ -31,7 +35,8 @@ FLAP = f"""
 """
 COLUMN = f"""
 <linearGradient id="column" x2="0" y2="1">
-  <stop stop-color="{P("sage_hi")}"/><stop offset="1" stop-color="#327568"/>
+  <stop stop-color="#b3ffe5"/><stop offset=".1" stop-color="{P("sage_hi")}"/>
+  <stop offset="1" stop-color="#327568"/>
 </linearGradient>
 """
 MOTION = """
@@ -67,6 +72,7 @@ def _split_flaps(value: str, label: str) -> str:
   <rect width="{width:g}" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
   <path d="M9 1H{width-9:g}" stroke="#a4b3c2" opacity=".45"/>
   <text x="{width/2:g}" y="69" font-size="{size:g}" fill="url(#numeral)">{escape(digit)}</text>
+  <rect x="1" y="1" width="{width-2:g}" height="86" rx="8" fill="url(#glass)"/>
   <path d="M0 44h{width:g}" stroke="#050b0e" stroke-width="2.2"/>
   <path d="M0 46h{width:g}" stroke="#ffffff" stroke-opacity=".12"/>
   <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
@@ -139,15 +145,23 @@ def render_card(
         '<path d="M32 25v11m1-4c6 0 13 0 13-7"/><circle cx="32" cy="22" r="3"/>'
         '<circle cx="46" cy="22" r="3"/><circle cx="32" cy="39" r="3"/>'
     )
+    light = f"""<radialGradient id="backlight" cx="{.18 if calendar else .8}" cy=".68" r=".33">
+  <stop stop-color="{accent}" stop-opacity=".15"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
+  <stop stop-color="{accent}" stop-opacity=".72"/><stop offset=".53" stop-color="{P('rule_hi')}"/>
+  <stop offset="1" stop-color="{P('rule')}"/>
+</linearGradient>"""
     parts = [
-        open_svg(W, H, title, extra_css="" if static else MOTION, extra_defs=FLAP if calendar else COLUMN),
+        open_svg(W, H, title, extra_css="" if static else MOTION, extra_defs=light + (FLAP if calendar else COLUMN)),
         f'<desc>{escape(summary)}</desc>',
         chassis_rect(W, H, rx=14),
+        '<rect x="1" y="1" width="858" height="212" rx="13" fill="url(#backlight)"/>',
         f'<g fill="{P("ink")}" font-family="{SANS}">',
         f'<g stroke="{accent}" stroke-linecap="round" fill="none" stroke-width="2.2">{icon}</g>',
         f'<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">{escape(hdr_left)}</text>',
         f'<text x="832" y="38" text-anchor="end" font-family="{MONO}" fill="{P("muted")}" font-size="14">{escape(hdr_right)}</text>',
-        f'<path d="M28 58.5H832" stroke="{P("rule_hi")}"/>',
+        '<path d="M28 58.5H832" stroke="url(#line)"/>',
     ]
     if calendar:
         parts.extend([

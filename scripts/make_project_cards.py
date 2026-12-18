@@ -1,8 +1,8 @@
-"""Illustrate each selected system as a cutaway of its architecture.
+"""Illustrate the selected systems as five compact optical cutaways.
 
-[INPUT]: Project copy and vector paths use the frame, type and colors from theme.py.
-[OUTPUT]: main writes five 860px system plates and three 36px dock links in assets/.
-[POS]: The profile refresh builds self-contained images for README. STATIC=1 omits the signal pass.
+[INPUT]: Project facts and vector geometry use the typography, frame and metals from theme.py.
+[OUTPUT]: main writes five 860 x 204 system plates and three 36px dock links in assets/.
+[POS]: README stacks the plates. Static viewers see the complete paths. STATIC=1 omits moving reflections.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
@@ -15,32 +15,29 @@ from theme import FRAME_PAINT, MONO, SANS, P, chassis_rect, close_svg, open_svg
 
 MINT, BLUE, GOLD = P("sage_hi"), P("steel_hi"), P("champagne")
 INK, MUTED, ROSE = P("ink"), P("muted"), P("garnet_hi")
-HEIGHT = 226
-CODE = "M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17"
+VIOLET = "#c1aaff"
+HEIGHT = 204
 BRANCH = "M2 9h14M5 9q3 0 4-4t4-3h3M5 9q3 0 4 4t4 3h3"
 SHIELD = "M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5"
 TROPHY = "M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8"
 
 STYLES = f"""
   text {{ font-family: {SANS}; fill: {INK}; }}
-  .name {{ font-size: 46px; font-weight: 720; letter-spacing: -1.8px; }}
-  .summary {{ font-size: 19px; fill: #d3dee9; }}
-  .category, .stack, .caption {{
-    font-family: {MONO}; font-size: 14px; font-weight: 550; fill: {MUTED};
+  .name {{ font-size: 46px; font-weight: 710; letter-spacing: -1.65px; }}
+  .summary {{ font-size: 19px; fill: #d9e4ee; }}
+  .category, .stack, .event {{
+    font-family: {MONO}; font-size: 13.5px; font-weight: 550; fill: {MUTED};
   }}
-  .category {{ font-weight: 650; letter-spacing: 1.35px; fill: currentColor; }}
-  .stack {{ letter-spacing: .7px; }}
-  .caption {{
-    font-size: 12.5px; letter-spacing: .25px; fill: #c8d9e8;
-    paint-order: stroke; stroke: {P("chassis")}; stroke-width: 3;
-  }}
+  .category {{ font-weight: 650; letter-spacing: 1.3px; fill: currentColor; }}
+  .stack {{ letter-spacing: .5px; }}
   .award {{ font-size: 15px; font-weight: 620; fill: {GOLD}; }}
+  .event {{ font-size: 12.5px; fill: #d7c3a5; }}
 """
 
 SIGNAL_PASS = """
   @media (prefers-reduced-motion: no-preference) {
     :root:not(:target) .signal {
-      animation: flow 1.6s cubic-bezier(.34,.05,.45,.95) .1s both;
+      animation: flow 1.65s cubic-bezier(.34,.05,.45,.95) .1s both;
     }
     @keyframes flow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: -103; } }
   }
@@ -59,42 +56,57 @@ class Project:
 
 
 def materials(accent):
-    """The glass, milled edges and circuit grid share the system's accent."""
+    """Define surface reflections and light sources shared by the five illustrations."""
     return f"""
+  <clipPath id="aperture"><rect x="1" y="1" width="858" height="{HEIGHT-2}" rx="13"/></clipPath>
   <radialGradient id="bloom">
-    <stop stop-color="{accent}" stop-opacity=".16"/>
+    <stop stop-color="{accent}" stop-opacity=".34"/>
+    <stop offset=".5" stop-color="{accent}" stop-opacity=".115"/>
     <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="falloff">
-    <stop stop-color="white"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  <radialGradient id="shade">
+    <stop stop-color="#02050c"/><stop offset=".46" stop-color="#02050c" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#02050c" stop-opacity="0"/>
   </radialGradient>
-  <mask id="fade"><rect x="397" y="2" width="460" height="222" fill="url(#falloff)"/></mask>
-  <pattern id="mesh" width="44" height="22" patternUnits="userSpaceOnUse">
-    <path d="M0 0 44 22M0 22 44 0" stroke="{accent}" stroke-opacity=".15" stroke-width=".75"/>
-    <circle cx="22" cy="11" r="1" fill="{accent}" fill-opacity=".4"/>
-  </pattern>
+  <radialGradient id="light">
+    <stop stop-color="#fff"/><stop offset=".11" stop-color="{accent}" stop-opacity=".95"/>
+    <stop offset=".45" stop-color="{accent}" stop-opacity=".27"/>
+    <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="metal" x2="1" y2="1">
-    <stop stop-color="#526981"/><stop offset=".43" stop-color="#27374d"/>
-    <stop offset=".5" stop-color="#213044"/><stop offset="1" stop-color="#0a1424"/>
+    <stop stop-color="#a3bace"/><stop offset=".27" stop-color="#4c647b"/>
+    <stop offset=".51" stop-color="#283e58"/><stop offset=".88" stop-color="#0f1b2c"/>
+    <stop offset="1" stop-color="#41546b"/>
   </linearGradient>
-  <linearGradient id="rim" x2=".35" y2="1">
-    <stop stop-color="#f5faff"/><stop offset=".28" stop-color="{accent}"/>
-    <stop offset=".64" stop-color="#546b82"/><stop offset="1" stop-color="#adbdca"/>
+  <linearGradient id="rim" x2=".74" y2="1">
+    <stop stop-color="#fff"/><stop offset=".24" stop-color="{accent}"/>
+    <stop offset=".58" stop-color="#576d87"/><stop offset=".76" stop-color="#ceddec"/>
+    <stop offset="1" stop-color="{accent}"/>
   </linearGradient>
   <linearGradient id="edge">
-    <stop stop-color="#40566c"/><stop offset=".08" stop-color="#1d2c40"/>
-    <stop offset=".49" stop-color="#314456"/><stop offset=".5" stop-color="#122031"/>
-    <stop offset=".91" stop-color="#101b29"/><stop offset="1" stop-color="#35495c"/>
+    <stop stop-color="#62788e"/><stop offset=".06" stop-color="#122034"/>
+    <stop offset=".31" stop-color="#283954"/><stop offset=".48" stop-color="#33455d"/>
+    <stop offset=".5" stop-color="#6f879f"/><stop offset=".51" stop-color="#0e1625"/>
+    <stop offset=".94" stop-color="#182638"/><stop offset="1" stop-color="#5b7591"/>
   </linearGradient>
   <linearGradient id="glass" x2=".75" y2="1">
-    <stop stop-color="{accent}" stop-opacity=".75"/><stop offset=".41" stop-color="{accent}" stop-opacity=".33"/>
-    <stop offset=".42" stop-color="{accent}" stop-opacity=".2"/><stop offset="1" stop-color="{accent}" stop-opacity=".04"/>
+    <stop stop-color="#f7feff" stop-opacity=".86"/>
+    <stop offset=".14" stop-color="{accent}" stop-opacity=".73"/>
+    <stop offset=".38" stop-color="{accent}" stop-opacity=".36"/>
+    <stop offset=".39" stop-color="{accent}" stop-opacity=".21"/>
+    <stop offset=".75" stop-color="{accent}" stop-opacity=".055"/>
+    <stop offset="1" stop-color="{accent}" stop-opacity=".46"/>
   </linearGradient>
   <linearGradient id="foil" x2="1" y2=".22">
-    <stop stop-color="{accent}"/><stop offset=".29" stop-color="#fff"/>
-    <stop offset=".54" stop-color="{accent}"/><stop offset="1" stop-color="{accent}" stop-opacity=".56"/>
+    <stop stop-color="{accent}"/><stop offset=".23" stop-color="#fffcf4"/>
+    <stop offset=".47" stop-color="{accent}"/><stop offset=".78" stop-color="{accent}" stop-opacity=".54"/>
+    <stop offset=".97" stop-color="#fffbe8"/>
   </linearGradient>
+  <g id="star">
+    <circle r="13" fill="url(#light)"/>
+    <path d="M-8 0Q0 0 0-6Q0 0 8 0Q0 0 0 6Q0 0-8 0" fill="#f7fbff"/>
+    <circle r="1.15" fill="#fff"/>
+  </g>
 """
 
 
@@ -103,63 +115,98 @@ def glyph(x, y, d, color):
             'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def text(x, y, style, value, anchor="start"):
-    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(value)}</text>'
+def text(x, y, style, value):
+    return f'<text x="{x}" y="{y}" class="{style}">{escape(value)}</text>'
 
 
-def label(x, y, value):
-    return text(x, y, "caption", value, "middle")
+def sparkle(x, y, size=1):
+    return f'<use href="#star" transform="translate({x} {y}) scale({size})"/>'
+
+
+def light(x, y, rx, ry, strength=1):
+    return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="url(#light)" opacity="{strength}"/>'
+
+
+def shade(x, y, rx, ry):
+    return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="url(#shade)"/>'
+
+
+def orbit(cx, cy, rx, ry, tilt, color):
+    """One reflected rim and a graduated set of orbiting points on the same ellipse."""
+    return f"""
+      <g transform="translate({cx} {cy}) rotate({tilt})" stroke="{color}">
+        <ellipse rx="{rx}" ry="{ry}" stroke-opacity=".31" stroke-width=".8"/>
+        <ellipse rx="{rx+7}" ry="{ry+4}" stroke-opacity=".35" stroke-dasharray=".8 5"/>
+        <path d="M{-rx} 0a{rx} {ry} 0 0 1 {rx} {-ry}" stroke="url(#rim)" stroke-opacity=".6"/>
+        <circle cx="{-rx}" r="2.3" fill="{color}"/>
+        <circle cx="{rx}" r="2" fill="{color}"/>
+      </g>"""
 
 
 def trace(d, color):
-    """Keep the complete route visible if the image viewer ignores CSS or animation."""
+    """Keep the complete route visible if the viewer ignores CSS or animation."""
     signal = ""
     if os.environ.get("STATIC") != "1":
         signal = (f'<path d="{d}" class="signal" pathLength="100" stroke="#f7fcff" '
-                  'stroke-width="2.5" stroke-dasharray="10 120" stroke-dashoffset="15"/>')
-    return (f'<path d="{d}" stroke="{color}" stroke-width="7" stroke-opacity=".08"/>'
-            f'<path d="{d}" stroke="{color}" stroke-width="1.6"/>{signal}')
+                  'stroke-width="3" stroke-dasharray="10 120" stroke-dashoffset="15"/>')
+    return (f'<path d="{d}" stroke="{color}" stroke-width="15" stroke-opacity=".055"/>'
+            f'<path d="{d}" stroke="{color}" stroke-width="6" stroke-opacity=".18"/>'
+            f'<path d="{d}" stroke="{color}" stroke-width="2.2"/>'
+            f'<path d="{d}" stroke="#f9fdff" stroke-width=".68"/>{signal}')
 
 
 def base(x, y, scale=1):
-    """Isometric socket with a front bevel and recessed top."""
+    """Isometric socket with a recessed aperture and a ribbed reflector."""
     return f"""
     <g transform="translate({x} {y}) scale({scale})">
-      <path d="M-70 0v10L0 45l70-35V0" fill="url(#edge)" stroke="#526c82"/>
+      {shade(0,24,100,34)}
+      <path d="M-70 0v12L0 47l70-35V0" fill="url(#edge)" stroke="#526c82"/>
+      <path d="M-65 9 0 41.5 65 9" stroke="#91acd1" stroke-linecap="butt" stroke-width="5" stroke-dasharray="1.3 3.3"/>
       <path d="M-70 0 0-35 70 0 0 35Z" fill="url(#metal)" stroke="url(#rim)"/>
-      <path d="M-57 0 0-28.5 57 0 0 28.5Z" fill="#0f1e2e" stroke="#4f697f"/>
-      <path d="M-60 9-7 35.5M7 35.5 60 9" stroke="#879aac" stroke-opacity=".47"/>
+      <path d="M-57 0 0-28.5 57 0 0 28.5Z" fill="#08131e" stroke="#a5bdcf"/>
+      <path d="M-61 9-7 36M7 36 61 9" stroke="#a0bed5" stroke-opacity=".48"/>
     </g>"""
 
 
-def dossier(out_dir, project, diagram):
-    height = HEIGHT + (29 if project.honor else 0)
+def dossier(out_dir, project, diagram, defs=""):
     title = f"{project.name}: {project.category}"
     description = " ".join((*project.copy, project.stack, project.honor)).strip()
     css = STYLES if os.environ.get("STATIC") == "1" else STYLES + SIGNAL_PASS
-    svg = open_svg(860, height, title, css, materials(project.accent))
+    svg = open_svg(860, HEIGHT, title, css, materials(project.accent) + defs)
+    # A sparse deterministic field carries the illuminated routes past each model.
+    stars = []
+    for i in range(85):
+        x, y = (59*i + 3*i*i) % 411, (113*i + 7*i*i) % 205
+        stars.append(f'M{x} {y}h.3')
     parts = [
         svg,
         f"<desc>{escape(description)}</desc>",
-        chassis_rect(860, height, rx=14),
-        f'<g transform="translate(0 {(height-HEIGHT)/2})" aria-hidden="true">',
-        '<ellipse cx="627" cy="113" rx="230" ry="111" fill="url(#bloom)"/>',
-        '<rect x="397" y="2" width="460" height="222" fill="url(#mesh)" mask="url(#fade)"/>',
-        '<g transform="translate(430)" fill="none" stroke-linejoin="round" stroke-linecap="round">',
+        chassis_rect(860, HEIGHT, rx=14),
+        '<g clip-path="url(#aperture)" aria-hidden="true">',
+        '<ellipse cx="652" cy="105" rx="265" ry="164" fill="url(#bloom)"/>',
+        '<g transform="translate(426 0)" fill="none" stroke-linejoin="round" stroke-linecap="round">',
+        f'<path d="{"".join(stars)}" stroke="{project.accent}" opacity=".55" stroke-width="1.15"/>',
         *diagram,
         '</g></g>',
         f'<g color="{project.accent}">',
-        glyph(33, 24, project.glyph, project.accent),
-        text(62, 38, "category", project.category.upper()),
+        glyph(31, 19, project.glyph, project.accent),
+        text(58, 33, "category", project.category.upper()),
         '</g>',
-        text(30, 91, "name", project.name),
-        text(32, 126, "summary", project.copy[0]),
-        text(32, 151, "summary", project.copy[1]),
-        glyph(33, 181, CODE, MUTED),
-        text(62, 195, "stack", project.stack),
+        text(28, 82, "name", project.name),
+        text(31, 116, "summary", project.copy[0]),
+        text(31, 140, "summary", project.copy[1]),
+        glyph(31, 162, "M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17", project.accent),
+        text(58, 176, "stack", project.stack),
     ]
     if project.honor:
-        parts.extend([glyph(33, 209, TROPHY, GOLD), text(62, 224, "award", project.honor)])
+        event, distinction = project.honor.split(" · ")
+        x = 220 if project.name == "Credow" else 267
+        parts.extend([
+            f'<path d="M{x-16} 49v33" stroke="{GOLD}" stroke-opacity=".38"/>',
+            glyph(x, 52, TROPHY, GOLD),
+            text(x+25, 63, "event", event),
+            text(x+25, 83, "award", distinction),
+        ])
     output = "\n".join(part.rstrip() for part in parts + [close_svg()]) + "\n"
     (out_dir / f"card-{project.name.lower()}.svg").write_text(output, encoding="utf-8")
 
@@ -167,42 +214,56 @@ def dossier(out_dir, project, diagram):
 def make_ensembyte(out_dir):
     project = Project("Ensembyte", "Agent orchestration", BRANCH,
                       ("Run coding agents in parallel.",
-                       "Hydra isolates each agent in a Git worktree."),
+                       "Hydra gives each agent its own Git worktree."),
                       "SWIFT  /  RUST", MINT)
     diagram = [
-        '<path d="M12 72 89 110 12 148M37 59l77 39M37 161l77-39" stroke="#577e86" opacity=".65"/>',
-        trace("M99 111 197 62h46l44-22", MINT),
-        trace("M99 111H321", BLUE),
-        trace("M99 111 197 160h46l44 22", MINT),
-        f'<path d="M176 106v10m6-10v10m6-10v10M208 57v10m0 88v10" stroke="{MINT}" opacity=".6"/>',
-        base(99, 117, 1.1),
-        base(99, 104, .94),
-        f"""
-        <path d="M45 86v15l54 27 54-27V86Z" fill="url(#edge)" stroke="{MINT}"/>
-        <path d="M45 86 99 59 153 86 99 113Z" fill="#142c36" stroke="{MINT}"/>
-        <path d="M45 86 99 59 153 86 99 113Z" fill="url(#glass)"/>
-        <path d="M54 86 99 63.5 144 86 99 108.5Z" stroke="url(#rim)" stroke-opacity=".56"/>
-        <path d="M78 86h43M92 86l14-9h8m-22 9 14 9h8" stroke="#d6fff5" stroke-width="2.5"/>
-        <path d="M51 96l43 21.5m10 0L147 96" stroke="{MINT}" stroke-dasharray="2 3"/>
-        """,
-        label(99, 190, "Hydra"),
+        orbit(209, 103, 185, 57, -16, MINT),
+        '<path d="M4 47Q28 84 100 98M6 152Q38 114 102 98M8 109Q23 106 83 98" stroke="#7fddc4" opacity=".34"/>',
+        '<path d="M4 47h.1M6 152h.1M8 109h.1" stroke="#7fddc4" stroke-width="3" opacity=".6"/>',
     ]
-    for x, y, color in [(287, 40, MINT), (321, 111, BLUE), (287, 182, MINT)]:
+    for x, y, tint in [(301, 42, MINT), (351, 102, BLUE), (301, 161, MINT)]:
+        route = f"M98 109 C181 109 204 {y} {x} {y}"
         diagram.extend([
-            base(x, y, .62),
+            trace(route, tint),
+            f'<path d="{route}" transform="translate(0 7)" stroke="{tint}" opacity=".5"/>',
+            f'<path d="{route}" transform="translate(0 -6)" stroke="{tint}" opacity=".52" stroke-dasharray="1 5"/>',
+            base(x, y, .69),
             f"""
-            <g transform="translate({x} {y-8})">
-              <path d="M-37 0v6L0 25 37 6V0Z" fill="url(#edge)" stroke="{color}" stroke-opacity=".65"/>
-              <path d="M-37 0 0-19 37 0 0 19Z" fill="#173143" stroke="{color}" stroke-width="1.35"/>
-              <path d="M-37 0 0-19 37 0 0 19Z" fill="{color}" fill-opacity=".17"/>
-              <g transform="matrix(1 .5 -1 .5 0 0)" stroke="{color}" stroke-width="2">
-                <path d="M-6-4V4m0 0q0-5 6-5t6-4"/>
-                <circle cx="-6" cy="-7" r="2.5"/><circle cx="-6" cy="7" r="2.5"/>
-                <circle cx="6" cy="-7" r="2.5"/>
+            <g transform="translate({x} {y-9})">
+              <path d="M-40 0v10L0 30 40 10V0Z" fill="url(#edge)" stroke="{tint}"/>
+              <path d="M-40 0 0-20 40 0 0 20Z" fill="#103042" stroke="{tint}" stroke-width="1.5"/>
+              <path d="M-40 0 0-20 40 0 0 20Z" fill="{tint}" opacity=".24"/>
+              <path d="M-40 0 0-20 40 0 0 20Z" fill="url(#glass)"/>
+              <g transform="matrix(1 .5 -1 .5 0 0)" stroke="#e8fff9" stroke-width="2.2">
+                <path d="M-7-5V5m0 0q0-6 7-6t7-4"/>
+                <g fill="#204258">
+                  <circle cx="-7" cy="-8" r="3"/><circle cx="-7" cy="8" r="3"/>
+                  <circle cx="7" cy="-8" r="3"/>
+                </g>
               </g>
+              <path d="M-36 9 0 27 36 9" stroke="{tint}" stroke-dasharray="1 3"/>
             </g>""",
         ])
-    diagram.append(label(225, 136, "Worktrees"))
+    diagram.extend([
+        base(108, 122, 1.24),
+        base(108, 104, 1.11),
+        light(108, 123, 116, 47, .8),
+        f"""
+        <g transform="translate(108 79)">
+          <path d="M-67 0V18L0 51.5 67 18V0Z" fill="url(#edge)" stroke="{MINT}"/>
+          <path d="M-67 0V18L0 51.5 67 18V0Z" fill="url(#glass)"/>
+          <path d="M-64 11 0 43 64 11" stroke="{MINT}" stroke-width="4" stroke-dasharray="1 4"/>
+          <path d="M-67 0 0-33.5 67 0 0 33.5Z" fill="#0f453f" stroke="#cafff3" stroke-width="1.7"/>
+          <path d="M-67 0 0-33.5 67 0 0 33.5Z" fill="url(#glass)"/>
+          <path d="M-57 0 0-28.5 57 0 0 28.5Z" stroke="#bdffe7" stroke-opacity=".7"/>
+          <path d="M-27 0h52M-9 0 6-12h10M-9 0 6 12h10" stroke="#d1ffea" stroke-width="3.5"/>
+          <g fill="#effff8">
+            <circle cx="-27" r="3.5"/><circle cx="25" r="3.5"/>
+            <circle cx="16" cy="-12" r="3.5"/><circle cx="16" cy="12" r="3.5"/>
+          </g>
+        </g>""",
+        sparkle(67, 58), sparkle(251, 45, .88), sparkle(222, 104, 1.15), sparkle(266, 162, .7),
+    ])
     dossier(out_dir, project, diagram)
 
 
@@ -211,46 +272,66 @@ def make_veylqorix(out_dir):
                       ("Unify scanner findings in a single schema.",
                        "A Rust engine applies deterministic rules."),
                       "TYPESCRIPT  /  RUST", BLUE)
-    diagram = []
-    for y, color in [(57, BLUE), (110, MINT), (163, GOLD)]:
-        diagram.append(trace(f"M46 {y}h35L134 110", color))
+    glass = """
+      <linearGradient id="sapphire" x2=".95" y2=".4">
+        <stop stop-color="#c9e6ff"/><stop offset=".12" stop-color="#457eae"/>
+        <stop offset=".5" stop-color="#25568a"/><stop offset=".51" stop-color="#183760"/>
+        <stop offset=".88" stop-color="#0b254b"/><stop offset="1" stop-color="#5887ab"/>
+      </linearGradient>
+      <path id="shield" d="M0-59Q23-44 50-40V-4Q50 39 0 64Q-50 39-50-4V-40Q-23-44 0-59Z"/>
+    """
+    diagram = [
+        orbit(214, 104, 183, 47, 17, BLUE),
+        light(205, 86, 142, 107, .8),
+        shade(204, 164, 125, 39),
+        '<ellipse cx="204" cy="156" rx="83" ry="23" fill="url(#edge)" stroke="#66809e"/>',
+        '<ellipse cx="204" cy="150" rx="83" ry="23" fill="url(#metal)" stroke="url(#rim)"/>',
+        '<ellipse cx="204" cy="150" rx="75" ry="19" fill="#071727" stroke="#92d2f6" stroke-width="2"/>',
+        light(204, 151, 96, 27),
+        trace("M245 98C306 98 291 59 357 59", MINT),
+        trace("M245 98C306 98 291 137 357 137", ROSE),
+    ]
+    for y, tint in [(44, BLUE), (99, MINT), (154, GOLD)]:
+        diagram.append(trace(f"M47 {y}C109 {y} 100 99 166 99", tint))
         diagram.append(f"""
-        <g transform="translate(46 {y})">
-          <path d="M-23-1v7L0 18 23 6V-1Z" fill="url(#edge)" stroke="#587796"/>
-          <path d="M-23-1 0-13 23-1 0 11Z" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M-12-1 0-7 12-1 0 5Z" fill="{color}" stroke="#d6e7f4"/>
+        <g transform="translate(54 {y})">
+          {shade(0,12,41,14)}
+          <path d="M-27-5v9L0 19 27 4V-5Z" fill="url(#edge)" stroke="#7999b4"/>
+          <path d="M-27-5 0-19 27-5 0 9Z" fill="url(#metal)" stroke="url(#rim)"/>
+          <path d="M-18-5 0-14 18-5 0 4Z" fill="#082336" stroke="{tint}"/>
+          <path d="M-11-5 0-10 11-5 0 0Z" fill="{tint}" stroke="#e0ffff"/>
         </g>""")
-    diagram.extend([
-        label(50, 201, "Scanners"),
-        trace("M134 110H292", MINT),
-        base(209, 144, 1.15),
-        '<ellipse cx="209" cy="144" rx="46" ry="22" stroke="#9fcee9" stroke-dasharray="3 4"/>',
-    ])
-    for i in range(3):
+    for i in range(2):
         diagram.append(f"""
-        <g transform="translate({167 + 33 * i} {35 + 13 * i}) skewY(-25)">
-          <rect x="-24" width="48" height="104" rx="5" fill="url(#glass)" stroke="url(#rim)"/>
-          <rect x="-20" y="4" width="40" height="96" rx="3" stroke="#d8eeff" stroke-opacity=".4"/>
-          <path d="M-14 14H4m-18 6h9M8 90h7m-7 4h7" stroke="#daefff" stroke-width="1.5"/>
+        <g transform="translate({164 + i*27} {78 + i*5}) skewY(-19)">
+          <use href="#shield" fill="#1b3650" fill-opacity=".65" stroke="#638bb1"/>
+          <use href="#shield" fill="url(#glass)" stroke="url(#rim)"/>
+          <use href="#shield" transform="scale(.91)" stroke="#d9f0ff" opacity=".48" stroke-dasharray="2 3"/>
         </g>""")
     diagram.extend([
         f"""
-        <g transform="translate(237 108) skewY(-25)">
-          <path d="M0-31 26-20v16Q26 20 0 34-26 20-26-4v-16Z" fill="#112c45" stroke="url(#rim)" stroke-width="2"/>
-          <path d="M0-26 21-17v13Q21 17 0 29-21 17-21-4v-13Z" fill="url(#glass)" stroke="{BLUE}"/>
-          <path d="M-11-1-3 7 11-9" stroke="#f4fbff" stroke-width="3.5"/>
+        <g transform="translate(222 92) skewY(-13)">
+          <use href="#shield" transform="translate(-7)" fill="url(#edge)" stroke="url(#rim)"/>
+          <use href="#shield" fill="url(#metal)" stroke="url(#rim)" stroke-width="3"/>
+          <use href="#shield" transform="scale(.9)" fill="url(#sapphire)" stroke="#accdea"/>
+          <use href="#shield" transform="scale(.83)" fill="url(#glass)" stroke="#89ceff"/>
+          <path d="M-23-2-6 15 23-18" stroke="#102745" stroke-width="10"/>
+          <path d="M-23-5-6 12 23-21" stroke="#f2fbff" stroke-width="8"/>
         </g>
-        <path d="M292 110l39-27h20M292 110l39 27h20" stroke="{BLUE}" stroke-width="1.6"/>
-        <circle cx="351" cy="83" r="11" fill="#173a3a" stroke="{MINT}"/>
-        <path d="M346 82l4 4 6-7" stroke="{MINT}" stroke-width="2"/>
-        <circle cx="351" cy="137" r="11" fill="#37222e" stroke="{ROSE}"/>
-        <path d="M347 133l8 8m0-8-8 8" stroke="{ROSE}" stroke-width="2"/>
+        <g transform="translate(357 59)" stroke="{MINT}">
+          <circle r="19" cy="3" fill="#0a1927"/><circle r="19" fill="#0e3a36" stroke-width="2"/>
+          <circle r="16" fill="url(#glass)" opacity=".56"/>
+          <path d="M-9 0-3 6 9-7" stroke-width="3.5"/>
+        </g>
+        <g transform="translate(357 137)" stroke="{ROSE}">
+          <circle r="19" cy="3" fill="#0a1927"/><circle r="19" fill="#4c242d" stroke-width="2"/>
+          <circle r="16" fill="url(#glass)" opacity=".36"/>
+          <path d="M-7-7 7 7m-14 0 14-14" stroke-width="3.5"/>
+        </g>
         """,
-        label(210, 213, "Rust gate"),
-        label(351, 58, "Pass"),
-        label(351, 172, "Block"),
+        sparkle(231, 36, 1.5), sparkle(300, 119, .82), sparkle(119, 128, .75),
     ])
-    dossier(out_dir, project, diagram)
+    dossier(out_dir, project, diagram, glass)
 
 
 def make_vercode(out_dir):
@@ -258,38 +339,55 @@ def make_vercode(out_dir):
     project = Project("VERCODE", "Pull request review", review,
                       ("Run static checks, then route diffs to an LLM.",
                        "Post findings as inline PR comments."),
-                      "TYPESCRIPT  /  MONOREPO", MINT)
+                      "TYPESCRIPT  /  MONOREPO", VIOLET)
     diagram = [
-        trace("M99 96l82 41h51l79-39", MINT),
+        orbit(211, 97, 188, 42, -17, VIOLET),
+        '<ellipse cx="205" cy="102" rx="84" ry="78" fill="url(#bloom)"/>',
+        trace("M80 107C175 107 162 81 210 81S263 97 346 97", VIOLET),
+        trace("M80 131C175 131 162 91 210 91S263 115 346 115", BLUE),
+        shade(83, 170, 80, 27),
         f"""
-        <g transform="translate(21 63) skewY(-15)">
-          <rect y="8" width="116" height="106" rx="8" fill="url(#edge)" stroke="#4c6175"/>
-          <rect y="4" width="116" height="106" rx="8" fill="url(#edge)" stroke="#637b92"/>
-          <rect width="116" height="106" rx="8" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M13 16h13m7 0h22M13 27h31m7 0h27M13 88h18m7 0h46" stroke="#849eb8" stroke-width="3"/>
-          <rect x="7" y="37" width="102" height="18" rx="2" fill="#462e3a" stroke="{ROSE}" stroke-opacity=".52"/>
-          <rect x="7" y="60" width="102" height="18" rx="2" fill="#133e3b" stroke="{MINT}" stroke-opacity=".58"/>
-          <path d="M14 46h6m10 0h16m7 0h18" stroke="{ROSE}" stroke-width="2.4"/>
-          <path d="M14 69h6m-3-3v6m10-3h26m7 0h21m7 0h9" stroke="{MINT}" stroke-width="2.4"/>
+        <g transform="translate(19 59) skewY(-15)">
+          <rect y="10" width="122" height="114" rx="8" fill="url(#edge)" stroke="#546181"/>
+          <rect y="5" width="122" height="114" rx="8" fill="url(#edge)" stroke="url(#rim)"/>
+          <rect width="122" height="114" rx="8" fill="#13192f" stroke="url(#rim)" stroke-width="2"/>
+          <rect width="122" height="114" rx="8" fill="url(#glass)" opacity=".7"/>
+          <path d="M14 18h12m7 0h34M14 28h27m7 0h7m7 0h26M14 96h33m8 0h6m7 0h27" stroke="#c8d1f6" stroke-width="3"/>
+          <rect x="8" y="39" width="106" height="20" rx="3" fill="#542533" stroke="{ROSE}" stroke-opacity=".78"/>
+          <rect x="8" y="65" width="106" height="20" rx="3" fill="#113f3c" stroke="{MINT}" stroke-opacity=".78"/>
+          <path d="M15 49h6m10 0h16m7 0h38" stroke="{ROSE}" stroke-width="2.6"/>
+          <path d="M15 75h6m-3-3v6m12-3h29m7 0h21m7 0h9" stroke="{MINT}" stroke-width="2.6"/>
         </g>
         """,
-        base(206, 139, .66),
+        base(210, 139, .92),
+        light(210, 139, 73, 23),
+        """
+        <g transform="translate(210 81)">
+          <path d="M0-47 37 0 0 47-37 0Z" fill="#75529f" stroke="{VIOLET}" stroke-width="2"/>
+          <path d="M0-47-37 0 0-15Z" fill="#f0e4ff"/>
+          <path d="M0-47 37 0 0-15Z" fill="#8567b8"/>
+          <path d="M0-47 0-15-37 0Z" fill="url(#glass)"/>
+          <path d="M0 47-37 0 0 15Z" fill="#59448b"/>
+          <path d="M0 47 37 0 0 15Z" fill="url(#glass)"/>
+          <path d="M-37 0 0-15 37 0 0 15Z" fill="url(#foil)" stroke="#ece2ff"/>
+          <path d="M-37 0 0 47 37 0 0-47Z" stroke="#fff" stroke-opacity=".6"/>
+        </g>
+        """,
+        sparkle(209, 81, 1.7), sparkle(210, 34), sparkle(136, 78, .6),
+        shade(330, 149, 84, 28),
         f"""
-        <path d="M165 124v9l41 21 41-21v-9" fill="url(#edge)" stroke="{MINT}"/>
-        <path d="M165 124l41-21 41 21-41 21Z" fill="url(#metal)" stroke="{MINT}"/>
-        <path d="M173 124l33-17 33 17-33 17Z" fill="url(#glass)" stroke="{MINT}"/>
-        <path d="M206 112q0 12 22 12-22 0-22 12 0-12-22-12 22 0 22-12Z" fill="url(#foil)"/>
-        <g transform="translate(267 62) skewY(-15)">
-          <path d="M4 12q0-8 8-8h94q8 0 8 8v61q0 8-8 8H45L22 96V81H12q-8 0-8-8Z" fill="url(#edge)" stroke="{MINT}"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="#173343" stroke="url(#rim)"/>
-          <path d="M0 8q0-8 8-8h94q8 0 8 8v61q0 8-8 8H41L18 92V77H8q-8 0-8-8Z" fill="url(#glass)"/>
-          <circle cx="21" cy="22" r="10" fill="#163b3e" stroke="{MINT}"/>
-          <path d="M17 22l3 3 6-7" stroke="{MINT}" stroke-width="2"/>
-          <path d="M39 21h40M15 44h79m-79 12h53" stroke="#d2ede6" stroke-width="3"/>
+        <g transform="translate(272 59) skewY(-14)">
+          <path d="M5 14q0-10 10-10h100q10 0 10 10v69q0 10-10 10H50L25 112V93H15q-10 0-10-10Z"
+                fill="url(#edge)" stroke="url(#rim)"/>
+          <path d="M0 10Q0 0 10 0H110Q120 0 120 10V79Q120 89 110 89H45L20 108V89H10Q0 89 0 79Z"
+                fill="#261941" stroke="url(#rim)" stroke-width="2"/>
+          <path d="M0 10Q0 0 10 0H110Q120 0 120 10V79Q120 89 110 89H45L20 108V89H10Q0 89 0 79Z"
+                fill="url(#glass)"/>
+          <circle cx="26" cy="26" r="12" fill="#25504d" stroke="{MINT}" stroke-width="1.6"/>
+          <path d="M20 26l4 4 8-9" stroke="{MINT}" stroke-width="2.5"/>
+          <path d="M48 26h40M16 53h85m-85 13h57" stroke="#ede9ff" stroke-width="4"/>
         </g>""",
-        label(78, 199, "PR diff"),
-        label(206, 199, "Routed LLM"),
-        label(318, 199, "Inline finding"),
+        sparkle(361, 37, .9),
     ]
     dossier(out_dir, project, diagram)
 
@@ -300,57 +398,67 @@ def make_credow(out_dir):
                       ("Issue corporate credit on Algorand.",
                        "Claim via x402 and keep the rest in a vault."),
                       "TYPESCRIPT  /  ALGORAND", GOLD, "FusioniX ’26 · Joint Winner")
+    brass = """
+      <linearGradient id="brass" x2=".96" y2=".13">
+        <stop stop-color="#765034"/><stop offset=".13" stop-color="#daa065"/>
+        <stop offset=".29" stop-color="#fff0b8"/><stop offset=".6" stop-color="#c89656"/>
+        <stop offset=".86" stop-color="#83582d"/><stop offset="1" stop-color="#e2b36b"/>
+      </linearGradient>
+      <clipPath id="credit"><rect width="173" height="102" rx="12"/></clipPath>
+    """
+    engravings = "".join(f'<path d="M{x} -5q82 61 21 119"/>' for x in range(46, 158, 6))
     diagram = [
-        trace("M100 114h92l87-44", GOLD),
-        trace("M192 114l87 44", BLUE),
+        orbit(210, 105, 183, 64, -10, GOLD),
+        trace("M104 108H215C253 108 241 59 310 59", GOLD),
+        trace("M215 108C253 108 241 148 310 148", BLUE),
+        shade(101, 165, 96, 26),
         f"""
-        <circle cx="192" cy="114" r="4" fill="#182538" stroke="{GOLD}" stroke-width="2"/>
-        <g transform="translate(21 84) skewY(-20)">
-          <rect x="6" y="9" width="144" height="92" rx="10" fill="url(#metal)" stroke="#697e91"/>
-          <rect x="3" y="5" width="144" height="92" rx="10" fill="url(#edge)" stroke="#a38d70"/>
-          <rect width="144" height="92" rx="10" fill="#342d27" stroke="url(#rim)" stroke-width="1.4"/>
-          <rect width="144" height="92" rx="10" fill="url(#glass)"/>
-          <rect x="13" y="17" width="26" height="20" rx="4" fill="url(#foil)"/>
-          <path d="M13 27h26M20 17v20m12-20v20" stroke="#9e8156"/>
-          <path d="M48 23q3 4 0 8m4-12q5 8 0 16m4-20q7 12 0 24" stroke="{GOLD}" stroke-width="1.5"/>
-          <g fill="none" stroke="{GOLD}" stroke-opacity=".44">
-            <path d="M64 0Q125 58 90 92M75 0q57 51 26 92M86 0q53 45 26 92M97 0q49 40 26 92M108 0q44 36 26 92"/>
-          </g>
-          <path d="M15 62h16m8 0h16m8 0h16m-64 14h39" stroke="url(#foil)" stroke-width="3.5"/>
-        </g>
-        """,
-        label(95, 202, "Treasury"),
+        <circle cx="215" cy="108" r="5" fill="#292028" stroke="{GOLD}" stroke-width="2"/>
+        <g transform="translate(18 77) skewY(-17)">
+          <rect x="10" y="12" width="173" height="102" rx="12" fill="url(#metal)" stroke="#8396ad"/>
+          <rect x="6" y="7" width="173" height="102" rx="12" fill="url(#edge)" stroke="#b79c6d"/>
+          <rect x="2" y="3" width="173" height="102" rx="12" fill="url(#brass)" stroke="{GOLD}"/>
+          <rect width="173" height="102" rx="12" fill="#352820" stroke="url(#foil)" stroke-width="2"/>
+          <rect width="173" height="102" rx="12" fill="url(#glass)"/>
+          <g clip-path="url(#credit)" stroke="{GOLD}" stroke-width=".82" opacity=".6">{engravings}</g>
+          <rect x="16" y="20" width="33" height="25" rx="5" fill="url(#brass)" stroke="#fff4c8"/>
+          <path d="M16 32h33M25 20v25m14-25v25" stroke="#865938" stroke-width="1.6"/>
+          <rect x="24" y="26" width="16" height="13" rx="3" fill="url(#foil)" stroke="#865938"/>
+          <path d="M58 29q3 4 0 8m5-12q5 8 0 16m5-20q7 12 0 24" stroke="#fff1cb" stroke-width="2"/>
+          <path d="M18 68h16m8 0h16m8 0h16m8 0h16M18 84h32m7 0h12" stroke="url(#foil)" stroke-width="4"/>
+        </g>""",
+        sparkle(129, 43, .96), sparkle(246, 87, .88),
+        shade(308, 80, 76, 21),
     ]
     for i in range(4):
         diagram.append(f"""
-        <g transform="translate(278 {61-9*i})">
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="#735636" stroke="{GOLD}"/>
-          <path d="M-32 0v9a32 13 0 0 0 64 0V0Z" fill="url(#foil)" fill-opacity=".5"/>
-          <ellipse rx="32" ry="13" fill="#70573a" stroke="{GOLD}"/>
+        <g transform="translate({309+i%2*4} {68-11*i})">
+          <path d="M-42 0v10a42 15 0 0 0 84 0V0Z" fill="url(#brass)" stroke="{GOLD}"/>
+          <path d="M-40 6a40 15 0 0 0 80 0" stroke="#76502c" stroke-width="6" stroke-dasharray=".75 3"/>
+          <ellipse rx="42" ry="15" fill="#916232" stroke="#ffe6ad" stroke-width="1.6"/>
         </g>""")
     diagram.extend([
         f"""
-        <ellipse cx="278" cy="34" rx="27" ry="10" fill="url(#glass)" stroke="{GOLD}"/>
-        <path d="M267 34l11-6 11 6-11 6Z" fill="url(#foil)"/>
-        <g transform="translate(243 131)">
-          <path d="M0 0l46-23 48 21-46 23Z" fill="url(#metal)" stroke="url(#rim)"/>
-          <path d="M0 0v58l48 21V21Z" fill="url(#edge)" stroke="#748aa0"/>
-          <g transform="translate(48 21) skewY(-26.565) scale(1.4375 1)">
-            <rect width="32" height="58" fill="url(#metal)" stroke="url(#rim)"/>
-            <rect x="3" y="5" width="26" height="48" rx="2" fill="#172639" stroke="{BLUE}"/>
-            <g transform="translate(16 29) scale(.64 1)" stroke="{GOLD}">
-              <circle r="14" fill="url(#metal)"/><circle r="11" fill="#102134"/>
+        <ellipse cx="313" cy="35" rx="35" ry="11.5" fill="url(#glass)" stroke="{GOLD}"/>
+        <path d="M296 35l17-7 17 7-17 7Z" fill="url(#foil)" stroke="#ffeab2"/>
+        <g transform="translate(268 124)">
+          {shade(51,51,82,26)}
+          <path d="M0 0l48-23 54 17-48 24Z" fill="url(#metal)" stroke="url(#rim)"/>
+          <path d="M0 0v48l54 18V18Z" fill="url(#edge)" stroke="#92a2b4"/>
+          <g transform="translate(54 18) skewY(-26.565)">
+            <rect width="48" height="48" fill="url(#metal)" stroke="url(#rim)"/>
+            <rect x="4" y="4" width="40" height="40" rx="2" fill="#132135" stroke="{BLUE}"/>
+            <g transform="translate(24 24)" stroke="{GOLD}">
+              <circle r="15" fill="url(#metal)"/><circle r="12" fill="#102134"/>
               <path d="M0-12V12M-10-6 10 6m0-12-20 12" stroke-width="2.5"/>
               <circle r="4" fill="url(#foil)"/>
             </g>
           </g>
-          <path d="M8 16l30 13M8 22l30 13M8 28l30 13" stroke="#738da1"/>
+          <path d="M8 13l36 12M8 19l36 12M8 25l36 12" stroke="#91acbf" stroke-width="1.6"/>
         </g>""",
-        label(357, 56, "x402 claim"),
-        label(368, 146, "Yield"),
-        label(368, 162, "vault"),
+        sparkle(295, 21, 1.2), sparkle(365, 121, .8),
     ])
-    dossier(out_dir, project, diagram)
+    dossier(out_dir, project, diagram, brass)
 
 
 def make_drishtinet(out_dir):
@@ -359,50 +467,60 @@ def make_drishtinet(out_dir):
                       ("Trace network flows and paths locally.",
                        "Export a redacted report you can share."),
                       "TAURI  /  PYTHON  /  SQLITE", ROSE, "Buildathon ’26 · Regional Finalist")
+    ruby = """
+      <radialGradient id="ruby" cx=".31" cy=".21" r=".78">
+        <stop stop-color="#fff7dd"/><stop offset=".23" stop-color="#f79a82"/>
+        <stop offset=".52" stop-color="#c14642"/><stop offset=".83" stop-color="#592132"/>
+        <stop offset="1" stop-color="#fa8874"/>
+      </radialGradient>
+      <linearGradient id="server">
+        <stop stop-color="#561c27"/><stop offset=".09" stop-color="#ac454d"/>
+        <stop offset=".27" stop-color="#fe9886"/><stop offset=".56" stop-color="#973f42"/>
+        <stop offset=".87" stop-color="#421b2c"/><stop offset="1" stop-color="#964549"/>
+      </linearGradient>
+    """
     diagram = [
+        orbit(203, 113, 180, 56, -4, ROSE),
         """
-        <g stroke="#7391b0" opacity=".52">
-          <ellipse cx="190" cy="112" rx="177" ry="75" stroke-dasharray="1 6"/>
-          <ellipse cx="190" cy="112" rx="151" ry="62"/>
-          <ellipse cx="190" cy="112" rx="126" ry="50" stroke-dasharray="5 4"/>
-          <path d="M42 111 151 165 239 121M151 58v107L335 73M42 111 237 44 294 147 151 165"/>
-          <path d="M237 44 151 58l143 89 41-74" stroke-dasharray="3 3"/>
+        <g stroke="#8fadd0" opacity=".56">
+          <ellipse cx="196" cy="111" rx="148" ry="52" stroke-dasharray="3 4"/>
+          <ellipse cx="196" cy="111" rx="109" ry="38" stroke-dasharray="1 5"/>
+          <path d="M49 113 148 166 231 129M148 66V166L337 82M49 113 229 42 298 158 148 166"/>
+          <path d="M229 42 148 66 298 158 337 82" stroke-dasharray="3 4"/>
         </g>
         """,
-        trace("M42 111 151 58 239 121 335 73", ROSE),
-        f"""
-        <path d="M9 111h9m175-82v8m164 74h9m-173 76v8" stroke="#829eb7"/>
-        <path d="M90 82l8 2-4 8M194 82l3 9-9 1M283 93l8 2-3 8" stroke="{ROSE}" stroke-width="2"/>
+        trace("M49 100Q94 12 148 52Q211 64 231 115Q257 31 337 73", ROSE),
+        """
+        <path d="M77 57l9-1-1 8M193 65l3 8-8 2M265 60l9 1-3 8" stroke="#fff0d6" stroke-width="2.6"/>
         """,
     ]
-    for x, y, scale, color in [(237, 44, .4, BLUE), (294, 147, .48, BLUE),
-                               (151, 165, .8, BLUE), (151, 58, .9, ROSE),
-                               (42, 111, 1, ROSE), (239, 121, 1, ROSE)]:
+    for x, y, scale, color in [(229, 42, .5, BLUE), (298, 158, .58, BLUE),
+                               (148, 166, .77, BLUE), (148, 66, 1, ROSE),
+                               (49, 113, 1.07, ROSE), (231, 129, 1.05, ROSE)]:
         diagram.append(f"""
         <g transform="translate({x} {y}) scale({scale})">
-          <ellipse rx="30" ry="15" stroke="{color}" stroke-opacity=".53"/>
-          <path d="M-19-5v7a19 9 0 0 0 38 0v-7" fill="url(#edge)" stroke="{color}"/>
-          <ellipse cy="-5" rx="19" ry="9" fill="url(#metal)" stroke="{color}"/>
-          <ellipse cy="-5" rx="10" ry="5" fill="{color}"/>
+          {shade(0,10,42,16)}
+          <ellipse rx="34" ry="16" stroke="{color}" stroke-opacity=".53"/>
+          <path d="M-24-4V3a24 10 0 0 0 48 0v-7" fill="url(#edge)" stroke="{color}"/>
+          <ellipse cy="-4" rx="24" ry="10" fill="url(#metal)" stroke="{color}"/>
+          <ellipse cy="-4" rx="19" ry="7" fill="#111626" stroke="{color}"/>
+          <circle cy="-16" r="14" fill="{'url(#ruby)' if color==ROSE else 'url(#metal)'}" stroke="{color}"/>
+          <path d="M-8-21q2-5 8-5" stroke="#fff5db" opacity=".8" stroke-width="2.5"/>
+        </g>""")
+    diagram.append(base(345, 96, .87))
+    for y in (84, 64, 44):
+        diagram.append(f"""
+        <g transform="translate(345 {y})">
+          <path d="M-34-12V3a34 13 0 0 0 68 0v-15Z" fill="url(#server)" stroke="{ROSE}"/>
+          <ellipse rx="34" ry="13" cy="-12" fill="#74373b" stroke="#ffd3cb" stroke-width="1.5"/>
+          <path d="M-31 2a31 12 0 0 0 62 0" stroke="{ROSE}" opacity=".65"/>
+          <path d="M25 4v1M20 6v1" stroke="#ffebdc" stroke-width="2.6"/>
         </g>""")
     diagram.extend([
-        base(335, 86, .66),
-        f"""
-        <ellipse cx="335" cy="86" rx="34" ry="17" fill="url(#glass)" stroke="{ROSE}"/>
-        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="#41202c" stroke="{ROSE}"/>
-        <path d="M310 44v39a25 10 0 0 0 50 0V44Z" fill="url(#glass)"/>
-        <path d="M310 57a25 10 0 0 0 50 0m-50 13a25 10 0 0 0 50 0" stroke="{ROSE}"/>
-        <ellipse cx="335" cy="44" rx="25" ry="10" fill="#985459" stroke="#ffd3cb" stroke-width="1.5"/>
-        <ellipse cx="335" cy="44" rx="20" ry="7" fill="url(#glass)" stroke="{ROSE}"/>
-        <path d="M353 54v2m0 11v2m0 11v2" stroke="#ffd3cb" stroke-width="3"/>
-        """,
-        label(45, 149, "Gateway"),
-        label(150, 27, "Identity"),
-        label(151, 202, "API"),
-        label(239, 160, "Service"),
-        label(338, 136, "Critical DB"),
+        f'<ellipse cx="345" cy="32" rx="28" ry="9" fill="url(#glass)" stroke="{ROSE}"/>',
+        sparkle(337, 19, .9), sparkle(112, 42, .86), sparkle(287, 58, 1.22),
     ])
-    dossier(out_dir, project, diagram)
+    dossier(out_dir, project, diagram, ruby)
 
 
 def make_dock_buttons(out_dir):
