@@ -42,11 +42,11 @@
 <a id="open-source"></a>
 <h3>Open Source Contributions</h3>
 
-<p><strong>58 merged PRs</strong> · 5 projects</p>
-<a href="https://github.com/pingdotgg/t3code/pull/58858"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-desktop-power-order.svg#still"><img src="./assets/card-t3code-desktop-power-order.svg" width="860" alt="T3 Code: merged PR #58858 keeps background Git pulls from getting stuck after a clock correction" /></picture></a>
+<p><strong>59 merged PRs</strong> · 5 projects</p>
+<a href="https://github.com/pingdotgg/t3code/pull/59141"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-office-left-scripts.svg#still"><img src="./assets/card-t3code-office-left-scripts.svg" width="860" alt="T3 Code: merged PR #59141 preserves left superscripts and subscripts in Word and PowerPoint equations" /></picture></a>
 
 <details>
-  <summary><strong>View 57 more PRs</strong></summary>
+  <summary><strong>View 58 more PRs</strong></summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -58,6 +58,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/58858">#58858 · Resume background Git pulls after a clock correction</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58832">#58832 · Preserve literal backslashes in nested worktree file search</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58808">#58808 · Discover checkouts with separate Git directories</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58517">#58517 · Select the named checkbox in CLI answers</a></li>
