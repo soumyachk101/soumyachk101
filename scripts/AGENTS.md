@@ -14,7 +14,8 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `make_highlights_card.py` connects four illustrated developer tools and names the two award projects below them.
 - `make_info_card.py` pairs a layered glass processor with the engineer’s background, tools and platforms.
 - `make_languages_card.py` maps validated public byte shares to 100 glass tiles and matching segmented bars.
-- `make_project_cards.py` illustrates five project architectures at a common height. README links the systems directly and groups their demos below.
+- `make_project_cards.py` draws five product examples beside the project summaries on desktop and below them on phones. It also renders the standalone dock buttons.
+- `project_demos.py` supplies the masked Credow treasury and the DrishtiNet route diagram inside the project windows.
 - `make_swoc_showcase.py` frames the contributor badge in the SWOC showcase PNG.
 - `render_heatmap_svg.py` aligns faceted daily contribution cells and weekly totals on the same Sunday columns.
 - `render_leetcode_badges_svg.py` frames the highest milestone with gold laurels beside the badge ledger. It reuses embedded thumbnails by URL.

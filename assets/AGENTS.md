@@ -2,12 +2,12 @@
 
 L2 | Parent: [../AGENTS.md](../AGENTS.md)
 
-`make_project_cards.py` draws five 860 × 204 system illustrations and three standalone dock buttons. `make_contribution_cards.py` renders the PRs in its MERGES collection. Other contributions have standalone SVGs. README.md selects the featured PR and links the archive.
+`make_project_cards.py` draws five pairs of project cards and three standalone dock buttons. Each card pairs explanatory text with an illustrative app view. The mobile version stacks them. `make_contribution_cards.py` renders the PRs in its MERGES collection. Other contributions have standalone SVGs. README.md selects the featured PR and links the archive.
 
 - `card-apache-shenyu-contribution.svg` apache/shenyu-website #1196 · Fixed a broken Contributor Guide link on the website.
-- `card-credow.svg` Credow · On-chain corporate credit
-- `card-drishtinet.svg` DrishtiNet · Local network evidence
-- `card-ensembyte.svg` Ensembyte · Agent orchestration
+- `card-credow.svg` Credow · Corporate treasury, x402 claim and yield vault
+- `card-drishtinet.svg` DrishtiNet · Local network path and redacted report export
+- `card-ensembyte.svg` Ensembyte · Hydra task list with isolated Git worktrees
 - `card-graphify-docs.svg` Graphify-Labs/docs #515 · Matched local docs link checks to the CI version.
 - `card-promptfoo-eval-reruns.svg` promptfoo/promptfoo #13168 · Unreadable eval results now fail instead of passing.
 - `card-rscode-dotenv-missing-sources.svg` rokartur/rscode #1110 · Keep dotenv suggestions when a source disappears.
@@ -64,10 +64,15 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `card-t3code-worktree-cache.svg` pingdotgg/t3code #54940 · macOS worktrees reuse the cache for filenames starting with U+FEFF.
 - `card-t3code-worktree-import.svg` pingdotgg/t3code #54906 · Claude sessions are no longer skipped when the worktree ends in a space.
 - `card-t3code-worktree-path-backslash.svg` pingdotgg/t3code #58832 · Preserve literal backslashes in nested worktree file search.
-- `card-vercode.svg` VERCODE · Pull request review
-- `card-veylqorix.svg` Veylqorix · Security & quality
+- `card-vercode.svg` VERCODE · Inline review of a code diff
+- `card-veylqorix.svg` Veylqorix · Quality gate and scan results
 - `dock-btn-arch.svg` Architecture
 - `dock-btn-live.svg` Live demo
 - `dock-btn-repo.svg` Repository
+- `mobile-credow.svg` Stacked treasury and credit actions
+- `mobile-drishtinet.svg` Stacked route and report controls
+- `mobile-ensembyte.svg` Stacked Hydra workspace
+- `mobile-vercode.svg` Stacked diff with a review comment
+- `mobile-veylqorix.svg` Stacked quality gate results
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

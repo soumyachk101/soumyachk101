@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="494" viewBox="0 0 470 494" role="img" aria-label="Credow · Corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Credow · Corporate credit</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  @media (prefers-reduced-motion: no-preference) {
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+  }
+</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+  <clipPath id="page"><rect x="1" y="1" width="468" height="492" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="#f1d198" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="#f1d198" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="#f1d198" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  </linearGradient>
+  <linearGradient id="header">
+    <stop stop-color="#f1d198" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="track">
+    <stop stop-color="#f1d198" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity=".035"/>
+  </linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="#f1d198" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<desc>Issue corporate credit on Algorand. Claim via x402. Save the rest in a vault. TypeScript  /  Algorand. FusioniX ’26 · Joint Winner Example credit claim and vault allocation.</desc>
+<rect x=".5" y=".5" width="469" height="493" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H456" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+<rect width="470" height="494" fill="url(#backlight)"/>
+    <path transform="translate(33 23)" d="M1 3H17V15H1ZM1 7H17M4 11H7" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="37" fill="#f1d198" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">CORPORATE CREDIT</text>
+    <text x="30" y="95" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">Credow</text>
+    <text x="33" y="133" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Issue corporate credit on Algorand.</text>
+    <text x="33" y="158" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Claim via x402. Save the rest in a vault.</text>
+    <path d="M33 176.25H375" stroke="url(#rule)"/>
+    <path transform="translate(33 190)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="204" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript  /  Algorand</text>
+    <path transform="translate(33 214)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="228" fill="#f1d198" font-size="15" font-weight="600" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">FusioniX ’26 · Joint Winner</text>
+  <g transform="translate(27 250)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    <path transform="translate(17 13)" d="M1 3H17V15H1ZM1 7H17M4 11H7" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Treasury</text>
+    <text x="398" y="27" fill="#f1d198" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Algorand</text>
+      <defs>
+        <linearGradient id="credit-metal" x2="1" y2=".84">
+          <stop stop-color="#735b40"/><stop offset=".32" stop-color="#362d27"/>
+          <stop offset=".68" stop-color="#19191d"/><stop offset="1" stop-color="#493827"/>
+        </linearGradient>
+        <linearGradient id="credit-foil" x2=".84" y2="1">
+          <stop stop-color="#ffefc8"/><stop offset=".31" stop-color="#b98a53"/>
+          <stop offset=".56" stop-color="#ffe6aa"/><stop offset="1" stop-color="#c69355"/>
+        </linearGradient>
+        <clipPath id="credit-face"><rect width="218" height="136" rx="12"/></clipPath>
+      </defs>
+      <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+        <g transform="translate(18 63)">
+          <rect y="4" width="218" height="136" rx="12" fill="#05080e"/>
+          <rect width="218" height="136" rx="12" fill="url(#credit-metal)" stroke="url(#credit-foil)"/>
+          <g clip-path="url(#credit-face)" fill="none" stroke="url(#credit-foil)" stroke-width=".8" opacity=".6">
+            <path d="M64 149C183 57 83 81 164-9"/><path d="M71 149C186 57 87 81 169-9"/><path d="M78 149C189 57 91 81 174-9"/><path d="M85 149C192 57 95 81 179-9"/><path d="M92 149C195 57 99 81 184-9"/><path d="M99 149C198 57 103 81 189-9"/><path d="M106 149C201 57 107 81 194-9"/><path d="M113 149C204 57 111 81 199-9"/><path d="M120 149C207 57 115 81 204-9"/><path d="M127 149C210 57 119 81 209-9"/><path d="M134 149C213 57 123 81 214-9"/><path d="M141 149C216 57 127 81 219-9"/><path d="M148 149C219 57 131 81 224-9"/><path d="M155 149C222 57 135 81 229-9"/><path d="M162 149C225 57 139 81 234-9"/><path d="M169 149C228 57 143 81 239-9"/><path d="M176 149C231 57 147 81 244-9"/><path d="M183 149C234 57 151 81 249-9"/><path d="M190 149C237 57 155 81 254-9"/><path d="M197 149C240 57 159 81 259-9"/><path d="M204 149C243 57 163 81 264-9"/><path d="M211 149C246 57 167 81 269-9"/><path d="M218 149C249 57 171 81 274-9"/><path d="M225 149C252 57 175 81 279-9"/><path d="M232 149C255 57 179 81 284-9"/><path d="M239 149C258 57 183 81 289-9"/><path d="M246 149C261 57 187 81 294-9"/><path d="M253 149C264 57 191 81 299-9"/>
+          </g>
+          <text x="15" y="33" font-size="22" font-weight="700" fill="#fff1d7" letter-spacing="-.7">Credow</text>
+          <g transform="translate(17 53)">
+            <rect width="34" height="26" rx="5" fill="url(#credit-foil)" stroke="#ffe39d"/>
+            <path d="M0 9H10M0 17H10M24 9H34M24 17H34M9 0L12 5M25 0L22 5M9 26L12 21M25 26L22 21
+                     M10 8Q10 5 13 5H21Q24 5 24 8V18Q24 21 21 21H13Q10 21 10 18Z"
+                  fill="none" stroke="#73512a"/>
+          </g>
+          <path d="M62 62Q65 66 62 70M66 59Q71 66 66 73M70 56Q77 66 70 76"
+                fill="none" stroke="#f1d198" stroke-width="1.8" stroke-linecap="round"/>
+          <g fill="#fff3d8"><circle cx="18" cy="112" r="2.35"/><circle cx="26" cy="112" r="2.35"/><circle cx="34" cy="112" r="2.35"/><circle cx="42" cy="112" r="2.35"/><circle cx="64" cy="112" r="2.35"/><circle cx="72" cy="112" r="2.35"/><circle cx="80" cy="112" r="2.35"/><circle cx="88" cy="112" r="2.35"/><circle cx="110" cy="112" r="2.35"/><circle cx="118" cy="112" r="2.35"/><circle cx="126" cy="112" r="2.35"/><circle cx="134" cy="112" r="2.35"/><circle cx="156" cy="112" r="2.35"/><circle cx="164" cy="112" r="2.35"/><circle cx="172" cy="112" r="2.35"/><circle cx="180" cy="112" r="2.35"/></g>
+        </g>
+        <g class="notice">
+          <text x="255" y="83" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="550"
+                letter-spacing=".9" fill="#b1bfce">QUICK ACTIONS</text>
+          <rect x="254" y="97" width="144" height="43" rx="9" fill="#f1d198"/>
+          <path d="M280 109v13m-5-5 5 5 5-5M272 123v4h16v-4"
+                fill="none" stroke="#362610" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="299" y="124" font-size="16" font-weight="650" fill="#271c0f">x402 claim</text>
+          <rect x="254" y="151" width="144" height="43" rx="9" fill="#1b212b" stroke="#435061"/>
+          <g transform="translate(271 164)" fill="none" stroke="#f1d198" stroke-width="1.5">
+            <rect width="18" height="17" rx="3"/><circle cx="8" cy="8.5" r="4"/>
+            <path d="M8 5v7M4 8.5h8M15 5v7"/>
+          </g>
+          <text x="299" y="178" font-size="16" font-weight="600" fill="#f3f6fa">Yield vault</text>
+        </g>
+      </g>
+  </g>
+</g>
+</svg>

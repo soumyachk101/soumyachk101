@@ -2,7 +2,7 @@
 
 Python 3.11 + self-contained SVG + GitHub Actions
 
-- `README.md` stacks local cards with one break between neighboring projects. A shared row holds demo links. Expandable sections expose PRs, certificates and seven live soumya-leetcode routes. Each animated image has a `#still` source for reduced motion.
+- `README.md` uses a separate paragraph for each card. Section headings group projects, open source and activity. At 600px or less, each project switches to a stacked preview. Four demo links share a row below the projects. Expandable sections expose PRs, certificates and seven live soumya-leetcode routes. Each animated image has a `#still` source for reduced motion.
 - [scripts/](scripts/AGENTS.md) reads the three snapshots, draws the panels and regenerates both artwork directories. Edit each generator before rendering its outputs.
 - [data/](data/AGENTS.md) holds the last successful snapshots. The language chart counts linked GitHub project repositories. The fetcher excludes demos and PRs.
 - [assets/](assets/AGENTS.md) holds system illustrations, merged pull requests and navigation links. [badges/](badges/AGENTS.md) holds section tabs, contact links, demo buttons and achievement badges.

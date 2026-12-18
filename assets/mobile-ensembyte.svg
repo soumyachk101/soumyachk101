@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="494" viewBox="0 0 470 494" role="img" aria-label="Ensembyte · Agent orchestration" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Ensembyte · Agent orchestration</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  @media (prefers-reduced-motion: no-preference) {
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+  }
+</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+  <clipPath id="page"><rect x="1" y="1" width="468" height="492" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="#86ddc2" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="#86ddc2" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="#86ddc2" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  </linearGradient>
+  <linearGradient id="header">
+    <stop stop-color="#86ddc2" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="track">
+    <stop stop-color="#86ddc2" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#86ddc2" stop-opacity=".035"/>
+  </linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="#86ddc2" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<desc>Run coding agents in parallel. Hydra gives each its own Git worktree. Swift  /  Rust. Example agent tasks run on separate Git branches.</desc>
+<rect x=".5" y=".5" width="469" height="493" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H456" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+<rect width="470" height="494" fill="url(#backlight)"/>
+    <path transform="translate(33 32)" d="M1 9H17M4 9Q7 9 8 6T13 2H17M4 9Q7 9 8 12T13 16H17M16 1v2M16 8v2M16 15v2" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="46" fill="#86ddc2" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">AGENT ORCHESTRATION</text>
+    <text x="30" y="104" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">Ensembyte</text>
+    <text x="33" y="142" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Run coding agents in parallel.</text>
+    <text x="33" y="167" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Hydra gives each its own Git worktree.</text>
+    <path d="M33 192.0H375" stroke="url(#rule)"/>
+    <path transform="translate(33 208)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="222" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">Swift  /  Rust</text>
+  <g transform="translate(27 250)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    <path transform="translate(17 13)" d="M1 9H17M4 9Q7 9 8 6T13 2H17M4 9Q7 9 8 12T13 16H17M16 1v2M16 8v2M16 15v2" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Hydra workspace</text>
+    <text x="398" y="27" fill="#86ddc2" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Worktrees</text>
+    <path d="M25 64V169Q25 184 42 184H51M25 113Q25 131 42 131H51M25 61Q25 78 42 78H51" stroke="#48776c" stroke-width="1.7" fill="none"/><circle cx="25" cy="61" r="3" fill="#9fe9d0"/><path d="M54 104.5H399M54 157.5H399" stroke="#233140"/>
+        <rect x="51" y="62" width="32" height="32" rx="8" fill="#86ddc2" fill-opacity=".11"/>
+        <path transform="translate(58 69)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="96" y="76" fill="#f3f6fa" font-size="16" font-weight="590" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Build settings view</text>
+        <text x="96" y="94" fill="#b1bfce" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">ui/settings</text>
+        <g transform="translate(318 78)" color="#86ddc2"><path class="run" d="M0-6A6 6 0 1 1-6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+        <text x="333" y="83" fill="#86ddc2" font-size="14.5" font-weight="560" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Coding</text>
+        <rect x="51" y="115" width="32" height="32" rx="8" fill="#96c7f1" fill-opacity=".11"/>
+        <path transform="translate(58 122)" d="M6 1h6M8 1V7L3 16H15L10 7V1M6 11H12" fill="none" stroke="#96c7f1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="96" y="129" fill="#f3f6fa" font-size="16" font-weight="590" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Test sync changes</text>
+        <text x="96" y="147" fill="#b1bfce" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">test/sync</text>
+        <g transform="translate(318 131)" color="#96c7f1"><path d="M-5 3V0M0 5V-5M5 3V-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+        <text x="333" y="136" fill="#96c7f1" font-size="14.5" font-weight="560" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Testing</text>
+        <rect x="51" y="168" width="32" height="32" rx="8" fill="#bfb3f5" fill-opacity=".11"/>
+        <path transform="translate(58 175)" d="M3 1H10L15 6V17H3ZM10 1V6H15M6 10H12M6 13H10" fill="none" stroke="#bfb3f5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="96" y="182" fill="#f3f6fa" font-size="16" font-weight="590" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Update the guide</text>
+        <text x="96" y="200" fill="#b1bfce" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">docs/setup</text>
+        <g transform="translate(318 184)" color="#bfb3f5"><path transform="translate(-9 -9)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#bfb3f5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="333" y="189" fill="#bfb3f5" font-size="14.5" font-weight="560" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Ready</text>
+  </g>
+</g>
+</svg>

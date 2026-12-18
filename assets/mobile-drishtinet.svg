@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="494" viewBox="0 0 470 494" role="img" aria-label="DrishtiNet · Network evidence" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>DrishtiNet · Network evidence</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
+  @media (prefers-reduced-motion: no-preference) {
+    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
+    .run {animation:turn 1.2s ease-out 1}
+    .check {animation:brighten .85s ease-out 1}
+    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
+    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+  }
+</style>
+<defs>
+  <linearGradient id="gPlate" x2=".94" y2="1">
+    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
+    <stop offset="1" stop-color="#0e1722"/>
+  </linearGradient>
+  <linearGradient id="gRim" x2=".65" y2="1">
+    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
+    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  </linearGradient>
+  <clipPath id="page"><rect x="1" y="1" width="468" height="492" rx="13"/></clipPath>
+  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
+    <stop stop-color="#f3a49e" stop-opacity=".27"/>
+    <stop offset=".58" stop-color="#f3a49e" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#f3a49e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="frame" x2=".36" y2="1">
+    <stop stop-color="#f3a49e" stop-opacity=".65"/>
+    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  </linearGradient>
+  <linearGradient id="header">
+    <stop stop-color="#f3a49e" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="track">
+    <stop stop-color="#f3a49e" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#f3a49e" stop-opacity=".035"/>
+  </linearGradient>
+  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
+    <stop stop-color="#f3a49e" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#f3a49e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<desc>Trace network traffic locally. Share findings in a redacted report. Tauri  /  Python  /  SQLite. Buildathon ’26 · Regional Finalist Example network path traced between hosts.</desc>
+<rect x=".5" y=".5" width="469" height="493" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H456" stroke="#c0deff" stroke-opacity=".09"/>
+<g clip-path="url(#page)">
+<rect width="470" height="494" fill="url(#backlight)"/>
+    <path transform="translate(33 23)" d="M1 2H6V7H1ZM12 2H17V7H12ZM7 12H12V17H7ZM6 4.5H12M4 7L8 12M14 7L11 12" fill="none" stroke="#f3a49e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="37" fill="#f3a49e" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">NETWORK EVIDENCE</text>
+    <text x="30" y="95" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">DrishtiNet</text>
+    <text x="33" y="133" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Trace network traffic locally.</text>
+    <text x="33" y="158" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Share findings in a redacted report.</text>
+    <path d="M33 176.25H375" stroke="url(#rule)"/>
+    <path transform="translate(33 190)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="204" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">Tauri  /  Python  /  SQLite</text>
+    <path transform="translate(33 214)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="228" fill="#f1d198" font-size="15" font-weight="600" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Buildathon ’26 · Regional Finalist</text>
+  <g transform="translate(27 250)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
+    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
+    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
+    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
+    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
+    <path d="M1 44.5H415" stroke="#334352"/>
+    <path transform="translate(17 13)" d="M1 2H6V7H1ZM12 2H17V7H12ZM7 12H12V17H7ZM6 4.5H12M4 7L8 12M14 7L11 12" fill="none" stroke="#f3a49e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Network paths</text>
+    <text x="398" y="27" fill="#f3a49e" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Local</text>
+      <defs>
+        <pattern id="network-grid" patternUnits="userSpaceOnUse" width="12" height="12">
+          <circle cx="6" cy="6" r=".9" fill="#354253"/>
+        </pattern>
+      </defs>
+      <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+        <rect x="1" y="45" width="414" height="109" fill="url(#network-grid)"/>
+        <g fill="none" stroke="#4d627b" stroke-width="1.4">
+          <path d="M61 95C98 95 98 64 131 64S178 95 208 95S242 126 282 126S317 95 355 95"/>
+          <path d="M131 64H282Q307 64 306 45M131 126H282M131 126V64M282 126V64" stroke-dasharray="3 4"/>
+          <g fill="#233245" stroke="#607995">
+            <circle cx="131" cy="64" r="6"/><circle cx="282" cy="126" r="6"/>
+            <circle cx="131" cy="126" r="4"/><circle cx="282" cy="64" r="4"/>
+          </g>
+        </g>
+        <path d="M61 95H355" stroke="#321f25" stroke-width="7"/>
+        <path d="M61 95H355" stroke="#f3a49e" stroke-width="2"/>
+        <path d="M128 89l11 6-11 6ZM275 89l11 6-11 6Z" fill="#f3a49e"/>
+        <g transform="translate(61 95)">
+          <circle r="25" fill="#2a1f25" stroke="#824c50"/>
+          <circle r="21" fill="#392329" stroke="#f3a49e" stroke-width="1.5"/>
+          <path d="M-12-1H12V8H-12ZM-8-1V-9M8-1V-9M-7 3.5h1m4 0h1m6 0h2" fill="none" stroke="#ffcec5" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <text y="45" fill="#f3f6fa" font-size="15" font-weight="600" text-anchor="middle">Gateway</text>
+        </g>
+        <g transform="translate(208 95)">
+          <circle r="25" fill="#2a1f25" stroke="#824c50"/>
+          <circle r="21" fill="#392329" stroke="#f3a49e" stroke-width="1.5"/>
+          <path d="M-6-6-12 0-6 6M6-6 12 0 6 6M2-9-2 9" fill="none" stroke="#ffcec5" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <text y="45" fill="#f3f6fa" font-size="15" font-weight="600" text-anchor="middle">API</text>
+        </g>
+        <g transform="translate(355 95)">
+          <circle r="25" fill="#2a1f25" stroke="#824c50"/>
+          <circle r="21" fill="#392329" stroke="#f3a49e" stroke-width="1.5"/>
+          <path d="M-9-7a9 4 0 1 0 18 0a9 4 0 1 0-18 0V7a9 4 0 0 0 18 0V-7M-9 0a9 4 0 0 0 18 0" fill="none" stroke="#ffcec5" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <text y="45" fill="#f3f6fa" font-size="15" font-weight="600" text-anchor="middle">Database</text>
+        </g>
+        <path d="M1 154.5H415" stroke="#2e3c4e"/>
+        <g class="notice">
+          <rect x="18" y="176" width="34" height="19" rx="9.5" fill="#86ddc2"/>
+          <circle cx="42" cy="185.5" r="7" fill="#0b2924"/>
+          <text x="62" y="191" font-size="15" font-weight="500" fill="#f3f6fa">Redact identifiers</text>
+          <rect x="248" y="166" width="150" height="38" rx="8" fill="#f3a49e"/>
+          <path d="M272 177v11m-5-5 5 5 5-5M265 189v4h14v-4" fill="none"
+                stroke="#36181d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="290" y="191" font-size="15" font-weight="650" fill="#31151a">Export report</text>
+        </g>
+      </g>
+  </g>
+</g>
+</svg>
