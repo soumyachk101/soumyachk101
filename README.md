@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59572"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-literal-download-names.svg#still"><img src="./assets/card-t3code-literal-download-names.svg" width="860" alt="T3 Code: merged PR #59572 preserves literal percent escapes in download filenames" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/59680"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-run-now-interval.svg#still"><img src="./assets/card-t3code-run-now-interval.svg" width="860" alt="T3 Code: merged PR #59680 preserves interval edits during Run now" /></picture></a></p>
 <details>
-  <summary><strong>68 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>69 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59572">#59572 · Keep literal percent escapes in download filenames</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59599">#59599 · Keep terminal cursor controls out of notebook text extracts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59507">#59507 · Preserve equation grouping marks in Word and PowerPoint text extracts</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59473">#59473 · Preserve terminal output when Reverse Index scrolls the top row</a></li>
