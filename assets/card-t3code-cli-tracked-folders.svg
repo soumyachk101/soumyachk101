@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
+<title id="t">T3 Code · Merged PR #59369</title><desc id="d">The T3 command line now resolves the project from an explicitly tracked external folder.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.route{animation:connect 640ms ease-out 1 both}@keyframes connect{from{stroke-dashoffset:74;opacity:.45}to{stroke-dashoffset:0;opacity:1}}}:root:target .route{animation:none!important}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#182034"/><stop offset="1" stop-color="#173036"/></linearGradient></defs>
+<rect x=".5" y=".5" width="859" height="179" rx="14" fill="url(#bg)" stroke="#49657b"/>
+<text x="30" y="44" font-family="monospace" font-size="12" letter-spacing="2" fill="#a0e6cf">T3 CODE / MERGED PR #59369</text>
+<text x="30" y="85" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#f3f5fa">Find the project from a tracked folder</text>
+<text x="30" y="116" font-family="Arial,sans-serif" font-size="15" fill="#c8d4e3">Run thread commands from an explicitly tracked sibling repository.</text>
+<text x="30" y="148" font-family="monospace" font-size="11" letter-spacing="1.3" fill="#aebbd1">CLI / PROJECT RESOLUTION</text>
+<g aria-hidden="true" font-family="monospace" font-size="12">
+<rect x="617" y="40" width="206" height="100" rx="10" fill="#142638" stroke="#58788c"/>
+<path d="M635 62h8l4 4h20v18h-32z" fill="#283957" stroke="#a9bdf0"/><text x="678" y="78" fill="#e3eaf4">project/</text>
+<path class="route" d="M649 86v20h26" stroke="#70d8b9" stroke-width="2" fill="none" stroke-dasharray="74"/>
+<path d="M678 97h8l4 4h17v18h-29z" fill="#20463e" stroke="#a0e6cf"/><text x="717" y="114" fill="#a0e6cf">tracked/</text>
+</g></svg>
