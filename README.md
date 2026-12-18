@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59369"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-cli-tracked-folders.svg#still"><img src="./assets/card-t3code-cli-tracked-folders.svg" width="860" alt="T3 Code: merged PR #59369 resolves CLI projects from explicitly tracked folders" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/59452"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-crlf-shell-shebang.svg#still"><img src="./assets/card-t3code-crlf-shell-shebang.svg" width="860" alt="T3 Code: merged PR #59452 recognizes extensionless shell scripts with CRLF shebangs" /></picture></a></p>
 <details>
-  <summary><strong>63 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>64 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -44,11 +44,12 @@
       <li><a href="https://github.com/rokartur/rscode/pull/357">#357 · Explain incompatible system libraries at Linux AppImage startup</a></li>
     </ul>
     <h4>T3 Code</h4>
+    <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59369">#59369 · Find CLI projects from explicitly tracked sibling folders</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59239">#59239 · Keep automatic pulls working on branches named like Git status markers</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59219">#59219 · Preserve Office equation function arguments</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59171">#59171 · Find accented text while the workspace search index loads</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59141">#59141 · Preserve left superscripts and subscripts in Office equations</a></li>
-    <ul>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58858">#58858 · Resume background Git pulls after a clock correction</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58832">#58832 · Preserve literal backslashes in nested worktree file search</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/58808">#58808 · Discover checkouts with separate Git directories</a></li>
