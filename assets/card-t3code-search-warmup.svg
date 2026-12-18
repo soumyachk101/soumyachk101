@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="180" viewBox="0 0 860 180" role="img" aria-labelledby="t d">
+<title id="t">T3 Code · Merged PR #59171</title><desc id="d">While the workspace search index loads, café also matches CAFÉ in case-insensitive whole-word search.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.match{animation:find 620ms ease-out 1 both}@keyframes find{from{opacity:.4}to{opacity:1}}}:root:target .match{animation:none!important}</style>
+<rect x=".5" y=".5" width="859" height="179" rx="14" fill="#151e2c" stroke="#435164"/>
+<text x="30" y="44" font-family="monospace" font-size="12" letter-spacing="2" fill="#9fe7cc">T3 CODE / MERGED PR #59171</text>
+<text x="30" y="85" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#f1f5fa">Find accented text while indexing</text>
+<text x="30" y="116" font-family="Arial,sans-serif" font-size="15" fill="#c1cbdc">Case-insensitive search matches before the index is ready.</text>
+<text x="30" y="148" font-family="monospace" font-size="11" letter-spacing="1.3" fill="#a4b6c9">WORKSPACE / WHOLE-WORD SEARCH</text>
+<g class="match" aria-hidden="true" font-family="monospace" font-size="20">
+<rect x="630" y="53" width="189" height="73" rx="10" fill="#1d3439" stroke="#457368"/>
+<text x="650" y="96" fill="#f1f5fa">café</text><text x="710" y="96" fill="#9fe7cc">→ CAFÉ</text>
+</g></svg>
