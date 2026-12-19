@@ -72,29 +72,29 @@
 <g transform="translate(264 92)">
 <circle cx="5" cy="-6" r="4.5" fill="#96c7f1"/>
 <text x="19" font-weight="600" font-size="17">Easy</text>
-<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">172<tspan fill="#b1bfce" font-size="14"> / 980</tspan></text>
-<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#96c7f1">17.6%</text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">172<tspan fill="#b1bfce" font-size="14"> / 981</tspan></text>
+<text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#96c7f1">17.5%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
-<rect y="11" width="51.600" height="8" rx="4" fill="#96c7f1"/>
-<rect y="11" width="51.600" height="8" rx="4" fill="url(#bevel)"/>
+<rect y="11" width="51.547" height="8" rx="4" fill="#96c7f1"/>
+<rect y="11" width="51.547" height="8" rx="4" fill="url(#bevel)"/>
 </g>
 <g transform="translate(264 149)">
 <circle cx="5" cy="-6" r="4.5" fill="#f1d198"/>
 <text x="19" font-weight="600" font-size="17">Medium</text>
-<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">211<tspan fill="#b1bfce" font-size="14"> / 2162</tspan></text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">211<tspan fill="#b1bfce" font-size="14"> / 2164</tspan></text>
 <text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f1d198">9.8%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
-<rect y="11" width="28.693" height="8" rx="4" fill="#f1d198"/>
-<rect y="11" width="28.693" height="8" rx="4" fill="url(#bevel)"/>
+<rect y="11" width="28.666" height="8" rx="4" fill="#f1d198"/>
+<rect y="11" width="28.666" height="8" rx="4" fill="url(#bevel)"/>
 </g>
 <g transform="translate(264 206)">
 <circle cx="5" cy="-6" r="4.5" fill="#f3a49e"/>
 <text x="19" font-weight="600" font-size="17">Hard</text>
-<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">93<tspan fill="#b1bfce" font-size="14"> / 1001</tspan></text>
+<text x="216" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15">93<tspan fill="#b1bfce" font-size="14"> / 1002</tspan></text>
 <text x="294" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f3a49e">9.3%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#1f2c39" stroke="#43596c"/>
-<rect y="11" width="27.315" height="8" rx="4" fill="#f3a49e"/>
-<rect y="11" width="27.315" height="8" rx="4" fill="url(#bevel)"/>
+<rect y="11" width="27.287" height="8" rx="4" fill="#f3a49e"/>
+<rect y="11" width="27.287" height="8" rx="4" fill="url(#bevel)"/>
 </g>
 <text x="610" y="89" class="caption" fill="#f1d198">GLOBAL RANK</text>
 <text x="608" y="130" font-size="39" font-weight="660" letter-spacing="-1">#245,546</text>
