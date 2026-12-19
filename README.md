@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59910"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-selected-git-commit.svg#still"><img src="./assets/card-t3code-selected-git-commit.svg" width="860" alt="T3 Code: merged PR #59910 prevents false merge errors during selected-file commits" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/59932"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-note-alt-text.svg#still"><img src="./assets/card-t3code-word-note-alt-text.svg" width="860" alt="T3 Code: merged PR #59932 keeps picture descriptions in Word footnotes and endnotes" /></picture></a></p>
 <details>
-  <summary><strong>70 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>71 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59910">#59910 · Keep selected-file commits working with newline Git metadata paths</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59680">#59680 · Keep edited intervals on schedule during Run now</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59572">#59572 · Keep literal percent escapes in download filenames</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59599">#59599 · Keep terminal cursor controls out of notebook text extracts</a></li>
