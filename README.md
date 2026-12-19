@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/60047"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-attachment-prime.svg#still"><img src="./assets/card-t3code-attachment-prime.svg" width="860" alt="T3 Code: merged PR #60047 preserves the scope of prime-marked equations in document attachments" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/60113"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-rtf-dos.svg#still"><img src="./assets/card-t3code-rtf-dos.svg" width="860" alt="T3 Code: merged PR #60113 restores the correct characters in DOS-encoded RTF attachments" /></picture></a></p>
 <details>
-  <summary><strong>73 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>74 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60047">#60047 · Preserve compound derivative scope in document attachments</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59967">#59967 · Replay explicit terminal scrolling in saved command output</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59932">#59932 · Keep picture descriptions in Word footnotes and endnotes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59910">#59910 · Keep selected-file commits working with newline Git metadata paths</a></li>
