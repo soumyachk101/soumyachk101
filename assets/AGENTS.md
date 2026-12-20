@@ -92,7 +92,9 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `mobile-veylqorix.svg` Stacked quality gate results
 - `open-source-orbit.webp` Portfolio branch art embedded in the featured Word note contribution.
 - `signature.path` Soumya Chakraborty wordmark outlined from the portfolio’s Instrument Serif Italic face for a 560 × 100 coordinate space.
-- `studio-avatar.webp` Soumya’s portfolio portrait for the Kolkata stamp.
+- `github-cat.jpg` Original JPEG from the GitHub profile of soumyachk101. The hero embeds these exact bytes in the postage stamp.
+- `fraunces-figures.woff2` Fraunces 500 lining numerals and punctuation from the portfolio’s Latin variable font. The subset retains kerning and the lining feature.
+- `Fraunces-OFL.txt` SIL Open Font License and copyright notice for the embedded subset.
 - `studio-day.webp` The portfolio’s 960px daylight studio panorama.
 - `studio-plane.webp` Paper plane on the contact panel.
 - `work-credo.webp` Portfolio jacket artwork for Credow.

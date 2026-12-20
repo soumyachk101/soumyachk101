@@ -1,7 +1,7 @@
 """Check the artwork before the hourly job commits a refresh.
 
 [INPUT]: README.md, standalone SVGs and the set of public card URLs.
-[OUTPUT]: Offline checks for ordered mobile and still sources, live links, embedded PNG and WebP artwork and SVG references.
+[OUTPUT]: Offline checks for ordered mobile and still sources, live links, embedded PNG, JPEG and WebP artwork and SVG references.
 [POS]: The profile workflow runs this suite after generation. The tests never request live data.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -136,11 +136,14 @@ class ProfileSVGWiringTests(unittest.TestCase):
                         elif href:
                             mime, payload = href.split(",", 1)
                             self.assertEqual(node.tag, SVG + "image")
-                            self.assertIn(mime, {"data:image/png;base64", "data:image/webp;base64"})
+                            self.assertIn(mime, {"data:image/png;base64", "data:image/jpeg;base64", "data:image/webp;base64"})
                             data = base64.b64decode(payload, validate=True)
                             if mime == "data:image/webp;base64":
                                 self.assertEqual(data[:4], b"RIFF")
                                 self.assertEqual(data[8:12], b"WEBP")
+                            elif mime == "data:image/jpeg;base64":
+                                self.assertTrue(data.startswith(b"\xff\xd8\xff"))
+                                self.assertTrue(data.endswith(b"\xff\xd9"))
                             else:
                                 self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
                     self.assertFalse(refs - set(ids), refs - set(ids))

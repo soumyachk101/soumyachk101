@@ -1,12 +1,13 @@
 """Compose the portfolio studio and signature as a postcard.
 
-[INPUT]: portfolio_art embeds the studio and portrait WebPs and supplies the outlined name.
+[INPUT]: portfolio_art embeds the studio and GitHub cat avatar. bengal_print sets the snapshot figures.
 [OUTPUT]: hero-sc.svg combines the studio panorama, postage stamp and four activity figures.
 [POS]: The README opens with this image. profile_plate reads saved counts. STATIC=1 omits motion.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import os
 
+from bengal_print import figure, figure_style
 from portfolio_art import NAME, image
 from profile_plate import ROOT, count, metric, snapshot, text, write
 from theme import SANS, close_svg, open_svg
@@ -70,7 +71,7 @@ def portrait():
         <g stroke="#376baf" fill="none">{rings}</g>
         <g transform="translate(690 358) rotate(8 65 65)">
           <use href="#stamp" fill="#fdf9ed" filter="url(#lift)"/>
-          {image("studio-avatar.webp",10,10,110,110)}
+          {image("github-cat.jpg",10,10,110,110)}
         </g>
       </g>
     """
@@ -102,7 +103,7 @@ def activity(github, leetcode):
         streak_label = "Longest streak"
     return (
         ("Contributions · 12 mo", metric(count(github, "total"))),
-        (streak_label, metric(streak, "d")),
+        (f"{streak_label} (days)", metric(streak)),
         ("LeetCode solved", metric(count(leetcode.get("solved"), "All"))),
         ("LeetCode active days", metric(count(leetcode.get("calendar"), "active_days"))),
     )
@@ -112,10 +113,10 @@ def build_svg(github, leetcode, static=False):
     figures = activity(github, leetcode)
     summary = ". ".join(f"{label} {value}" for label, value in figures)
     title = "Soumya Chakraborty · Systems & AI engineer"
-    svg = open_svg(860, HEIGHT, title, "" if static else MOTION, definitions())
+    svg = open_svg(860, HEIGHT, title, "" if static else MOTION, definitions() + figure_style())
     body = f"""
       <desc>I build desktop apps and open-source coding tools.
-        My illustrated studio overlooks Howrah Bridge. {summary}.</desc>
+        A stamp shows my GitHub cat wearing sunglasses and headphones. {summary}.</desc>
       <g clip-path="url(#postcard)">
         <rect width="860" height="{HEIGHT}" fill="url(#paper)"/>
         <rect y="344" width="860" height="263" fill="url(#wash)"/>
@@ -132,7 +133,7 @@ def build_svg(github, leetcode, static=False):
         x = (34, 257, 453, 658)[i]
         if i:
             body += f'<path d="M{x-25} 524v52" stroke="#d4deed"/>'
-        body += text(x,550,value,32,INK,weight=650,spacing="-1.15")
+        body += figure(x,550,value,37,INK)
         body += text(x+1,573,caption,15,MUTED,weight=500)
     body += f"""
         <rect x="28" y="593" width="804" height="4" rx="2" fill="url(#airmail)" opacity=".62"/>

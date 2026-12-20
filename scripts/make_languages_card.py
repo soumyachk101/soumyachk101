@@ -1,13 +1,13 @@
 """Compare the selected repositories by their GitHub Linguist language shares.
 
 [INPUT]: data/languages.json supplies byte shares. kolkata supplies the portfolio heading and dot field.
-[OUTPUT]: languages-card.svg uses the same validated shares for the colored bar and tabular labels.
+[OUTPUT]: languages-card.svg uses the same validated shares for the colored bar and Fraunces percentages.
 [POS]: The language summary follows the activity charts. STATIC=1 leaves the key at rest.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import os
 
-from bengal_print import INK, MUTED, RULE
+from bengal_print import INK, MUTED, RULE, figure, figure_style
 from kolkata import backdrop, field, rule, title
 from profile_plate import ROOT, plate, snapshot, text, write
 
@@ -65,14 +65,14 @@ def build_svg(data, static=False):
         values.extend([
             f'<circle cx="{x+5}" cy="126" r="5" fill="{color}"/>',
             text(x+18,132,name,17,INK,weight=550),
-            text(x,171,label,32,INK,weight=650,spacing="-.8"),
+            figure(x,171,label,34),
         ])
     parts.extend([
         '</g>', '<g class="legend">', *values, '</g>',
         f'<path d="M30 187H830" stroke="{RULE}"/>',
         text(30,211,caption,14,MUTED), text(830,211,"GitHub Linguist",14,MUTED,anchor="end"),
     ])
-    defs = field() + '<clipPath id="shares"><rect x="30" y="78" width="800" height="17" rx="8.5"/></clipPath>'
+    defs = field() + figure_style() + '<clipPath id="shares"><rect x="30" y="78" width="800" height="17" rx="8.5"/></clipPath>'
     summary = ", ".join(f"{name} {value}%" if value is not None else f"{name} unavailable"
                         for name, value in shares.items())
     return plate(228, "Language mix", f"{summary}. {caption}.", "\n".join(parts), defs=defs, static=static,

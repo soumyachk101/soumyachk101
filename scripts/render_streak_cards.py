@@ -1,6 +1,6 @@
 """Draw the LeetCode streak on a calendar and GitHub activity in daily blue bars.
 
-[INPUT]: bengal_print sets the chart palette. Two local snapshots supply streaks, solve totals and recent dated contributions.
+[INPUT]: bengal_print sets the chart palette and Fraunces figures. Two local snapshots supply streaks, solve totals and recent dated contributions.
 [OUTPUT]: render_card writes one 860px SVG. STATIC=1 omits the single chart accent.
 [POS]: The profile workflow runs both renders after refreshing the snapshots.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -19,6 +19,8 @@ from bengal_print import (
     MUTED,
     RULE,
     chart_sheet,
+    figure,
+    figure_style,
     heading,
 )
 from theme import MONO, SANS, close_svg, open_svg
@@ -38,7 +40,7 @@ def _metric(metric: tuple, x: int, tone: str, width: int) -> str:
     size = min(46, width / max(1, len(value) * .62))
     return f"""<g transform="translate({x} 0)">
   <text y="95" font-size="17" fill="{MUTED}">{escape(label)}</text>
-  <text x="-2" y="148" fill="{tone}" font-family="{SANS}" font-size="{size:.1f}" font-weight="650" letter-spacing="-1.5">{escape(value)}</text>
+  {figure(-2,148,value,size,tone)}
   <text y="181" font-size="15" fill="{MUTED}">{escape(note)}</text>
 </g>"""
 
@@ -58,7 +60,7 @@ def _calendar_digits(value: str, label: str) -> str:
   <rect width="{width:g}" height="88" rx="10" fill="white" stroke="#afcaef"/>
   <path d="M0 14V10Q0 0 10 0H{width-10:g}Q{width:g} 0 {width:g} 10V14Z" fill="url(#sky-blue)"/>
   <path d="M11 1v7M{width-11:g} 1v7" stroke="white" stroke-linecap="round" stroke-width="3"/>
-  <text x="{width/2:g}" y="{51+size*.34:g}" font-family="{SANS}" font-size="{size:g}" fill="{INK}">{escape(digit)}</text>
+  {figure(f"{width/2:g}",f"{51+size*.34:g}",digit,size,anchor="middle")}
 </g>""")
     parts.append("</g>")
     return "\n".join(parts)
@@ -118,7 +120,7 @@ def render_card(
     title = f"{hdr_left}: {center[1]}, {center[0]}"
     summary = ". ".join(f"{label}: {value}, {note}" if note else f"{label}: {value}" for value, label, note in (left, center, right))
     parts = [
-        open_svg(W, H, title, extra_css="" if static else MOTION),
+        open_svg(W, H, title, extra_css="" if static else MOTION, extra_defs=figure_style()),
         f'<desc>{escape(summary)}</desc>',
         chart_sheet(H),
         f'<g font-family="{SANS}" fill="{INK}">',

@@ -1,5 +1,5 @@
 # [INPUT]: Statistics snapshots, profile links and the Python renderers in scripts/.
-# [OUTPUT]: Hourly refresh commit for data and SVGs that pass the offline tests.
+# [OUTPUT]: Hourly refresh commit for the PR summary, data and SVGs that pass the offline tests.
 # [POS]: Builds the default README view. The separate live service owns its own renderers.
 # [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Update profile art
@@ -67,9 +67,10 @@ jobs:
       - run: python scripts/make_project_cards.py
       - run: python scripts/make_contribution_cards.py
       - run: python scripts/make_badges.py
+      - run: python scripts/update_pr_summary.py
       - run: python -m unittest discover -s tests
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh profile art [skip ci]"
           commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
-          file_pattern: "data/*.json contrib-heatmap.svg streak-card.svg hero-sc.svg languages-card.svg footer-card.svg leetcode-card.svg leetcode-badges.svg leetcode-streak.svg hackathons-card.svg highlights-card.svg info-card.svg assets/*.svg badges/*.svg"
+          file_pattern: "README.md data/*.json contrib-heatmap.svg streak-card.svg hero-sc.svg languages-card.svg footer-card.svg leetcode-card.svg leetcode-badges.svg leetcode-streak.svg hackathons-card.svg highlights-card.svg info-card.svg assets/*.svg badges/*.svg"

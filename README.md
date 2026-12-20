@@ -1,10 +1,10 @@
 <!-- [INPUT]: The hourly workflow supplies local cards and linked section tabs. Seven links open the live cards.
      [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Mobile and still sources share the same data.
-     [POS]: scripts/fetch_languages.py reads project repository links. It skips demos and pull requests.
+     [POS]: scripts/fetch_languages.py reads project repositories. scripts/update_pr_summary.py counts the featured and archived PR links.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. A Kolkata studio overlooking Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. My GitHub cat in a postage stamp beside a view of Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
 <p>
   <a href="#whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
   <a href="#projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
@@ -125,7 +125,7 @@
 <div><a id="hackathons"></a></div>
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hackathons-card.svg#still"><img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" /></picture></p>
 <details>
-  <summary><strong>Certificates and badges</strong> · 17 hackathons by 2026</summary>
+  <summary><strong>Certificates and badges</strong></summary>
   <p>
     <a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a>
     <a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>
