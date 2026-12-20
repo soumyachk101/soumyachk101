@@ -2,7 +2,7 @@
 
 [INPUT]: data/contributions.json supplies the dated contribution series and summaries.
 [OUTPUT]: build_svg returns SVG text. main writes contrib-heatmap.svg.
-[POS]: The calendar and graph share the portfolio chart palette.
+[POS]: The calendar and graph share the portfolio chart palette and Fraunces figures.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 from __future__ import annotations
@@ -23,6 +23,8 @@ from bengal_print import (
     RULE,
     TEAL,
     chart_sheet,
+    figure,
+    figure_style,
     heading,
 )
 from theme import SANS, close_svg, open_svg
@@ -254,7 +256,7 @@ def build_svg(data: dict) -> str:
     )
     parts = [
         open_svg(W, H, title=f"GitHub contribution calendar: {total_label} contributions",
-                 extra_defs=defs, extra_css=css),
+                 extra_defs=defs + figure_style(), extra_css=css),
         f"<desc>{summary}</desc>",
         chart_sheet(H),
         f'<g font-family="{SANS}" fill="{INK}">',
@@ -268,8 +270,7 @@ def build_svg(data: dict) -> str:
         (697, 136, streak_label, "Streak in days", INK),
     ):
         size = min(38, width / (.62 * len(value)))
-        parts.append(f'<text x="{x-1}" y="108" font-size="{size:.1f}" font-family="{SANS}" font-weight="bold" letter-spacing="-1" '
-                     f'fill="{accent}">{escape(value)}</text>')
+        parts.append(figure(x-1,108,value,size,accent))
         parts.append(f'<text x="{x}" y="132" font-size="16" fill="{MUTED}">{label}</text>')
     parts.append(f'<g font-family="{SANS}" fill="{MUTED}" font-size="12">')
     if weeks:

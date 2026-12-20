@@ -1,6 +1,6 @@
 """Show solved problems, rank and completion by difficulty on a portfolio sheet.
 
-[INPUT]: bengal_print supplies the inks. data/leetcode.json supplies solved counts, problem totals, activity and badges.
+[INPUT]: bengal_print supplies the palette and Fraunces figures. data/leetcode.json supplies solved counts, problem totals, activity and badges.
 [OUTPUT]: Writes leetcode-card.svg. STATIC=1 leaves the completion bars still.
 [POS]: The total comes from the snapshot or the sum of all three tiers. Each scale compares one tier to its catalog.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -18,6 +18,8 @@ from bengal_print import (
     MUTED,
     RULE,
     chart_sheet,
+    figure,
+    figure_style,
     heading,
 )
 from theme import SANS, close_svg, open_svg
@@ -91,17 +93,17 @@ def build_svg(data: dict, static: bool) -> str:
     value = metric(total_solved)
     size = min(82, 196 / (len(value)*.63))
     return "\n".join([
-        open_svg(W, H, title, extra_css="" if static else BAR_MOTION),
+        open_svg(W, H, title, extra_css="" if static else BAR_MOTION, extra_defs=figure_style()),
         f'<desc>Each bar shows solved problems as a share of its tier. Rank {rank_label}.</desc>',
         chart_sheet(H),
         f'<g font-family="{SANS}" fill="{INK}">',
         heading("LeetCode", "@" + str(data.get("username") or "soumya-chk101")[:32]),
-        f'<text x="28" y="155" font-family="{SANS}" font-size="{size:g}" font-weight="650" letter-spacing="-2">{value}</text>',
+        figure(28,155,value,size),
         f'<text x="32" y="195" fill="{MUTED}" font-size="19">Problems solved</text>',
         f'<path d="M235 80V224M584 80V224" stroke="{RULE}"/>',
         difficulty_rows(solved, totals),
         f'<text x="610" y="89" font-weight="600" font-size="16" fill="{MUTED}">Global rank</text>',
-        f'<text x="608" y="130" font-family="{SANS}" font-size="{rank_size:g}" font-weight="650" letter-spacing="-1">{rank_label}</text>',
+        figure(608,130,rank_label,rank_size),
         f'<text x="610" y="160" font-size="16" fill="{MUTED}">Best streak</text>',
         f'<text x="830" y="160" text-anchor="end" font-size="17" font-weight="600">{metric(calendar.get("max_streak"))} days</text>',
         f'<text x="610" y="186" font-size="16" fill="{MUTED}">Active days</text>',

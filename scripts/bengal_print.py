@@ -1,11 +1,14 @@
 """Typography, blue paper and gold rules from Soumya's portfolio.
 
-[INPUT]: Renderers supply the canvas size, section name and source caption.
-[OUTPUT]: A light surface for illustrations and dotted sheets for activity and language figures.
+[INPUT]: The canvas uses the local Fraunces 500 figure subset and each renderer’s values.
+[OUTPUT]: figure typesets changing numbers. figure_style embeds the WOFF2 file in standalone SVGs.
 [POS]: All visible cards share these colors. Each chart owns its data and marks.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
+from base64 import b64encode
+from functools import cache
 from html import escape
+from pathlib import Path
 
 from theme import SANS
 
@@ -18,6 +21,25 @@ ORANGE = "#ed9d3d"
 MUTED = "#475a77"
 RULE = "#c8d9f0"
 SERIF = "Georgia, 'Times New Roman', serif"
+
+
+@cache
+def figure_style():
+    """Use the portfolio's Fraunces 500 lining figures without fetching a font at view time."""
+    font = Path(__file__).resolve().parents[1] / "assets" / "fraunces-figures.woff2"
+    payload = b64encode(font.read_bytes()).decode("ascii")
+    return (
+        "<style>@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,"
+        + payload
+        + ") format('woff2');font-weight:500}"
+        ".figure{font-family:Fraunces,Georgia,serif;font-weight:500;"
+        "font-variant-numeric:lining-nums proportional-nums;letter-spacing:-.055em}</style>"
+    )
+
+
+def figure(x, y, value, size, color=INK, *, anchor="start"):
+    return (f'<text class="figure" x="{x}" y="{y}" fill="{color}" font-size="{size:g}" '
+            f'text-anchor="{anchor}">{escape(str(value))}</text>')
 
 
 def paper(height, color=PAPER):
