@@ -2,8 +2,11 @@
 
 L2 | Parent: [../AGENTS.md](../AGENTS.md)
 
-`make_project_cards.py` draws five pairs of project cards and three standalone dock buttons. Each card pairs explanatory text with an illustrative app view. The mobile version stacks them. `make_contribution_cards.py` renders the PRs in its MERGES collection. Other contributions have standalone SVGs. README.md selects the featured PR and links the archive.
+`make_project_cards.py` draws five pairs of project cards and three standalone dock buttons. Each project pairs a book cover with an example interface. The mobile edition fits the preview under the summary. Four WebPs come from Soumya’s portfolio. The generator draws the VERCODE jacket in SVG. `make_contribution_cards.py` renders the PRs in its MERGES collection. Other contributions have standalone SVGs. README.md selects the featured PR and links the archive.
 
+- `SWOC_Season_7_Badge_Card-thumb.webp` SWOC Season 7 thumbnail on the honors page.
+- `Startup_Buildathon_India_2026_Regional_Finalist_Card-thumb.webp` Buildathon regional finalist thumbnail on the honors page.
+- `ask-day.webp` Portfolio river and bridge scene for the contact panel.
 - `card-apache-shenyu-contribution.svg` apache/shenyu-website #1196 · Fixed a broken Contributor Guide link on the website.
 - `card-credow.svg` Credow · Corporate treasury, x402 claim and yield vault
 - `card-drishtinet.svg` DrishtiNet · Local network path and redacted report export
@@ -36,22 +39,33 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `card-t3-word-script-digits.svg` pingdotgg/t3code #58456 · Preserve subscripts and superscripts in Word attachments.
 - `card-t3code-bangla-dictation.svg` pingdotgg/t3code #55599 · Automatic dictation keeps Bangla words separated.
 - `card-t3code-cli-startup.svg` pingdotgg/t3code #54842 · A trailing space no longer opens the wrong project folder.
+- `card-t3code-cli-tracked-folders.svg` pingdotgg/t3code #59369 · Find CLI projects from explicitly tracked sibling folders.
 - `card-t3code-codex-usage.svg` pingdotgg/t3code #54918 · Late Codex usage reports no longer count the same response twice.
 - `card-t3code-color-picker-thumb.svg` pingdotgg/t3code #55948 · Keep the selected color when grabbing a picker thumb.
+- `card-t3code-crlf-shell-shebang.svg` pingdotgg/t3code #59452 · Recognize extensionless shell scripts with CRLF shebangs.
 - `card-t3code-desktop-power-order.svg` pingdotgg/t3code #58858 · Resume background Git pulls after a clock correction.
 - `card-t3code-env-shebang.svg` pingdotgg/t3code #56444 · Show the correct file icon for env scripts.
+- `card-t3code-git-markers.svg` pingdotgg/t3code #59239 · Keep automatic pulls working on branches named like Git status markers.
 - `card-t3code-git-remote-reset.svg` pingdotgg/t3code #55684 · Correct PR matches after Git remote URL resets.
 - `card-t3code-gitlab-activity.svg` pingdotgg/t3code #54957 · GitLab issue timelines keep later closes and reopens.
 - `card-t3code-hindi-dictation-spacing.svg` pingdotgg/t3code #55992 · Preserve Hindi word spacing in automatic dictation.
 - `card-t3code-image-preview-pinch.svg` pingdotgg/t3code #55868 · Keep image previews fitted when zooming out.
 - `card-t3code-indic-read-aloud.svg` pingdotgg/t3code #56355 · Preserve Hindi and Bengali sentence breaks in Read Aloud.
+- `card-t3code-literal-download-names.svg` pingdotgg/t3code #59572 · Keep literal percent escapes in download filenames.
 - `card-t3code-markdown-sibling.svg` pingdotgg/t3code #56486 · Load Markdown images beside POSIX files with backslashes.
+- `card-t3code-notebook-control-text.svg` pingdotgg/t3code #59599 · Keep terminal cursor controls out of notebook text extracts.
 - `card-t3code-notebook-erases.svg` pingdotgg/t3code #56402 · Clear erased output in saved Jupyter notebooks.
 - `card-t3code-notebook-progress.svg` pingdotgg/t3code #54947 · Saved Jupyter notebooks show the final progress value.
+- `card-t3code-office-functions.svg` pingdotgg/t3code #59219 · Preserve Office equation function arguments.
 - `card-t3code-office-left-scripts.svg` pingdotgg/t3code #59141 · Carbon-14 notation shows the preserved left superscript and subscript in Office equations.
+- `card-t3code-office-math-groups.svg` pingdotgg/t3code #59507 · Preserve equation grouping marks in Word and PowerPoint text extracts.
 - `card-t3code-onboarding-origin.svg` pingdotgg/t3code #54823 · Onboarding now shows the correct Git origin.
+- `card-t3code-reverse-index.svg` pingdotgg/t3code #59473 · Preserve terminal output when Reverse Index scrolls the top row.
 - `card-t3code-review-diff-filenames.svg` pingdotgg/t3code #55730 · Preserve filenames in chat review diff excerpts.
+- `card-t3code-run-now-interval.svg` pingdotgg/t3code #59680 · Keep edited intervals on schedule during Run now.
 - `card-t3code-schedule-dst.svg` pingdotgg/t3code #54891 · Saturday tasks stay on schedule when clocks spring forward in Nuuk.
+- `card-t3code-search-warmup.svg` pingdotgg/t3code #59171 · Find accented text while the workspace search index loads.
+- `card-t3code-selected-git-commit.svg` pingdotgg/t3code #59910 · Keep selected-file commits working with newline Git metadata paths.
 - `card-t3code-service-env-multiline.svg` pingdotgg/t3code #55093 · LAN changes preserve multiline service.env values.
 - `card-t3code-terminal-sidebar-contrast.svg` pingdotgg/t3code #55816 · Keep the active terminal visible in high contrast.
 - `card-t3code-thread-search-pr.svg` pingdotgg/t3code #55268 · Show the matched pull request in thread search.
@@ -60,6 +74,7 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `card-t3code-update-mirror-yaml.svg` pingdotgg/t3code #55032 · CLI update mirrors accept quoted version keys.
 - `card-t3code-viewed-revision.svg` pingdotgg/t3code #54854 · Marking a PR file Viewed no longer saves a stale revision.
 - `card-t3code-whole-word-indexing.svg` pingdotgg/t3code #55758 · Keep whole-word regex matches while indexing.
+- `card-t3code-word-note-alt-text.svg` pingdotgg/t3code #59932 · Keep picture descriptions in Word footnotes and endnotes.
 - `card-t3code-workspace-search-filters.svg` pingdotgg/t3code #54999 · Workspace search respects filters on the first try.
 - `card-t3code-worktree-cache.svg` pingdotgg/t3code #54940 · macOS worktrees reuse the cache for filenames starting with U+FEFF.
 - `card-t3code-worktree-import.svg` pingdotgg/t3code #54906 · Claude sessions are no longer skipped when the worktree ends in a space.
@@ -69,10 +84,20 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `dock-btn-arch.svg` Architecture
 - `dock-btn-live.svg` Live demo
 - `dock-btn-repo.svg` Repository
+- `kolkata-nightliner.webp` Tram sprite connecting the four tools.
 - `mobile-credow.svg` Stacked treasury and credit actions
 - `mobile-drishtinet.svg` Stacked route and report controls
 - `mobile-ensembyte.svg` Stacked Hydra workspace
 - `mobile-vercode.svg` Stacked diff with a review comment
 - `mobile-veylqorix.svg` Stacked quality gate results
+- `open-source-orbit.webp` Portfolio branch art embedded in the featured Word note contribution.
+- `signature.path` Soumya Chakraborty wordmark outlined from the portfolio’s Instrument Serif Italic face for a 560 × 100 coordinate space.
+- `studio-avatar.webp` Soumya’s portfolio portrait for the Kolkata stamp.
+- `studio-day.webp` The portfolio’s 960px daylight studio panorama.
+- `studio-plane.webp` Paper plane on the contact panel.
+- `work-credo.webp` Portfolio jacket artwork for Credow.
+- `work-drishtinet.webp` Portfolio jacket artwork for DrishtiNet.
+- `work-ensembyte.webp` Portfolio jacket artwork for Ensembyte.
+- `work-veylqorix.webp` Portfolio jacket artwork for Veylqorix.
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

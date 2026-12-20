@@ -3,7 +3,7 @@
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
 @media (prefers-reduced-motion: no-preference) {
   .reflect { animation: sweep 1.25s .12s cubic-bezier(.3,.7,.3,1); }
-  @keyframes sweep { to { transform: translateX(450px); } }
+  @keyframes sweep { to { transform: translateX(902px); } }
 }
 </style>
 <defs>
@@ -16,88 +16,66 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-<radialGradient id="backlight" cx="0.18" cy=".68" r=".33">
-  <stop stop-color="#f1d198" stop-opacity=".15"/><stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
-  <stop stop-color="#f1d198" stop-opacity=".72"/><stop offset=".53" stop-color="#43596c"/>
-  <stop offset="1" stop-color="#2b3b4b"/>
-</linearGradient>
-<linearGradient id="hinge" x2="0" y2="1">
-  <stop stop-color="#f1d198"/><stop offset=".45" stop-color="#815e3e"/>
-  <stop offset=".74" stop-color="#e3c08b"/><stop offset="1" stop-color="#694725"/>
-</linearGradient>
-<linearGradient id="glass" x2=".65" y2="1">
-  <stop stop-color="#edf7ff" stop-opacity=".19"/><stop offset=".4" stop-color="#d2deec" stop-opacity=".06"/>
-  <stop offset=".41" stop-color="#939cc5" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="flap" x2="0" y2="1">
-  <stop stop-color="#394350"/><stop offset=".49" stop-color="#1c252f"/>
-  <stop offset=".51" stop-color="#313b46"/><stop offset="1" stop-color="#1c232e"/>
-</linearGradient>
-<linearGradient id="numeral" x2="0" y2="1">
-  <stop stop-color="#ffebc5"/><stop offset="1" stop-color="#e7b872"/>
-</linearGradient>
 </defs>
 
 <desc>Active days: 244, Days with submissions. Longest streak in days: 222. Problems solved: 476, 211 medium · 93 hard</desc>
-<rect x=".5" y=".5" width="859" height="213" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
-<rect x="1" y="1" width="858" height="212" rx="13" fill="url(#backlight)"/>
-<g fill="#f3f6fa" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-<g stroke="#f1d198" stroke-linecap="round" fill="none" stroke-width="2.2"><rect x="29" y="22" width="21" height="19" rx="3"/><path d="M34 19v7m11-7v7M29 30h21M34 35h4"/></g>
-<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">LeetCode activity</text>
-<text x="832" y="38" text-anchor="end" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#b1bfce" font-size="14">@soumya-chk101</text>
-<path d="M28 58.5H832" stroke="url(#line)"/>
-<text x="157" y="89" font-size="16" text-anchor="middle" fill="#b1bfce">Longest streak in days</text>
-<g text-anchor="middle" font-weight="700">
-<g transform="translate(41.5 102)">
-  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
-  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
-  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
-  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">2</text>
-  <rect x="1" y="1" width="71" height="86" rx="8" fill="url(#glass)"/>
-  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
-  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
-  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
-  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+<defs>
+      <linearGradient id="sky-sheet" x2="1" y2=".6">
+        <stop stop-color="#fff"/><stop offset=".55" stop-color="#f6faff"/><stop offset="1" stop-color="#dfedff"/>
+      </linearGradient>
+      <linearGradient id="sky-blue" x2="0" y2="1">
+        <stop stop-color="#48b1ff"/><stop offset=".7" stop-color="#2174ff"/><stop offset="1" stop-color="#124ad8"/>
+      </linearGradient>
+      <pattern id="sky-dots" width="13" height="13" patternUnits="userSpaceOnUse">
+        <circle cx="6.5" cy="6.5" r=".85" fill="#84b4ff" opacity=".4"/>
+      </pattern>
+    </defs>
+    <rect x=".6" y=".6" width="858.8" height="212.8" rx="17" fill="url(#sky-sheet)" stroke="#c8d9f0"/>
+    <rect x="1" y="1" width="858" height="212" rx="17" fill="url(#sky-dots)"/>
+<g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#101b34">
+<text x="28" y="45" font-size="32" font-weight="bold" letter-spacing="-1.1" font-family="Georgia, 'Times New Roman', serif" fill="#101b34">LeetCode activity</text>
+      <text x="830" y="39" font-size="15" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="550" fill="#475a77">@soumya-chk101</text>
+      <path d="M29 62.5H831" stroke="#c8d9f0"/>
+      <path d="M29 62.5H60" stroke="#e29529"/>
+      <path d="M61 57q0 5.5 6 5.5-6 0-6 5.5 0-5.5-6-5.5 6 0 6-5.5" fill="#e29529"/>
+<text x="157" y="89" font-size="16" text-anchor="middle" fill="#475a77">Longest streak in days</text>
+<g text-anchor="middle" font-weight="620">
+<g transform="translate(47.5 102)">
+  <rect y="3" width="69" height="88" rx="10" fill="#bdcfea"/>
+  <rect width="69" height="88" rx="10" fill="white" stroke="#afcaef"/>
+  <path d="M0 14V10Q0 0 10 0H59Q69 0 69 10V14Z" fill="url(#sky-blue)"/>
+  <path d="M11 1v7M58 1v7" stroke="white" stroke-linecap="round" stroke-width="3"/>
+  <text x="34.5" y="69.36" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" fill="#101b34">2</text>
 </g>
-<g transform="translate(120.5 102)">
-  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
-  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
-  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
-  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">2</text>
-  <rect x="1" y="1" width="71" height="86" rx="8" fill="url(#glass)"/>
-  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
-  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
-  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
-  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+<g transform="translate(122.5 102)">
+  <rect y="3" width="69" height="88" rx="10" fill="#bdcfea"/>
+  <rect width="69" height="88" rx="10" fill="white" stroke="#afcaef"/>
+  <path d="M0 14V10Q0 0 10 0H59Q69 0 69 10V14Z" fill="url(#sky-blue)"/>
+  <path d="M11 1v7M58 1v7" stroke="white" stroke-linecap="round" stroke-width="3"/>
+  <text x="34.5" y="69.36" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" fill="#101b34">2</text>
 </g>
-<g transform="translate(199.5 102)">
-  <rect y="4" width="73" height="88" rx="9" fill="#070c13"/>
-  <rect width="73" height="88" rx="9" fill="url(#flap)" stroke="#607286"/>
-  <path d="M9 1H64" stroke="#a4b3c2" opacity=".45"/>
-  <text x="36.5" y="69" font-size="72" fill="url(#numeral)">2</text>
-  <rect x="1" y="1" width="71" height="86" rx="8" fill="url(#glass)"/>
-  <path d="M0 44h73" stroke="#050b0e" stroke-width="2.2"/>
-  <path d="M0 46h73" stroke="#ffffff" stroke-opacity=".12"/>
-  <rect x="-1" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
-  <rect x="69" y="36" width="5" height="16" rx="2" fill="url(#hinge)"/>
+<g transform="translate(197.5 102)">
+  <rect y="3" width="69" height="88" rx="10" fill="#bdcfea"/>
+  <rect width="69" height="88" rx="10" fill="white" stroke="#afcaef"/>
+  <path d="M0 14V10Q0 0 10 0H59Q69 0 69 10V14Z" fill="url(#sky-blue)"/>
+  <path d="M11 1v7M58 1v7" stroke="white" stroke-linecap="round" stroke-width="3"/>
+  <text x="34.5" y="69.36" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" fill="#101b34">2</text>
 </g>
 </g>
-<path d="M312 84v102M563 84v102" stroke="#2b3b4b"/>
+<path d="M312 84v102M563 84v102" stroke="#c8d9f0"/>
 <g transform="translate(352 0)">
-  <text y="95" font-size="17" fill="#b1bfce">Active days</text>
-  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">244</text>
-  <text y="181" font-size="15" fill="#b1bfce">Days with submissions</text>
+  <text y="95" font-size="17" fill="#475a77">Active days</text>
+  <text x="-2" y="148" fill="#101b34" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46.0" font-weight="650" letter-spacing="-1.5">244</text>
+  <text y="181" font-size="15" fill="#475a77">Days with submissions</text>
 </g>
 <g transform="translate(603 0)">
-  <text y="95" font-size="17" fill="#b1bfce">Problems solved</text>
-  <text x="-2" y="148" fill="#f3f6fa" font-size="46.0" font-weight="650" letter-spacing="-1.5">476</text>
-  <text y="181" font-size="15" fill="#b1bfce">211 medium · 93 hard</text>
+  <text y="95" font-size="17" fill="#475a77">Problems solved</text>
+  <text x="-2" y="148" fill="#101b34" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46.0" font-weight="650" letter-spacing="-1.5">476</text>
+  <text y="181" font-size="15" fill="#475a77">211 medium · 93 hard</text>
 </g>
-<clipPath id="limit"><rect x="40" y="101" width="231" height="4"/></clipPath>
+<clipPath id="limit"><rect x="300" y="31.5" width="360" height="4"/></clipPath>
 <g clip-path="url(#limit)">
-  <path class="reflect" d="M-14 103h45" stroke="#ffebc5" stroke-width="2"/>
+  <path class="reflect" d="M246 33.5h45" stroke="#edb444" stroke-width="2"/>
 </g>
 </g>
 </svg>

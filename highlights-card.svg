@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="263" viewBox="0 0 860 263" role="img" aria-label="Engineering highlights" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Engineering highlights</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="280" viewBox="0 0 860 280" role="img" aria-label="Developer tools and distinctions" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Developer tools and distinctions</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion:no-preference){
-  @keyframes connect {from {stroke-dashoffset:50} to {stroke-dashoffset:-700}}
-  .signal {animation:connect 1.9s ease-in-out 1}
+  @keyframes arrive {from {transform:translateX(-36px)} to {transform:translateX(0)}}
+  .tram {animation:arrive 1.5s cubic-bezier(.2,.7,.2,1) 1}
 }</style>
 <defs>
   <linearGradient id="gPlate" x2=".94" y2="1">
@@ -13,146 +13,59 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-<clipPath id="page"><rect x="1" y="1" width="858" height="261" rx="13"/></clipPath>
-  <linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="115" x2="745">
-    <stop stop-color="#86ddc2"/><stop offset=".34" stop-color="#96c7f1"/>
-    <stop offset=".67" stop-color="#c4b7ef"/><stop offset="1" stop-color="#f1d198"/>
-  </linearGradient>
-  <linearGradient id="metal" x2="1" y2=".12">
-    <stop stop-color="#0f253c"/><stop offset=".18" stop-color="#4c6883"/>
-    <stop offset=".34" stop-color="#7d93ab"/><stop offset=".54" stop-color="#1b2f4a"/>
-    <stop offset=".92" stop-color="#07101e"/><stop offset="1" stop-color="#435673"/>
-  </linearGradient>
-  <linearGradient id="ice" x2=".88" y2="1">
-    <stop stop-color="#d9f9ff"/><stop offset=".29" stop-color="#6eb4c6"/>
-    <stop offset=".65" stop-color="#18293e"/><stop offset="1" stop-color="#526782"/>
-  </linearGradient>
-  <radialGradient id="planet" cx=".31" cy=".22" r=".79">
-    <stop stop-color="#e4f5ff"/><stop offset=".2" stop-color="#96c7f1"/>
-    <stop offset=".52" stop-color="#3d78af"/><stop offset=".84" stop-color="#14304b"/>
-    <stop offset="1" stop-color="#385c87"/>
-  </radialGradient>
-  <linearGradient id="prism" x2=".8" y2=".6">
-    <stop stop-color="#dbd5ff"/><stop offset=".38" stop-color="#9b95dc"/>
-    <stop offset="1" stop-color="#514e94"/>
-  </linearGradient>
-  <linearGradient id="paper" x2=".6" y2="1">
-    <stop stop-color="#ffe7b0"/><stop offset=".33" stop-color="#996f46"/>
-    <stop offset=".84" stop-color="#624736"/><stop offset="1" stop-color="#322d31"/>
-  </linearGradient>
-  <radialGradient id="beam">
-    <stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-  </radialGradient>
-  <g id="flare">
-    <circle r="10" fill="url(#beam)" opacity=".55"/>
-    <path d="M0-8Q0 0 10 0Q0 0 0 8Q0 0-10 0Q0 0 0-8Z" fill="#fff"/>
-  </g>
-  <g id="platelet" stroke-linejoin="round">
-    <path d="M-38 0V8L0 27 38 8V0" fill="#393965" stroke="#a79ae8"/>
-    <path d="M-38 0 0-19 38 0 0 19Z" fill="url(#prism)" stroke="#eee9ff"/>
-    <path d="M-28 0 0-14 28 0 0 14Z" fill="#231c42" opacity=".55"/>
-    <path d="M0 19V26" stroke="#efe6ff"/>
-  </g>
-  <path id="award" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
-    d="M0-9 3-3 10-2 5 3 6 10 0 7-6 10-5 3-10-2-3-3Z"/>
-<radialGradient id="light0"><stop stop-color="#86ddc2"/><stop offset="1" stop-color="#86ddc2" stop-opacity="0"/></radialGradient><radialGradient id="light1"><stop stop-color="#96c7f1"/><stop offset="1" stop-color="#96c7f1" stop-opacity="0"/></radialGradient><radialGradient id="light2"><stop stop-color="#c4b7ef"/><stop offset="1" stop-color="#c4b7ef" stop-opacity="0"/></radialGradient><radialGradient id="light3"><stop stop-color="#f1d198"/><stop offset="1" stop-color="#f1d198" stop-opacity="0"/></radialGradient></defs>
-<desc>Ensembyte, Orbit, SwarmAI and VERCODE. Credow won jointly at FusioniX. DrishtiNet was a Google DeepMind × Google Cloud Startup Buildathon regional finalist.</desc>
-<rect x=".5" y=".5" width="859" height="262" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<clipPath id="page"><rect width="860" height="280" rx="16"/></clipPath>
+      <linearGradient id="wash" x2=".86" y2="1">
+        <stop stop-color="#eaf3ff"/><stop offset=".35" stop-color="#fff"/>
+        <stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#edf5ff"/>
+      </linearGradient>
+      <pattern id="points" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r=".9" fill="#9abef8"/>
+      </pattern>
+    </defs>
+<desc>A Kolkata tram connects Ensembyte, Orbit, SwarmAI and VERCODE. Credow won jointly at FusioniX. DrishtiNet reached the regional final of the Google DeepMind × Google Cloud Startup Buildathon.</desc>
+<rect width="860" height="280" rx="16" fill="#ffffff"/>
 <g clip-path="url(#page)">
-      <g fill="none" stroke="url(#rail)">
-        <path d="M115 67H745" stroke-width="5" opacity=".11"/>
-        <path d="M115 67H745" stroke-width="1.3" opacity=".75"/>
-        <path d="M115 63H745M115 71H745" opacity=".38" stroke-dasharray="1 5"/>
-        <path d="M115 67H745" class="signal" stroke="#ffffff" stroke-width="1.8"
-          stroke-dasharray="25 800" stroke-dashoffset="-700"/>
+      <rect width="860" height="280" fill="url(#wash)"/>
+      <rect width="860" height="280" fill="url(#points)" opacity=".25"/>
+      <text x="28" y="50" fill="#101b34" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="-1.19">Developer tools</text>
+      <g transform="translate(306 40)" aria-hidden="true">
+        <path d="M0 0H467" stroke="#c8d9f0"/>
+        <path d="M0 0H80" stroke="#eda247"/>
+        <path d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8" fill="#e99532"/>
       </g>
-          <g transform="translate(115 61)" aria-hidden="true" color="#86ddc2">
-            <ellipse rx="95" ry="83" fill="url(#light0)" opacity=".22"/>
-            <ellipse rx="51" ry="13" cy="36" fill="#050b14" opacity=".7"/>
-            <ellipse cy="36" rx="43" ry="9" fill="url(#metal)" stroke="#86ddc2" stroke-opacity=".36"/>
-            <ellipse cy="34" rx="43" ry="8" fill="#162132" stroke="#86ddc2" stroke-width="1.25"/>
-            <ellipse cy="34" rx="31" ry="4" fill="currentColor" opacity=".22"/>
-    <g transform="translate(0 -3)">
-      <path d="M-34-18 0-38 34-18V20L0 39-34 20Z" fill="url(#metal)" stroke="#8fbdc2"/>
-      <path d="M-34-23 0-42 34-23V14L0 33-34 14Z" fill="url(#ice)" stroke="#c1fff1"/>
-      <path d="M-29-20 0-36 29-20V11L0 27-29 11Z" fill="#103342" stroke="#83ebd7"/>
-      <path d="M-29-20 0-36 28-21-29 7Z" fill="#7fd8ca" opacity=".17"/>
-      <g stroke="#b3ffed" fill="none" stroke-linecap="round" stroke-width="3.5">
-        <path d="M-17-4H16M-10-4C-3-4-3-18 7-18H16M-10-4C-3-4-3 10 7 10H16"/>
+      <g aria-hidden="true">
+        <defs><path d="M-10 94C75 108 167 74 273 87S435 100 512 89S722 87 875 92" id="track"/></defs>
+        <g fill="none">
+          <use href="#track" stroke="#849ec7" stroke-width="10" stroke-dasharray="1.5 6"/>
+          <use href="#track" stroke="#365c91" stroke-width="1.2" y="-2.7"/>
+          <use href="#track" stroke="#365c91" stroke-width="1.2" y="2.7"/>
+        </g>
+        <g class="tram"><image x="766" y="13" width="79" height="79" preserveAspectRatio="xMidYMid meet" href="data:image/webp;base64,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"/></g>
       </g>
-      <g fill="currentColor">
-        <circle cx="-17" cy="-4" r="4"/><circle cx="16" cy="-4" r="3.5"/>
-        <circle cx="16" cy="-18" r="3.5"/><circle cx="16" cy="10" r="3.5"/>
-      </g>
-      <use href="#flare" x="-28" y="-26"/>
+          <circle cx="115" cy="94" r="8" stroke="#1455cb" fill="white" stroke-width="1.8"/>
+          <circle cx="115" cy="94" r="3.7" fill="#1455cb"/>
+          <text x="115" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="650" fill="#101b34" letter-spacing="-.65" text-anchor="middle">Ensembyte</text>
+          <text x="115" y="165" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Parallel coding agents</text>
+          <text x="115" y="186" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Swift, GPUI and Loro CRDT</text>
+          <circle cx="325" cy="93" r="8" stroke="#1455cb" fill="white" stroke-width="1.8"/>
+          <circle cx="325" cy="93" r="3.7" fill="#1455cb"/>
+          <text x="325" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="650" fill="#101b34" letter-spacing="-.65" text-anchor="middle">Orbit</text>
+          <text x="325" y="165" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Local runtime for Codex,</text>
+          <text x="325" y="186" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Claude Code and Cursor</text>
+          <circle cx="535" cy="87" r="8" stroke="#1455cb" fill="white" stroke-width="1.8"/>
+          <circle cx="535" cy="87" r="3.7" fill="#1455cb"/>
+          <text x="535" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="650" fill="#101b34" letter-spacing="-.65" text-anchor="middle">SwarmAI</text>
+          <text x="535" y="165" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Worktree memory with</text>
+          <text x="535" y="186" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">BM25 and dense n-grams</text>
+          <circle cx="745" cy="89" r="8" stroke="#1455cb" fill="white" stroke-width="1.8"/>
+          <circle cx="745" cy="89" r="3.7" fill="#1455cb"/>
+          <text x="745" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="650" fill="#101b34" letter-spacing="-.65" text-anchor="middle">VERCODE</text>
+          <text x="745" y="165" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">AI code review with</text>
+          <text x="745" y="186" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#475a77" text-anchor="middle">Semgrep and ESLint</text>
+      <path d="M30 211H830M402 226V262" stroke="#c8d9f0"/>
+      <text x="29" y="250" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="630" fill="#087360">Credow</text>
+      <text x="109" y="250" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#101b34">FusioniX ’26 joint winner</text>
+      <text x="425" y="250" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="630" fill="#1455cb">DrishtiNet</text>
+      <text x="522" y="250" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#101b34">DeepMind × Cloud ’26 regional finalist</text>
     </g>
-          </g>
-          <text x="115" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="660" fill="#f3f6fa" letter-spacing="-.6" text-anchor="middle">Ensembyte</text>
-          <text x="115" y="162" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Parallel coding agents</text>
-          <text x="115" y="182" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Swift, GPUI and Loro CRDT</text>
-          <g transform="translate(325 61)" aria-hidden="true" color="#96c7f1">
-            <ellipse rx="95" ry="83" fill="url(#light1)" opacity=".22"/>
-            <ellipse rx="51" ry="13" cy="36" fill="#050b14" opacity=".7"/>
-            <ellipse cy="36" rx="43" ry="9" fill="url(#metal)" stroke="#96c7f1" stroke-opacity=".36"/>
-            <ellipse cy="34" rx="43" ry="8" fill="#162132" stroke="#96c7f1" stroke-width="1.25"/>
-            <ellipse cy="34" rx="31" ry="4" fill="currentColor" opacity=".22"/>
-    <g transform="rotate(-30)">
-      <ellipse rx="49" ry="15" stroke="#a6c8fa" stroke-width="2" fill="none"/>
-      <circle r="32" fill="url(#planet)" stroke="#a7d7ff"/>
-      <path d="M-49 0A49 15 0 0 0 49 0" stroke="#0f1836" stroke-width="6" fill="none" opacity=".55"/>
-      <path d="M-49 0A49 15 0 0 0 49 0" stroke="#d4edff" stroke-width="3" fill="none"/>
-      <path d="M-57 0A57 18 0 0 0 57 0" stroke="#9ac5f4" stroke-width="1" fill="none"/>
-      <circle cx="41" cy="8" r="6.2" fill="url(#planet)" stroke="#d6ecff"/>
-      <use href="#flare" x="-32" y="11"/>
-    </g>
-          </g>
-          <text x="325" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="660" fill="#f3f6fa" letter-spacing="-.6" text-anchor="middle">Orbit</text>
-          <text x="325" y="162" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Local runtime for Codex,</text>
-          <text x="325" y="182" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Claude Code and Cursor</text>
-          <g transform="translate(535 61)" aria-hidden="true" color="#c4b7ef">
-            <ellipse rx="95" ry="83" fill="url(#light2)" opacity=".22"/>
-            <ellipse rx="51" ry="13" cy="36" fill="#050b14" opacity=".7"/>
-            <ellipse cy="36" rx="43" ry="9" fill="url(#metal)" stroke="#c4b7ef" stroke-opacity=".36"/>
-            <ellipse cy="34" rx="43" ry="8" fill="#162132" stroke="#c4b7ef" stroke-width="1.25"/>
-            <ellipse cy="34" rx="31" ry="4" fill="currentColor" opacity=".22"/>
-    <g transform="translate(0 -4)">
-      <use href="#platelet" y="16"/><use href="#platelet"/><use href="#platelet" y="-16"/>
-      <path d="M-14-17 7-23 10-11Z" fill="none" stroke="#e4e0ff" stroke-width="1.5"/>
-      <g fill="white">
-        <circle cx="-14" cy="-17" r="3.5"/><circle cx="7" cy="-23" r="3.5"/>
-        <circle cx="10" cy="-11" r="3.5"/>
-      </g>
-      <use href="#flare" x="29" y="-20"/>
-    </g>
-          </g>
-          <text x="535" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="660" fill="#f3f6fa" letter-spacing="-.6" text-anchor="middle">SwarmAI</text>
-          <text x="535" y="162" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Worktree memory with</text>
-          <text x="535" y="182" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">BM25 and dense n-grams</text>
-          <g transform="translate(745 61)" aria-hidden="true" color="#f1d198">
-            <ellipse rx="95" ry="83" fill="url(#light3)" opacity=".22"/>
-            <ellipse rx="51" ry="13" cy="36" fill="#050b14" opacity=".7"/>
-            <ellipse cy="36" rx="43" ry="9" fill="url(#metal)" stroke="#f1d198" stroke-opacity=".36"/>
-            <ellipse cy="34" rx="43" ry="8" fill="#162132" stroke="#f1d198" stroke-width="1.25"/>
-            <ellipse cy="34" rx="31" ry="4" fill="currentColor" opacity=".22"/>
-    <g transform="translate(-5 -1)" stroke-linejoin="round">
-      <rect x="-28" y="-36" width="60" height="61" rx="6" fill="url(#metal)" stroke="#927b63" transform="rotate(14)"/>
-      <path d="M-34-27Q-34-32-28-32H25Q31-32 31-26V13Q31 19 25 19H-8L-24 34V19H-28Q-34 19-34 13Z"
-        fill="url(#paper)" stroke="#ffe6b2" stroke-width="1.6"/>
-      <path d="M-25-20H19M-25-10H11M-25 0H-5" fill="none" stroke="#ffebc6" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="25" cy="16" r="18" fill="#1d242b" stroke="#ffdf9c" stroke-width="2"/>
-      <path d="M16 16l6 6 12-13" fill="none" stroke="#ffe4b1" stroke-width="3.5" stroke-linecap="round"/>
-      <use href="#flare" x="-30" y="-31"/>
-    </g>
-          </g>
-          <text x="745" y="138" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="660" fill="#f3f6fa" letter-spacing="-.6" text-anchor="middle">VERCODE</text>
-          <text x="745" y="162" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">AI code review with</text>
-          <text x="745" y="182" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="middle">Semgrep and ESLint</text>
-      <path d="M30 203.5H830M405 221V247" stroke="#2b3b4b"/>
-      <use href="#award" x="44" y="233" color="#f1d198"/>
-      <text x="65" y="239" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="650" fill="#f1d198">Credow</text>
-      <text x="151" y="239" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#f3f6fa">FusioniX ’26 · Joint Winner</text>
-      <use href="#award" x="437" y="233" color="#96c7f1"/>
-      <text x="458" y="239" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="650" fill="#96c7f1">DrishtiNet</text>
-      <text x="556" y="239" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f6fa">DeepMind × Cloud ’26 · Regional Finalist</text>
-    </g>
-</svg>
+<rect x=".5" y=".5" width="859" height="279" rx="16" fill="none" stroke="#c8d9f0"/></svg>
