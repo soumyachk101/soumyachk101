@@ -3,24 +3,32 @@
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
 <defs>
 
-  <linearGradient id="satin" x2=".2" y2="1">
-    <stop stop-color="#243242"/><stop offset="1" stop-color="#0d151e"/>
+  <linearGradient id="face" x2="0" y2="1">
+    <stop stop-color="#75c7ff"/><stop offset=".12" stop-color="#1671fe"/>
+    <stop offset=".46" stop-color="#0437d9"/><stop offset=".78" stop-color="#072a9d"/>
+    <stop offset="1" stop-color="#1c8eff"/>
   </linearGradient>
-  <linearGradient id="edge" x2=".85" y2="1">
-    <stop stop-color="#86ddc2" stop-opacity=".73"/><stop offset=".48" stop-color="#324457"/>
-    <stop offset="1" stop-color="#46596b"/>
+  <linearGradient id="sun" x2="0" y2="1">
+    <stop stop-color="#fff4af"/><stop offset=".6" stop-color="#ffbd35"/><stop offset="1" stop-color="#ef850d"/>
   </linearGradient>
-  <radialGradient id="tint" cx="0" cy=".5" r="1">
-    <stop stop-color="#86ddc2" stop-opacity=".17"/><stop offset="1" stop-color="#86ddc2" stop-opacity="0"/>
-  </radialGradient>
 </defs>
-<rect x=".5" y=".5" width="133" height="35" rx="10" fill="url(#satin)" stroke="url(#edge)"/><path d="M10 1.5H124" stroke="#c0deff" stroke-opacity=".09"/>
-  <rect x="1" y="1" width="53" height="34" rx="9" fill="url(#tint)"/>
-  <g transform="translate(10 9)" color="#86ddc2" fill="none" stroke="currentColor"
-     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+
+  <rect x=".5" y="2.5" width="133" height="33" rx="16.0" fill="#012581"/>
+  <rect x=".5" y=".5" width="133" height="33" rx="16.0" fill="url(#face)" stroke="#123caa"/>
+  <rect x="2.1" y="2" width="129.8" height="30" rx="14.4" fill="none" stroke="#8bd2ff" stroke-width="1.25"/>
+  <path d="M7 8Q11 3 18.0 3H117.0" stroke="white" stroke-opacity=".77" fill="none"/>
+
+  <g transform="translate(9 8)" color="#ffffff" fill="none" stroke="currentColor"
+     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="9" cy="9" r="8" fill="currentColor" fill-opacity=".12"/><path d="M7 5.5 12.5 9 7 12.5Z" fill="currentColor" stroke-width=".75"/>
   </g>
-  <text x="34" y="22.6" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600"
-        fill="#f3f6fa">Ensembyte</text>
-<path d="m114 22 8-8m-7 0h7v7" fill="none" stroke="#86ddc2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="31" y="21.75" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.25" font-weight="650"
+        fill="#ffffff">Ensembyte</text>
+
+      <g transform="translate(115 17)">
+        <circle r="10" fill="url(#sun)" stroke="#895300"/>
+        <path d="M-4 4 4-4M-3-4H4V3" fill="none" stroke="#101b34"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><path d="M25 1Q25 6 30 6Q25 6 25 11Q25 6 20 6Q25 6 25 1Z" fill="white"/><circle cx="96" cy="6" r="1" fill="white"/>
 </svg>

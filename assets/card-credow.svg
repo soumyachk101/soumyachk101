@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="274" viewBox="0 0 860 274" role="img" aria-label="Credow · Corporate credit" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Credow · Corporate credit</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="300" viewBox="0 0 860 300" role="img" aria-label="Credow · Finance" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Credow · Finance</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
   @media (prefers-reduced-motion: no-preference) {
-    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
-    .run {animation:turn 1.2s ease-out 1}
-    .check {animation:brighten .85s ease-out 1}
-    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    .notice {animation:settle .66s cubic-bezier(.21,.76,.26,1) 1}
+    .spin {animation:turn 1.2s ease-out 1}
+    .pass {animation:trace 1.2s ease-out 1}
+    @keyframes settle {from {transform:translateY(3px);opacity:.78} to {transform:translateY(0);opacity:1}}
     @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
-    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+    @keyframes trace {from {stroke-dashoffset:30} to {stroke-dashoffset:-314}}
   }
 </style>
 <defs>
@@ -19,95 +19,79 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-  <clipPath id="page"><rect x="1" y="1" width="858" height="272" rx="13"/></clipPath>
-  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
-    <stop stop-color="#f1d198" stop-opacity=".27"/>
-    <stop offset=".58" stop-color="#f1d198" stop-opacity=".07"/>
-    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="frame" x2=".36" y2="1">
-    <stop stop-color="#f1d198" stop-opacity=".65"/>
-    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
+  <clipPath id="cover"><rect width="180" height="240" rx="4"/></clipPath>
+  <clipPath id="interface"><rect width="420" height="74" rx="10"/></clipPath>
+  <linearGradient id="spine">
+    <stop stop-color="#101a34" stop-opacity=".55"/>
+    <stop offset=".016" stop-color="#fff" stop-opacity=".19"/>
+    <stop offset=".028" stop-color="#fff" stop-opacity=".36"/>
+    <stop offset=".045" stop-color="#090c22" stop-opacity=".03"/>
+    <stop offset=".058" stop-color="#0d1532" stop-opacity=".22"/>
+    <stop offset=".068" stop-color="#fff" stop-opacity=".24"/>
+    <stop offset=".082" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".96" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".985" stop-color="#fff" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#132137" stop-opacity=".22"/>
   </linearGradient>
-  <linearGradient id="header">
-    <stop stop-color="#f1d198" stop-opacity=".12"/>
-    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
+  <linearGradient id="pages" x2="0" y2="1">
+    <stop stop-color="#c3bac3"/><stop offset=".25" stop-color="#fff9ec"/>
+    <stop offset=".31" stop-color="#cfc7c3"/><stop offset=".5" stop-color="#faf4ee"/>
+    <stop offset=".67" stop-color="#c1bcbe"/><stop offset=".84" stop-color="#f4f0e7"/>
+    <stop offset="1" stop-color="#a19aa2"/>
   </linearGradient>
-  <linearGradient id="track">
-    <stop stop-color="#f1d198" stop-opacity=".18"/>
-    <stop offset="1" stop-color="#f1d198" stop-opacity=".035"/>
-  </linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
-    <stop stop-color="#f1d198" stop-opacity=".36"/>
-    <stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
-  </linearGradient>
-</defs>
-<desc>Issue corporate credit on Algorand. Claim via x402. Save the rest in a vault. TypeScript  /  Algorand. FusioniX ’26 · Joint Winner Example credit claim and vault allocation.</desc>
-<rect x=".5" y=".5" width="859" height="273" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
-<g clip-path="url(#page)">
-<rect width="860" height="274" fill="url(#backlight)"/>
-    <path transform="translate(33 26)" d="M1 3H17V15H1ZM1 7H17M4 11H7" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="61" y="40" fill="#f1d198" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">CORPORATE CREDIT</text>
-    <text x="30" y="98" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">Credow</text>
-    <text x="33" y="136" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Issue corporate credit on Algorand.</text>
-    <text x="33" y="161" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Claim via x402. Save the rest in a vault.</text>
-    <path d="M33 181.5H375" stroke="url(#rule)"/>
-    <path transform="translate(33 196)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="61" y="210" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript  /  Algorand</text>
-    <path transform="translate(33 230)" d="M4 2h10v4q0 6-5 6T4 6ZM4 4H1q0 6 5 6m8-6h3q0 6-5 6M9 12v4m-4 1h8" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="244" fill="#f1d198" font-size="15" font-weight="600" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">FusioniX ’26 · Joint Winner</text>
-  <g transform="translate(414 28)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
-    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
-    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
-    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
-    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
-    <path d="M1 44.5H415" stroke="#334352"/>
-    <path transform="translate(17 13)" d="M1 3H17V15H1ZM1 7H17M4 11H7" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Treasury</text>
-    <text x="398" y="27" fill="#f1d198" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Algorand</text>
-      <defs>
-        <linearGradient id="credit-metal" x2="1" y2=".84">
-          <stop stop-color="#735b40"/><stop offset=".32" stop-color="#362d27"/>
-          <stop offset=".68" stop-color="#19191d"/><stop offset="1" stop-color="#493827"/>
-        </linearGradient>
-        <linearGradient id="credit-foil" x2=".84" y2="1">
-          <stop stop-color="#ffefc8"/><stop offset=".31" stop-color="#b98a53"/>
-          <stop offset=".56" stop-color="#ffe6aa"/><stop offset="1" stop-color="#c69355"/>
-        </linearGradient>
-        <clipPath id="credit-face"><rect width="218" height="136" rx="12"/></clipPath>
-      </defs>
-      <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-        <g transform="translate(18 63)">
-          <rect y="4" width="218" height="136" rx="12" fill="#05080e"/>
-          <rect width="218" height="136" rx="12" fill="url(#credit-metal)" stroke="url(#credit-foil)"/>
-          <g clip-path="url(#credit-face)" fill="none" stroke="url(#credit-foil)" stroke-width=".8" opacity=".6">
-            <path d="M64 149C183 57 83 81 164-9"/><path d="M71 149C186 57 87 81 169-9"/><path d="M78 149C189 57 91 81 174-9"/><path d="M85 149C192 57 95 81 179-9"/><path d="M92 149C195 57 99 81 184-9"/><path d="M99 149C198 57 103 81 189-9"/><path d="M106 149C201 57 107 81 194-9"/><path d="M113 149C204 57 111 81 199-9"/><path d="M120 149C207 57 115 81 204-9"/><path d="M127 149C210 57 119 81 209-9"/><path d="M134 149C213 57 123 81 214-9"/><path d="M141 149C216 57 127 81 219-9"/><path d="M148 149C219 57 131 81 224-9"/><path d="M155 149C222 57 135 81 229-9"/><path d="M162 149C225 57 139 81 234-9"/><path d="M169 149C228 57 143 81 239-9"/><path d="M176 149C231 57 147 81 244-9"/><path d="M183 149C234 57 151 81 249-9"/><path d="M190 149C237 57 155 81 254-9"/><path d="M197 149C240 57 159 81 259-9"/><path d="M204 149C243 57 163 81 264-9"/><path d="M211 149C246 57 167 81 269-9"/><path d="M218 149C249 57 171 81 274-9"/><path d="M225 149C252 57 175 81 279-9"/><path d="M232 149C255 57 179 81 284-9"/><path d="M239 149C258 57 183 81 289-9"/><path d="M246 149C261 57 187 81 294-9"/><path d="M253 149C264 57 191 81 299-9"/>
-          </g>
-          <text x="15" y="33" font-size="22" font-weight="700" fill="#fff1d7" letter-spacing="-.7">Credow</text>
-          <g transform="translate(17 53)">
-            <rect width="34" height="26" rx="5" fill="url(#credit-foil)" stroke="#ffe39d"/>
-            <path d="M0 9H10M0 17H10M24 9H34M24 17H34M9 0L12 5M25 0L22 5M9 26L12 21M25 26L22 21
-                     M10 8Q10 5 13 5H21Q24 5 24 8V18Q24 21 21 21H13Q10 21 10 18Z"
-                  fill="none" stroke="#73512a"/>
-          </g>
-          <path d="M62 62Q65 66 62 70M66 59Q71 66 66 73M70 56Q77 66 70 76"
-                fill="none" stroke="#f1d198" stroke-width="1.8" stroke-linecap="round"/>
-          <g fill="#fff3d8"><circle cx="18" cy="112" r="2.35"/><circle cx="26" cy="112" r="2.35"/><circle cx="34" cy="112" r="2.35"/><circle cx="42" cy="112" r="2.35"/><circle cx="64" cy="112" r="2.35"/><circle cx="72" cy="112" r="2.35"/><circle cx="80" cy="112" r="2.35"/><circle cx="88" cy="112" r="2.35"/><circle cx="110" cy="112" r="2.35"/><circle cx="118" cy="112" r="2.35"/><circle cx="126" cy="112" r="2.35"/><circle cx="134" cy="112" r="2.35"/><circle cx="156" cy="112" r="2.35"/><circle cx="164" cy="112" r="2.35"/><circle cx="172" cy="112" r="2.35"/><circle cx="180" cy="112" r="2.35"/></g>
+  <filter id="penumbra" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+  <filter id="near" x="-20%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+      <linearGradient id="paper" x2=".87" y2=".28">
+        <stop stop-color="#d6f0e9"/><stop offset=".6" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#f8fbff"/>
+      </linearGradient>
+    </defs>
+      <desc>Teams claim corporate credit on Algorand via x402. Unused credit earns yield in a vault. TypeScript · Algorand. FusioniX ’26 · Joint Winner Example credit claim and vault allocation.</desc>
+      <rect x=".75" y=".75" width="858.5" height="298.5" rx="16"
+            fill="url(#paper)" stroke="#c8d9f0" stroke-width="1.5"/>
+      <g transform="translate(49 27) scale(1) rotate(4 90 120)" aria-hidden="true">
+        <rect x="3" y="13" width="178" height="237" rx="7" fill="#122449" opacity=".23" filter="url(#penumbra)"/>
+        <rect x="0" y="8" width="179" height="239" rx="6" fill="#0c1630" opacity=".26" filter="url(#near)"/>
+        <rect y="7" width="180" height="240" rx="4" fill="#acffdf"/>
+        <path d="M5 236h172v8H12q-7 0-7-4Z" fill="url(#pages)"/>
+        <g clip-path="url(#cover)">
+          <image x="0" y="0" width="180" height="240" preserveAspectRatio="xMidYMid meet" href="data:image/webp;base64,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"/>
+          <path d="M20 29H166" stroke="#acffdf" stroke-width="1" opacity=".85"/>
+          <text x="20" y="23" fill="#acffdf" font-size="13.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0.3" text-anchor="start">No. 04</text>
+          <text x="166" y="23" fill="#acffdf" font-size="13.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="1.2" text-anchor="end">SC</text>
+          <text x="93" y="57" fill="#acffdf" font-size="32" font-weight="700" font-family="Georgia, 'Times New Roman', serif" letter-spacing="-0.9" text-anchor="middle">Credow</text>
+          <text x="93" y="73" fill="#acffdf" font-size="9.75" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0.9" text-anchor="middle">FINANCE</text>
+          <rect width="180" height="240" fill="url(#spine)"/>
         </g>
-        <g class="notice">
-          <text x="255" y="83" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="550"
-                letter-spacing=".9" fill="#b1bfce">QUICK ACTIONS</text>
-          <rect x="254" y="97" width="144" height="43" rx="9" fill="#f1d198"/>
-          <path d="M280 109v13m-5-5 5 5 5-5M272 123v4h16v-4"
-                fill="none" stroke="#362610" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="299" y="124" font-size="16" font-weight="650" fill="#271c0f">x402 claim</text>
-          <rect x="254" y="151" width="144" height="43" rx="9" fill="#1b212b" stroke="#435061"/>
-          <g transform="translate(271 164)" fill="none" stroke="#f1d198" stroke-width="1.5">
-            <rect width="18" height="17" rx="3"/><circle cx="8" cy="8.5" r="4"/>
-            <path d="M8 5v7M4 8.5h8M15 5v7"/>
-          </g>
-          <text x="299" y="178" font-size="16" font-weight="600" fill="#f3f6fa">Yield vault</text>
-        </g>
+        <rect x=".5" y=".5" width="179" height="239" rx="4" fill="none" stroke="#0e2048" opacity=".24"/>
+        <path d="M2 12V4Q2 1 6 1H175" fill="none" stroke="#fff" opacity=".48"/>
       </g>
-  </g>
-</g>
-</svg>
+      <text x="272" y="86" fill="#101b34" font-size="46" font-weight="700" font-family="Georgia, 'Times New Roman', serif" letter-spacing="-1.5" text-anchor="start">Credow</text>
+<text x="273" y="40" fill="#087360" font-size="14" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0.4" text-anchor="start">TypeScript · Algorand</text>
+<text x="273" y="121" fill="#475a77" font-size="19" font-weight="450" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Teams claim corporate credit on Algorand via x402.</text>
+<text x="273" y="147" fill="#475a77" font-size="19" font-weight="450" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Unused credit earns yield in a vault.</text>
+<text x="821" y="39" fill="#825009" font-size="15" font-weight="630" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">FusioniX ’26 · Joint Winner</text>
+      <g transform="translate(272 177) scale(1.305)" aria-hidden="true">
+        <rect y="3" width="420" height="74" rx="10" fill="#122a50" opacity=".035"/>
+        <rect width="420" height="74" rx="10" fill="#fff" stroke="#cad8eb"/>
+        <g clip-path="url(#interface)">
+      <rect x="15" y="13" width="77" height="48" rx="6" fill="#0c514b"/>
+      <path d="M42 60 89 20M55 60 91 30M68 60 91 42" stroke="#58a68f" fill="none"/>
+      <rect x="23" y="22" width="16" height="12" rx="2" fill="#ffe7a8"/>
+      <path d="M30 22V34M23 28H39" stroke="#b99456"/>
+      <path d="M25 50H58" stroke="#fff" stroke-linecap="round" stroke-width="2.5" stroke-dasharray=".1 4"/>
+      <text x="105" y="33" fill="#101b34" font-size="16.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Treasury</text>
+      <text x="105" y="52" fill="#475a77" font-size="13.5" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Algorand</text>
+      <g class="notice">
+        <rect x="192" y="19" width="103" height="36" rx="8" fill="#086757"/>
+        <text x="244" y="42" fill="white" font-size="14.5" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="middle">x402 claim</text>
+        <rect x="304" y="19" width="103" height="36" rx="8" fill="#f4fafe" stroke="#cad8eb"/>
+        <text x="355" y="42" fill="#101b34" font-size="14.5" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="middle">Yield vault</text>
+      </g>
+    </g>
+      </g>
+    </svg>

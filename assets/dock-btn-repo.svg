@@ -2,19 +2,10 @@
 <title>Repository</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
 <defs>
-
-  <linearGradient id="gPlate" x2=".94" y2="1">
-    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
-    <stop offset="1" stop-color="#0e1722"/>
-  </linearGradient>
-  <linearGradient id="gRim" x2=".65" y2="1">
-    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
-    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
-  </linearGradient>
 </defs>
 
-<rect x=".5" y=".5" width="145" height="35" rx="10" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M10 1.5H136" stroke="#c0deff" stroke-opacity=".09"/>
-<path transform="translate(12 9)" d="M2 15V3q0-2 2-2h12v12H4a2 2 0 0 0 0 4h12 M6 1v7l2.5-2L11 8V1" fill="none" stroke="#f1d198" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="39" y="23" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa" font-size="13" font-weight="600">Repository</text>
-<path transform="translate(122 13)" d="M0 9 9 0M2 0h7v7" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x=".5" y=".5" width="145" height="35" rx="9" fill="#ffffff" stroke="#9bb4da"/>
+<path transform="translate(12 9)" d="M2 15V3q0-2 2-2h12v12H4a2 2 0 0 0 0 4h12 M6 1v7l2.5-2L11 8V1" fill="none" stroke="#1c5ac3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39" y="23" fill="#101b34" font-size="13" font-weight="600" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Repository</text>
+<path transform="translate(122 13)" d="M0 9 9 0M2 0h7v7" fill="none" stroke="#1c5ac3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

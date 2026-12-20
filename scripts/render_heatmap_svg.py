@@ -1,8 +1,8 @@
-"""Render glass contribution tiles above a week-aligned GitHub activity trace.
+"""Render a calendar of blue daily cells above a week-aligned GitHub activity trace.
 
-[INPUT]: data/contributions.json supplies the dated contribution series and summaries.
-[OUTPUT]: build_svg returns SVG text. main writes contrib-heatmap.svg.
-[POS]: Profile artwork renderer using the shared SVG theme.
+[INPUT]: GitHub records supply dated counts and summaries. main loads them from data/contributions.json.
+[OUTPUT]: build_svg returns SVG text with an optional static variant. main writes contrib-heatmap.svg.
+[POS]: The calendar and graph share the portfolio chart palette and Fraunces figures.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 from __future__ import annotations
@@ -15,7 +15,19 @@ from pathlib import Path
 from statistics import median
 from xml.sax.saxutils import escape
 
-from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
+from bengal_print import (
+    BLUE,
+    INK,
+    MUTED,
+    PAPER,
+    RULE,
+    TEAL,
+    chart_sheet,
+    figure,
+    figure_style,
+    heading,
+)
+from theme import SANS, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "contributions.json"
@@ -23,7 +35,7 @@ OUT_PATH = ROOT / "contrib-heatmap.svg"
 
 W, H = 860, 423
 LEFT, RIGHT = 64, 834
-LEVEL_COLORS = ("#101925", "#397e77", "#49a291", "#76cfb6", "#b2f4d8")
+LEVEL_COLORS = ("#f9fbff", "#b2d3ff", "#579dff", "#1d61d9", "#133389")
 MONTH_NAMES = (
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -64,8 +76,8 @@ def percentile_tiers(days: list[dict]) -> list[int]:
 
 def _weekly_trace(weekly: list[int | None], peak: int, static: bool) -> str:
     left, right, top, baseline = LEFT, RIGHT, 298, 350
-    parts = [f'<path d="M{left} {top}H{right}" stroke="{P("rule")}" stroke-dasharray="2 4"/>',
-             f'<path d="M{left} {baseline}H{right}" stroke="{P("rule_hi")}"/>']
+    parts = [f'<path d="M{left} {top}H{right}" stroke="{RULE}" stroke-dasharray="2 4"/>',
+             f'<path d="M{left} {baseline}H{right}" stroke="{RULE}"/>']
     step = (right - left) / max(1, len(weekly))
     for recorded, run in groupby(enumerate(weekly), key=lambda item: item[1] is not None):
         if not recorded:
@@ -75,19 +87,19 @@ def _weekly_trace(weekly: list[int | None], peak: int, static: bool) -> str:
                   for col, value in run]
         if len(points) == 1:
             x, y = points[0]
-            parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{P("sage_hi")}"/>')
+            parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{TEAL}"/>')
             continue
         line = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in points)
         parts.append(f'<path d="{line} V{baseline} H{points[0][0]:.2f}Z" fill="url(#weekly-ink)"/>')
-        parts.append(f'<path d="{line}" fill="none" stroke="{P("sage_hi")}" stroke-width="1.6" stroke-linejoin="round"/>')
+        parts.append(f'<path d="{line}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round"/>')
         if not static:
-            parts.append(f'<path d="{line}" fill="none" stroke="{P("ink")}" stroke-opacity=".55" '
+            parts.append(f'<path d="{line}" fill="none" stroke="{INK}" stroke-opacity=".55" '
                          'stroke-width="1.6" stroke-linejoin="round" clip-path="url(#weekly-glint)"/>')
     if peak:
         for col, value in enumerate(weekly):
             if value == peak:
                 x = left + (col + .5) * step
-                parts.append(f'<circle cx="{x:.2f}" cy="{top}" r="4.25" fill="{P("champagne")}" stroke="{P("well")}" stroke-width="1.8"/>')
+                parts.append(f'<circle cx="{x:.2f}" cy="{top}" r="4.25" fill="#e29529" stroke="{PAPER}" stroke-width="1.8"/>')
     return "\n".join(parts)
 
 
@@ -103,7 +115,7 @@ def _calendar(weeks, first, last, grid_start, best_date, peak) -> str:
     for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         baseline = y + row * row_step + cell / 2 + 3
         parts.append(f'<text x="{left - 9}" y="{baseline:.1f}" text-anchor="end" '
-                     f'font-size="12" fill="{P("subtle")}">{label}</text>')
+                     f'font-size="12" fill="{MUTED}">{label}</text>')
 
     for col in range(len(weeks)):
         week = weeks[col]
@@ -121,7 +133,7 @@ def _calendar(weeks, first, last, grid_start, best_date, peak) -> str:
         pad = min(1.4, (pitch - cell) / 2)
         frame_width = cell + 2 * pad
         frame_height = 6 * row_step + cell + 2 * pad
-        stroke = f' stroke="{P("champagne")}" stroke-width="1.6"' if is_peak else ""
+        stroke = ' stroke="#dd852a" stroke-width="1.6"' if is_peak else ""
         parts.append(f'<g><title>{summary}</title><rect x="{x - pad:.1f}" y="{y - pad:.1f}" '
                      f'width="{frame_width:.1f}" height="{frame_height:.1f}" rx="3" '
                      f'fill="transparent"{stroke}/>')
@@ -140,20 +152,20 @@ def _calendar(weeks, first, last, grid_start, best_date, peak) -> str:
                              f'<rect x="{x:.1f}" y="{cy:.1f}" width="{cell:.1f}" '
                              f'height="{cell:.1f}" fill="transparent"/>'
                              f'<path d="M{center - cell * .2:.1f} {cy + cell * .7:.1f} '
-                             f'l{cell * .4:.1f} {-cell * .4:.1f}" stroke="{P("subtle")}"/></g>')
+                             f'l{cell * .4:.1f} {-cell * .4:.1f}" stroke="{MUTED}"/></g>')
                 continue
             date, count, tier = week[row]
             border = ""
             if date == best_date:
-                border = f' stroke="{P("ink")}" stroke-width="2.1"'
+                border = f' stroke="{INK}" stroke-width="2.1"'
             elif tier == 0:
-                border = f' stroke="{P("rule_hi")}" stroke-width=".8"'
+                border = f' stroke="{RULE}" stroke-width=".8"'
             parts.append(f'<rect x="{x:.1f}" y="{cy:.1f}" width="{cell:.1f}" '
-                         f'height="{cell:.1f}" rx="2.5" fill="url(#tier{tier})"{border}>'
+                         f'height="{cell:.1f}" rx="6" fill="{LEVEL_COLORS[tier]}"{border}>'
                          f'<title>{escape(date)}: {count:,} contributions</title></rect>')
             if date == best_date:
                 parts.append(f'<circle cx="{center:.1f}" cy="{cy+cell/2:.1f}" r="3.2" '
-                             f'fill="{P("well")}" pointer-events="none"/>')
+                             f'fill="#ffcf54" pointer-events="none"/>')
         parts.append('</g>')
 
     # A Sunday column can contain two months. Keep both labels on the plate.
@@ -172,8 +184,7 @@ def _calendar(weeks, first, last, grid_start, best_date, peak) -> str:
     return "\n".join(parts)
 
 
-def build_svg(data: dict) -> str:
-    static = os.environ.get("STATIC") == "1"
+def build_svg(data: dict, static: bool = False) -> str:
     days = sorted(data.get("days") or [], key=lambda day: day["date"])
     observed = [day for day in days if day.get("count") is not None]
     recorded_total = sum(int(day["count"]) for day in observed)
@@ -225,21 +236,8 @@ def build_svg(data: dict) -> str:
                 peak_note = f"{ties} weeks tied for peak"
 
     css = ""
-    defs = f"""<radialGradient id="backlight" cx=".09" cy=".15" r=".47">
-  <stop stop-color="{P('sage_hi')}" stop-opacity=".12"/><stop offset="1" stop-color="{P('sage_hi')}" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="28" x2="832">
-  <stop stop-color="{P("sage_hi")}" stop-opacity=".72"/><stop offset=".53" stop-color="{P('rule_hi')}"/>
-  <stop offset="1" stop-color="{P('rule')}"/>
-</linearGradient>
-<linearGradient id="weekly-ink" x2="0" y2="1">
-  <stop stop-color="{P("sage")}" stop-opacity=".5"/>
-  <stop offset="1" stop-color="{P("sage")}" stop-opacity=".05"/>
-</linearGradient>"""
-    for index, color in enumerate(LEVEL_COLORS):
-        defs += f"""<linearGradient id="tier{index}" x2=".28" y2="1">
-  <stop stop-color="{color}"/><stop offset=".44" stop-color="{color}" stop-opacity=".99"/>
-  <stop offset=".45" stop-color="{color}" stop-opacity=".88"/><stop offset="1" stop-color="{color}" stop-opacity=".73"/>
+    defs = """<linearGradient id="weekly-ink" x2="0" y2="1">
+  <stop stop-color="#4394ff" stop-opacity=".42"/><stop offset="1" stop-color="#72aeff" stop-opacity=".03"/>
 </linearGradient>"""
     if not static:
         defs += '<clipPath id="weekly-glint"><rect class="sweep" x="-50" y="291" width="45" height="63"/></clipPath>'
@@ -257,30 +255,23 @@ def build_svg(data: dict) -> str:
     )
     parts = [
         open_svg(W, H, title=f"GitHub contribution calendar: {total_label} contributions",
-                 extra_defs=defs, extra_css=css),
+                 extra_defs=defs + figure_style(), extra_css=css),
         f"<desc>{summary}</desc>",
-        chassis_rect(W, H, rx=14),
-        f'<g font-family="{SANS}" fill="{P("ink")}">',
-        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="13" fill="url(#backlight)"/>',
-        (f'<g transform="translate(29 20)" fill="{P("sage_hi")}">'
-         '<rect width="9" height="9" rx="2" opacity=".5"/><rect x="12" width="9" height="9" rx="2" opacity=".8"/>'
-         '<rect y="12" width="9" height="9" rx="2" opacity=".72"/><rect x="12" y="12" width="9" height="9" rx="2"/></g>'),
-        '<text x="64" y="40" font-size="26" font-weight="660" letter-spacing="-.6">GitHub contributions</text>',
-        f'<text x="832" y="38" font-family="{MONO}" text-anchor="end" font-size="14" fill="{P("muted")}">{period}</text>',
-        '<path d="M28 58.5H832" stroke="url(#line)"/>',
+        chart_sheet(H),
+        f'<g font-family="{SANS}" fill="{INK}">',
+        heading("GitHub contributions", period),
     ]
     for x, width, value, label, accent in (
-        (28, 169, total_label, measured, "sage_hi"),
-        (217, 126, active_label, "Active days", "ink"),
-        (361, 118, mean_day, "Daily mean", "ink"),
-        (507, 170, best_label, best_day, "champagne"),
-        (697, 136, streak_label, "Streak in days", "ink"),
+        (28, 169, total_label, measured, BLUE),
+        (217, 126, active_label, "Active days", INK),
+        (361, 118, mean_day, "Daily mean", INK),
+        (507, 170, best_label, best_day, INK),
+        (697, 136, streak_label, "Streak in days", INK),
     ):
         size = min(38, width / (.62 * len(value)))
-        parts.append(f'<text x="{x-1}" y="104" font-size="{size:.1f}" font-weight="660" letter-spacing="-1" '
-                     f'fill="{P(accent)}">{escape(value)}</text>')
-        parts.append(f'<text x="{x}" y="129" font-size="16" fill="{P("muted")}">{label}</text>')
-    parts.append(f'<g font-family="{MONO}" fill="{P("muted")}" font-size="12">')
+        parts.append(figure(x-1,108,value,size,accent))
+        parts.append(f'<text x="{x}" y="132" font-size="16" fill="{MUTED}">{label}</text>')
+    parts.append(f'<g font-family="{SANS}" fill="{MUTED}" font-size="12">')
     if weeks:
         parts.append(_calendar(weeks, first, last, grid_start, best_date, peak))
         parts.append(_weekly_trace(weekly, peak, static))
@@ -288,24 +279,24 @@ def build_svg(data: dict) -> str:
         parts.append('<text x="430" y="250" text-anchor="middle" font-size="17">No contribution data</text>')
 
     parts.extend([
-        f'<text x="28" y="376" fill="{P("ink")}" font-family="{SANS}" font-size="16" font-weight="600">Weekly totals</text>',
+        f'<text x="28" y="376" fill="{INK}" font-family="{SANS}" font-size="16" font-weight="600">Weekly totals</text>',
         '<text x="150" y="376">Square root scale</text>',
         f'<text x="832" y="376" text-anchor="end">Median {median_label} · Peak {peak_label} · {peak_note}</text>',
     ])
     if best_date:
-        parts.append(f'<rect x="28" y="392" width="12" height="12" rx="2.5" fill="url(#tier4)" stroke="{P("ink")}" stroke-width="2"/>')
-        parts.append(f'<circle cx="34" cy="398" r="3.2" fill="{P("well")}"/>')
+        parts.append(f'<rect x="28" y="392" width="12" height="12" rx="6" fill="{LEVEL_COLORS[4]}" stroke="{INK}" stroke-width="2"/>')
+        parts.append('<circle cx="34" cy="398" r="3.2" fill="#ffcf54"/>')
         parts.append('<text x="48" y="403">Best day</text>')
     if peak:
-        parts.append(f'<rect x="126" y="391" width="8" height="15" rx="2" fill="none" stroke="{P("champagne")}"/>')
+        parts.append('<rect x="126" y="391" width="8" height="15" rx="2" fill="none" stroke="#dd852a"/>')
         parts.append('<text x="142" y="403">Peak week</text>')
     if has_missing:
-        parts.append(f'<path d="M228 402l6-7" stroke="{P("subtle")}"/><text x="241" y="403">Missing</text>')
+        parts.append(f'<path d="M228 402l6-7" stroke="{MUTED}"/><text x="241" y="403">Missing</text>')
     parts.append('<text x="652" y="403" text-anchor="end">Daily percentile</text>')
     parts.append('<text x="684" y="403" text-anchor="end">0</text>')
     for i in range(len(LEVEL_COLORS)):
-        border = f' stroke="{P("rule_hi")}" stroke-width=".8"' if i == 0 else ""
-        parts.append(f'<rect x="{692 + 19 * i}" y="391" width="14" height="14" rx="2.5" fill="url(#tier{i})"{border}/>')
+        border = f' stroke="{RULE}" stroke-width=".8"' if i == 0 else ""
+        parts.append(f'<rect x="{692 + 19 * i}" y="391" width="14" height="14" rx="6" fill="{LEVEL_COLORS[i]}"{border}/>')
     parts.append('<text x="832" y="403" text-anchor="end">More</text></g></g>')
     parts.append(close_svg())
     return "\n".join(parts)
@@ -313,7 +304,8 @@ def build_svg(data: dict) -> str:
 
 def main() -> None:
     data = load_data()
-    OUT_PATH.write_text(build_svg(data), encoding="utf-8")
+    static = os.environ.get("STATIC") == "1"
+    OUT_PATH.write_text(build_svg(data, static=static), encoding="utf-8")
     print(f"Wrote {OUT_PATH}")
 
 

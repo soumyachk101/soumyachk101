@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="270" viewBox="0 0 860 270" role="img" aria-label="Language mix · Rust 66%, TypeScript 8%, Swift 25%, Python 1%, Go / C++ 0%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Language mix · Rust 66%, TypeScript 8%, Swift 25%, Python 1%, Go / C++ 0%</title>
-<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion:no-preference){
-                 @keyframes lower {from {transform:translateY(-4px)} to {transform:translateY(0)}}
-                 .tiles {animation:lower .9s ease-out 1}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="860" height="228" viewBox="0 0 860 228" role="img" aria-label="Language mix" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Language mix</title>
+<style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}@media (prefers-reduced-motion:no-preference){@keyframes raise {from {transform:translateY(4px)} to {transform:translateY(0)}}
+                           .legend {animation:raise .6s ease-out 1}}</style>
 <defs>
   <linearGradient id="gPlate" x2=".94" y2="1">
     <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
@@ -12,65 +11,52 @@
     <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
     <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
   </linearGradient>
-<clipPath id="page"><rect x="1" y="1" width="858" height="268" rx="13"/></clipPath>
-  <linearGradient id="edge" x2="1" y2=".1">
-    <stop stop-color="#80c4e8"/><stop offset=".2" stop-color="#24475c"/>
-    <stop offset=".5" stop-color="#83d3cb"/><stop offset=".51" stop-color="#0f283a"/>
-    <stop offset=".87" stop-color="#1a3852"/><stop offset="1" stop-color="#5582a0"/>
-  </linearGradient>
-  <g id="tile">
-    <path d="M-14 0L0 7.8 14 0v7L0 15-14 7Z" fill="currentColor"/>
-    <path d="M-14 0L0 7.8V15L-14 7Z" fill="#011324" opacity=".49"/>
-    <path d="M14 0L0 7.8V15L14 7Z" fill="#091421" opacity=".7"/>
-    <path d="M-14 0L0-7.8 14 0 0 7.8Z" fill="currentColor"/>
-    <path d="M-14 0L0-7.8 14 0 0 7.8Z" fill="url(#facet)"/>
-    <path d="M-14 0L0 7.8 14 0" stroke="#fff" stroke-width=".65" stroke-opacity=".65" fill="none"/>
-  </g>
-  <linearGradient id="facet" x2=".2" y2="1">
-    <stop stop-color="white" stop-opacity=".45"/><stop offset=".5" stop-color="white" stop-opacity=".05"/>
-    <stop offset="1" stop-color="#091823" stop-opacity=".2"/>
-  </linearGradient>
-  <radialGradient id="light"><stop stop-color="#255568"/><stop offset="1" stop-color="#193446" stop-opacity="0"/></radialGradient>
-</defs>
-<desc>GitHub Linguist byte shares for five groups across selected public repositories. One tile per percentage point.</desc>
-<rect x=".5" y=".5" width="859" height="269" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H846" stroke="#c0deff" stroke-opacity=".09"/>
+<clipPath id="page"><rect width="860" height="228" rx="16"/></clipPath>
+      <linearGradient id="wash" x2=".86" y2="1">
+        <stop stop-color="#eaf3ff"/><stop offset=".35" stop-color="#fff"/>
+        <stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#edf5ff"/>
+      </linearGradient>
+      <pattern id="points" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r=".9" fill="#9abef8"/>
+      </pattern>
+    <style>@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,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) format('woff2');font-weight:500}.figure{font-family:Fraunces,Georgia,serif;font-weight:500;font-variant-numeric:lining-nums proportional-nums;letter-spacing:-.055em}</style><clipPath id="shares"><rect x="30" y="78" width="800" height="17" rx="8.5"/></clipPath></defs>
+<desc>Rust 66%, TypeScript 8%, Swift 25%, Python 1%, Go / C++ 0%. Share of bytes across the five language groups shown.</desc>
+<rect width="860" height="228" rx="16" fill="#ffffff"/>
 <g clip-path="url(#page)">
-      <ellipse cx="166" cy="150" rx="222" ry="158" fill="url(#light)" opacity=".68"/>
-      <text x="29" y="42" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#f3f6fa" letter-spacing="-.8">Language mix</text>
-      <g transform="translate(12 -18) scale(.9 .815)" aria-hidden="true">
-        <path d="M21 194L184 102 347 194v13l-163 93-163-93Z" fill="url(#edge)"/>
-        <path d="M21 194L184 102 347 194 184 286Z" fill="#061523" stroke="#94bdce"/>
-        <path d="M21 195L184 287 347 195" fill="none" stroke="#bce7fa" stroke-opacity=".68"/>
-        <path d="M27 204L184 293 341 204" fill="none" stroke="#bce7fa" stroke-dasharray="1.4 4" stroke-width="3"/>
-        <g class="tiles"><use href="#tile" x="184" y="107.0" color="#86ddc2"/><use href="#tile" x="199" y="115.5" color="#86ddc2"/><use href="#tile" x="214" y="124.0" color="#86ddc2"/><use href="#tile" x="229" y="132.5" color="#86ddc2"/><use href="#tile" x="244" y="141.0" color="#86ddc2"/><use href="#tile" x="259" y="149.5" color="#86ddc2"/><use href="#tile" x="274" y="158.0" color="#86ddc2"/><use href="#tile" x="289" y="166.5" color="#86ddc2"/><use href="#tile" x="304" y="175.0" color="#86ddc2"/><use href="#tile" x="319" y="183.5" color="#86ddc2"/><use href="#tile" x="169" y="115.5" color="#86ddc2"/><use href="#tile" x="184" y="124.0" color="#86ddc2"/><use href="#tile" x="199" y="132.5" color="#86ddc2"/><use href="#tile" x="214" y="141.0" color="#86ddc2"/><use href="#tile" x="229" y="149.5" color="#86ddc2"/><use href="#tile" x="244" y="158.0" color="#86ddc2"/><use href="#tile" x="259" y="166.5" color="#86ddc2"/><use href="#tile" x="274" y="175.0" color="#86ddc2"/><use href="#tile" x="289" y="183.5" color="#86ddc2"/><use href="#tile" x="304" y="192.0" color="#86ddc2"/><use href="#tile" x="154" y="124.0" color="#86ddc2"/><use href="#tile" x="169" y="132.5" color="#86ddc2"/><use href="#tile" x="184" y="141.0" color="#86ddc2"/><use href="#tile" x="199" y="149.5" color="#86ddc2"/><use href="#tile" x="214" y="158.0" color="#86ddc2"/><use href="#tile" x="229" y="166.5" color="#86ddc2"/><use href="#tile" x="244" y="175.0" color="#86ddc2"/><use href="#tile" x="259" y="183.5" color="#86ddc2"/><use href="#tile" x="274" y="192.0" color="#86ddc2"/><use href="#tile" x="289" y="200.5" color="#86ddc2"/><use href="#tile" x="139" y="132.5" color="#86ddc2"/><use href="#tile" x="154" y="141.0" color="#86ddc2"/><use href="#tile" x="169" y="149.5" color="#86ddc2"/><use href="#tile" x="184" y="158.0" color="#86ddc2"/><use href="#tile" x="199" y="166.5" color="#86ddc2"/><use href="#tile" x="214" y="175.0" color="#86ddc2"/><use href="#tile" x="229" y="183.5" color="#86ddc2"/><use href="#tile" x="244" y="192.0" color="#86ddc2"/><use href="#tile" x="259" y="200.5" color="#86ddc2"/><use href="#tile" x="274" y="209.0" color="#86ddc2"/><use href="#tile" x="124" y="141.0" color="#86ddc2"/><use href="#tile" x="139" y="149.5" color="#86ddc2"/><use href="#tile" x="154" y="158.0" color="#86ddc2"/><use href="#tile" x="169" y="166.5" color="#86ddc2"/><use href="#tile" x="184" y="175.0" color="#86ddc2"/><use href="#tile" x="199" y="183.5" color="#86ddc2"/><use href="#tile" x="214" y="192.0" color="#86ddc2"/><use href="#tile" x="229" y="200.5" color="#86ddc2"/><use href="#tile" x="244" y="209.0" color="#86ddc2"/><use href="#tile" x="259" y="217.5" color="#86ddc2"/><use href="#tile" x="109" y="149.5" color="#86ddc2"/><use href="#tile" x="124" y="158.0" color="#86ddc2"/><use href="#tile" x="139" y="166.5" color="#86ddc2"/><use href="#tile" x="154" y="175.0" color="#86ddc2"/><use href="#tile" x="169" y="183.5" color="#86ddc2"/><use href="#tile" x="184" y="192.0" color="#86ddc2"/><use href="#tile" x="199" y="200.5" color="#86ddc2"/><use href="#tile" x="214" y="209.0" color="#86ddc2"/><use href="#tile" x="229" y="217.5" color="#86ddc2"/><use href="#tile" x="244" y="226.0" color="#86ddc2"/><use href="#tile" x="94" y="158.0" color="#86ddc2"/><use href="#tile" x="109" y="166.5" color="#86ddc2"/><use href="#tile" x="124" y="175.0" color="#86ddc2"/><use href="#tile" x="139" y="183.5" color="#86ddc2"/><use href="#tile" x="154" y="192.0" color="#86ddc2"/><use href="#tile" x="169" y="200.5" color="#86ddc2"/><use href="#tile" x="184" y="209.0" color="#96c7f1"/><use href="#tile" x="199" y="217.5" color="#96c7f1"/><use href="#tile" x="214" y="226.0" color="#96c7f1"/><use href="#tile" x="229" y="234.5" color="#96c7f1"/><use href="#tile" x="79" y="166.5" color="#96c7f1"/><use href="#tile" x="94" y="175.0" color="#96c7f1"/><use href="#tile" x="109" y="183.5" color="#96c7f1"/><use href="#tile" x="124" y="192.0" color="#96c7f1"/><use href="#tile" x="139" y="200.5" color="#f1d198"/><use href="#tile" x="154" y="209.0" color="#f1d198"/><use href="#tile" x="169" y="217.5" color="#f1d198"/><use href="#tile" x="184" y="226.0" color="#f1d198"/><use href="#tile" x="199" y="234.5" color="#f1d198"/><use href="#tile" x="214" y="243.0" color="#f1d198"/><use href="#tile" x="64" y="175.0" color="#f1d198"/><use href="#tile" x="79" y="183.5" color="#f1d198"/><use href="#tile" x="94" y="192.0" color="#f1d198"/><use href="#tile" x="109" y="200.5" color="#f1d198"/><use href="#tile" x="124" y="209.0" color="#f1d198"/><use href="#tile" x="139" y="217.5" color="#f1d198"/><use href="#tile" x="154" y="226.0" color="#f1d198"/><use href="#tile" x="169" y="234.5" color="#f1d198"/><use href="#tile" x="184" y="243.0" color="#f1d198"/><use href="#tile" x="199" y="251.5" color="#f1d198"/><use href="#tile" x="49" y="183.5" color="#f1d198"/><use href="#tile" x="64" y="192.0" color="#f1d198"/><use href="#tile" x="79" y="200.5" color="#f1d198"/><use href="#tile" x="94" y="209.0" color="#f1d198"/><use href="#tile" x="109" y="217.5" color="#f1d198"/><use href="#tile" x="124" y="226.0" color="#f1d198"/><use href="#tile" x="139" y="234.5" color="#f1d198"/><use href="#tile" x="154" y="243.0" color="#f1d198"/><use href="#tile" x="169" y="251.5" color="#f1d198"/><use href="#tile" x="184" y="260.0" color="#c4b7ef"/></g>
+      <rect width="860" height="228" fill="url(#wash)"/>
+      <rect width="860" height="228" fill="url(#points)" opacity=".25"/>
+<text x="27" y="48" fill="#101b34" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="-1.19">Language mix</text>
+      <g transform="translate(281 38)" aria-hidden="true">
+        <path d="M0 0H310" stroke="#c8d9f0"/>
+        <path d="M0 0H80" stroke="#eda247"/>
+        <path d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8" fill="#e99532"/>
       </g>
-      <text x="177" y="250" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfce" text-anchor="middle">One tile per percentage point</text>
-      <text x="377" y="39" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="550" fill="#96c7f1" letter-spacing=".9">GITHUB LINGUIST</text>
-      <text x="829" y="39" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfce" text-anchor="end">Byte share · 4 public repos</text>
-      <path d="M377 54.5H829" stroke="#2b3b4b"/>
-       <g transform="translate(388 80) scale(.77)"><use href="#tile" color="#86ddc2"/></g>
-       <text x="414" y="86" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#f3f6fa">Rust</text>
-       <path d="M551 80h200" stroke="#2b3b4b" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <text x="829" y="87" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#86ddc2" text-anchor="end">66%</text>
-    <path d="M551 80h132" stroke="#86ddc2" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <g transform="translate(388 120) scale(.77)"><use href="#tile" color="#96c7f1"/></g>
-       <text x="414" y="126" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#f3f6fa">TypeScript</text>
-       <path d="M551 120h200" stroke="#2b3b4b" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <text x="829" y="127" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#96c7f1" text-anchor="end">8%</text>
-    <path d="M551 120h16" stroke="#96c7f1" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <g transform="translate(388 160) scale(.77)"><use href="#tile" color="#f1d198"/></g>
-       <text x="414" y="166" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#f3f6fa">Swift</text>
-       <path d="M551 160h200" stroke="#2b3b4b" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <text x="829" y="167" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#f1d198" text-anchor="end">25%</text>
-    <path d="M551 160h50" stroke="#f1d198" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <g transform="translate(388 200) scale(.77)"><use href="#tile" color="#c4b7ef"/></g>
-       <text x="414" y="206" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#f3f6fa">Python</text>
-       <path d="M551 200h200" stroke="#2b3b4b" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <text x="829" y="207" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#c4b7ef" text-anchor="end">1%</text>
-    <path d="M551 200h2" stroke="#c4b7ef" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <g transform="translate(388 240) scale(.77)"><use href="#tile" color="#f1a6a4"/></g>
-       <text x="414" y="246" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#f3f6fa">Go / C++</text>
-       <path d="M551 240h200" stroke="#2b3b4b" stroke-width="10" stroke-dasharray="1.3 .7"/>
-       <text x="829" y="247" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" fill="#f1a6a4" text-anchor="end">0%</text>
-    </g>
-</svg>
+<text x="830" y="43" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="520" fill="#475a77" text-anchor="end">4 public repositories</text>
+<rect x="30" y="78" width="800" height="17" rx="8.5" fill="#d9e6fb"/>
+<g clip-path="url(#shares)">
+<rect x="30" y="78" width="528" height="17" fill="#ed7039"/>
+<rect x="558" y="78" width="64" height="17" fill="#2565db"/>
+<rect x="622" y="78" width="200" height="17" fill="#7454cc"/>
+<rect x="822" y="78" width="8" height="17" fill="#008579"/>
+</g>
+<g class="legend">
+<circle cx="37" cy="126" r="5" fill="#ed7039"/>
+<text x="50" y="132" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="550" fill="#101b34">Rust</text>
+<text class="figure" x="32" y="171" fill="#101b34" font-size="34" text-anchor="start">66%</text>
+<circle cx="201" cy="126" r="5" fill="#2565db"/>
+<text x="214" y="132" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="550" fill="#101b34">TypeScript</text>
+<text class="figure" x="196" y="171" fill="#101b34" font-size="34" text-anchor="start">8%</text>
+<circle cx="365" cy="126" r="5" fill="#7454cc"/>
+<text x="378" y="132" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="550" fill="#101b34">Swift</text>
+<text class="figure" x="360" y="171" fill="#101b34" font-size="34" text-anchor="start">25%</text>
+<circle cx="529" cy="126" r="5" fill="#008579"/>
+<text x="542" y="132" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="550" fill="#101b34">Python</text>
+<text class="figure" x="524" y="171" fill="#101b34" font-size="34" text-anchor="start">1%</text>
+<circle cx="693" cy="126" r="5" fill="#628096"/>
+<text x="706" y="132" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="550" fill="#101b34">Go / C++</text>
+<text class="figure" x="688" y="171" fill="#101b34" font-size="34" text-anchor="start">0%</text>
+</g>
+<path d="M30 187H830" stroke="#c8d9f0"/>
+<text x="30" y="211" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#475a77">Share of bytes across the five language groups shown</text>
+<text x="830" y="211" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#475a77" text-anchor="end">GitHub Linguist</text></g>
+<rect x=".5" y=".5" width="859" height="227" rx="16" fill="none" stroke="#c8d9f0"/></svg>

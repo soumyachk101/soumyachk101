@@ -1,19 +1,18 @@
 """Shared typesetting and composition for the 860-wide profile artwork.
 
-[INPUT]: theme supplies the frame, fonts, palette and motion controls. data/ supplies snapshots.
-[OUTPUT]: snapshot and count validate records. text and label escape copy. plate clips artwork and adds its description. write saves the result.
-[POS]: Identity, honors, highlights, languages and contact cards use the same margins and type scale.
+[INPUT]: bengal_print supplies paper. theme supplies fonts and motion controls. data/ supplies snapshots.
+[OUTPUT]: snapshot and count validate records. text escapes copy. plate clips artwork and adds its description. write saves the result.
+[POS]: The portfolio panels share a frame. The wider hero image uses only the data and text helpers.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import json
 from html import escape
 from pathlib import Path
 
-from theme import MONO, SANS, P, chassis_rect, close_svg, open_svg
+from bengal_print import INK, RULE, paper
+from theme import MONO, SANS, close_svg, open_svg
 
 ROOT = Path(__file__).resolve().parent.parent
-PAPER, MUTED, INK = P("ink"), P("muted"), P("chassis")
-PINE, GOLD, BLUE, RULE = P("sage_hi"), P("champagne"), P("steel_hi"), P("rule")
 
 
 def snapshot(path):
@@ -33,7 +32,7 @@ def metric(value, suffix=""):
     return f"{value:,}{suffix}" if value is not None else "—"
 
 
-def text(x, y, value, size=14, color=PAPER, *, mono=False, weight=400, spacing=None, anchor=None):
+def text(x, y, value, size=14, color=INK, *, mono=False, weight=400, spacing=None, anchor=None):
     attributes = f' font-family="{MONO if mono else SANS}" font-size="{size}" font-weight="{weight}" fill="{color}"'
     if spacing is not None:
         attributes += f' letter-spacing="{spacing}"'
@@ -42,20 +41,17 @@ def text(x, y, value, size=14, color=PAPER, *, mono=False, weight=400, spacing=N
     return f'<text x="{x}" y="{y}"{attributes}>{escape(str(value))}</text>'
 
 
-def label(x, y, value, color=MUTED, anchor=None):
-    return text(x, y, value, 12, color, mono=True, spacing=".9", weight=550, anchor=anchor)
-
-
 def plate(height, title, description, body, *, defs="", motion="", static=False):
     css = ""
     if motion and not static:
         css = f"@media (prefers-reduced-motion:no-preference){{{motion}}}"
-    clip = f'<clipPath id="page"><rect x="1" y="1" width="858" height="{height-2}" rx="13"/></clipPath>'
+    clip = f'<clipPath id="page"><rect width="860" height="{height}" rx="16"/></clipPath>'
     markup = (
         open_svg(860, height, title, css, clip + defs)
         + f'<desc>{escape(description)}</desc>\n'
-        + chassis_rect(860, height)
+        + paper(height)
         + f'\n<g clip-path="url(#page)">{body}</g>\n'
+        + f'<rect x=".5" y=".5" width="859" height="{height-1}" rx="16" fill="none" stroke="{RULE}"/>'
         + close_svg()
     )
     return "\n".join(line.rstrip() for line in markup.splitlines() if line.strip()) + "\n"

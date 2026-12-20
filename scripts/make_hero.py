@@ -1,219 +1,146 @@
-"""Project a braided light sculpture around Soumya’s SC monogram.
+"""Compose the portfolio studio and signature as a postcard.
 
-[INPUT]: profile_plate supplies snapshot validation, typography and the clipped frame.
-[OUTPUT]: hero-sc.svg places GitHub and LeetCode activity beneath the identity and orbital sculpture.
-[POS]: The README opens with this card. STATIC=1 omits the one-time orbital movement.
+[INPUT]: portfolio_art embeds the studio and GitHub cat avatar. bengal_print sets the snapshot figures.
+[OUTPUT]: hero-sc.svg combines the studio panorama, postage stamp and four activity figures.
+[POS]: The README opens with this image. profile_plate reads saved counts. STATIC=1 omits motion.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
-
 import os
-from math import cos, sin, tau
-from random import Random
 
-from profile_plate import (
-    BLUE,
-    GOLD,
-    MUTED,
-    PAPER,
-    PINE,
-    ROOT,
-    RULE,
-    count,
-    metric,
-    plate,
-    snapshot,
-    text,
-    write,
-)
-from theme import SANS
+from bengal_print import figure, figure_style
+from portfolio_art import NAME, image
+from profile_plate import ROOT, count, metric, snapshot, text, write
+from theme import SANS, close_svg, open_svg
 
-# --- Optical materials -------------------------------------------------------
-
-PAINT = """
-  <linearGradient id="name" x2=".84" y2=".6">
-    <stop stop-color="#fff"/><stop offset=".6" stop-color="#f3f8ff"/><stop offset="1" stop-color="#c8d9eb"/>
-  </linearGradient>
-  <radialGradient id="sky">
-    <stop stop-color="#34738a"/><stop offset=".35" stop-color="#194056"/>
-    <stop offset=".75" stop-color="#0d1d30"/><stop offset="1" stop-color="#0a1423" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="bloom">
-    <stop stop-color="#d5fffa"/><stop offset=".14" stop-color="#78ebdc" stop-opacity=".75"/>
-    <stop offset=".42" stop-color="#48b6cd" stop-opacity=".36"/><stop offset="1" stop-color="#468cda" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="lens" cx=".45" cy=".42" r=".59">
-    <stop stop-color="#101a2a"/><stop offset=".65" stop-color="#0c1422"/>
-    <stop offset=".82" stop-color="#112b3d"/><stop offset=".93" stop-color="#346374"/>
-    <stop offset="1" stop-color="#0d2238"/>
-  </radialGradient>
-  <linearGradient id="rim" x2=".42" y2="1">
-    <stop stop-color="#e9fffd"/><stop offset=".18" stop-color="#669ca8"/>
-    <stop offset=".51" stop-color="#152b44"/><stop offset=".86" stop-color="#55899c"/>
-    <stop offset="1" stop-color="#b1ddff"/>
-  </linearGradient>
-  <linearGradient id="silk" x2=".95" y2=".46">
-    <stop stop-color="#5b82a6"/><stop offset=".25" stop-color="#c4fff1"/>
-    <stop offset=".52" stop-color="#469c9f"/><stop offset=".77" stop-color="#6fa6df"/>
-    <stop offset=".94" stop-color="#a7dcff"/><stop offset="1" stop-color="#6586b4"/>
-  </linearGradient>
-  <linearGradient id="gold" x2=".15" y2="1">
-    <stop stop-color="#fffff6"/><stop offset=".36" stop-color="#ffe2a8"/><stop offset=".52" stop-color="#eed4a4"/>
-    <stop offset=".54" stop-color="#f4d5a4"/><stop offset=".75" stop-color="#ffeac0"/><stop offset="1" stop-color="#d19d63"/>
-  </linearGradient>
-  <linearGradient id="bevel" x2="1" y2=".36">
-    <stop stop-color="#76502f"/><stop offset=".29" stop-color="#b6844e"/><stop offset=".56" stop-color="#5b412e"/>
-    <stop offset="1" stop-color="#af8c56"/>
-  </linearGradient>
-  <radialGradient id="needle">
-    <stop stop-color="#fff"/><stop offset=".1" stop-color="#d4fffa" stop-opacity=".7"/>
-    <stop offset=".65" stop-color="#acebff" stop-opacity=".28"/><stop offset="1" stop-color="#b0e4ff" stop-opacity="0"/>
-  </radialGradient>
-  <g id="flare">
-    <circle r="17" fill="url(#bloom)"/>
-    <path d="M0-8Q.5-.5 12 0Q.5.5 0 8Q-.5.5-12 0Q-.5-.5 0-8Z" fill="#e2fffd"/>
-    <circle r="1.7" fill="white"/>
-  </g>
-  <path id="sc" transform="skewX(-12)"
-    d="M-2-25H-30A15.5 15.5 0 0 0-30 6H-18A3.5 3.5 0 0 1-18 13H-38L-46 25H-18A15.5 15.5 0 0 0-18-6H-30A3.5 3.5 0 0 1-30-13H-10Z
-       M46-25H27A25 25 0 0 0 27 25H38L46 13H27A13 13 0 0 1 27-13H38Z"/>
-"""
+INK, MUTED, BLUE = "#10192c", "#465469", "#164ebe"
+HEIGHT = 607
 
 MOTION = """
-  @keyframes turn {from {transform:rotate(-17deg)} to {transform:rotate(0)}}
-  @keyframes drift {from {transform:rotate(12deg)} to {transform:rotate(0)}}
-  .filaments {animation:turn 2.15s cubic-bezier(.15,.72,.23,1) 1}
-  .dust {animation:drift 2.4s cubic-bezier(.12,.65,.2,1) 1}
+  @media (prefers-reduced-motion:no-preference) {
+    @keyframes flight {from {transform:translate(-18px,8px)} to {transform:translate(0,0)}}
+    @keyframes pen {from {stroke-dashoffset:80} to {stroke-dashoffset:0}}
+    .plane {animation:flight 1.5s cubic-bezier(.15,.72,.23,1) 1}
+    .pen {stroke-dasharray:440;animation:pen 1.15s ease-out 1}
+  }
 """
 
+# --- Paper and postage -------------------------------------------------------
 
-# --- Orbit projection -------------------------------------------------------
-
-def strand(angle, phase):
-    """Project a torus strand into the view plane after tilting its axis."""
-    twist = 2 * angle + phase + .4 + .45 * sin(angle - .6)
-    radius = 108 + 31 * cos(twist) + 9 * cos(angle)
-    x, y, z = radius * cos(angle), radius * sin(angle), 47 * sin(twist)
-    return complex(x, .695 * y + .719 * z)
-
-
-def curve(phase):
-    """Interpolate a closed loop with matched tangents at all joins."""
-    samples = [strand(tau * i / 24, phase) for i in range(24)]
-
-    def pair(point):
-        return f"{round(point.real)} {round(point.imag)}"
-
-    start = samples[0]
-    handle = start + (samples[1] - samples[-1]) / 6
-    path = [f"M{pair(start)}C{pair(handle)}"]
-    for i, point in enumerate(samples[1:] + [start]):
-        handle = point - (samples[(i+2) % len(samples)] - samples[i]) / 6
-        path.append(f"{pair(handle)} {pair(point)}")
-        if i == 0:
-            path.append("S")
-    return " ".join(path) + "Z"
+def perforations():
+    """Cut a semicircle from each ten-pixel interval around the stamp."""
+    sides = (
+        "h2.5a2.5 2.5 0 0 0 5 0h2.5" * 13,
+        "v2.5a2.5 2.5 0 0 0 0 5v2.5" * 13,
+        "h-2.5a2.5 2.5 0 0 0-5 0h-2.5" * 13,
+        "v-2.5a2.5 2.5 0 0 0 0-5v-2.5" * 13,
+    )
+    return "M0 0" + "".join(sides) + "Z"
 
 
-def braid():
-    fibers = []
-    # Two fans of closely spaced filaments share one winding and a half-turn offset.
-    for i in range(48):
-        j = i % 24
-        phase = tau * (i // 24 * .50 + j / 82) - 1.68
-        opacity = .29 + .66 * (j/23)**1.6
-        path = curve(phase)
-        fibers.append(f'<path opacity="{opacity:.2f}" d="{path}"/>')
-        if j in (0, 10, 23):
-            fibers.append(f'<path stroke-width="1.2" stroke="#dffffa" stroke-dasharray="2 3 10 185" '
-                          f'pathLength="500" stroke-dashoffset="{j*17}" d="{path}"/>')
-    return "".join(fibers)
-
-
-def particles():
-    """Keep the stars anchored across hourly refreshes."""
-    random = Random(101)
-    stars = []
-    for i in range(4):
-        dots = []
-        for _ in range(75):
-            angle = random.uniform(0, tau)
-            radius = random.uniform(82, 241)
-            x, y = round(radius * cos(angle)), round(radius * sin(angle) * .62)
-            dots.append(f"M{x} {y}h.1")
-        stars.append(f'<path d="{"".join(dots)}" stroke-width="{.65 + i*.31}" opacity="{.2+i*.14}"/>')
-    return "".join(stars)
-
-
-def sculpture():
+def definitions():
     return f"""
-      <g transform="translate(640 132) scale(.955)" aria-hidden="true">
-        <ellipse rx="268" ry="196" fill="url(#sky)"/>
-        <g class="dust" fill="none" stroke="#c2e7f5" stroke-linecap="round">
-          {particles()}
+      <clipPath id="postcard"><rect width="860" height="{HEIGHT}" rx="23"/></clipPath>
+      <linearGradient id="paper" x2="1" y2=".45">
+        <stop stop-color="#fffdf7"/><stop offset=".72" stop-color="#f8fbff"/>
+      </linearGradient>
+      <radialGradient id="wash" cx="1" cy=".02" r=".53">
+        <stop stop-color="#d4e5ff"/><stop offset="1" stop-color="#d4e5ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wing" x2=".75" y2=".4">
+        <stop stop-color="#4489ff"/><stop offset="1" stop-color="#0749c0"/>
+      </linearGradient>
+      <pattern id="airmail" width="54" height="4" patternUnits="userSpaceOnUse">
+        <path d="M2 0h18l-2 4H0Z" fill="#316bd3"/>
+        <path d="M29 0h18l-2 4H27Z" fill="#df674d"/>
+      </pattern>
+      <path id="stamp" d="{perforations()}"/>
+      <filter id="lift" x="-40%" y="-40%" width="180%" height="190%">
+        <feDropShadow dx="1" dy="2" stdDeviation="1.6" flood-color="#081844" flood-opacity=".18"/>
+        <feDropShadow dx="2" dy="7" stdDeviation="7" flood-color="#142747" flood-opacity=".13"/>
+      </filter>
+    """
+
+
+def portrait():
+    rings = ''.join(
+        f'<circle cx="755" cy="423" r="{radius}" stroke-opacity="{(195-radius)/1150:.3f}"/>'
+        for radius in range(51, 195, 12)
+    )
+    return f"""
+      <g aria-hidden="true">
+        <g stroke="#376baf" fill="none">{rings}</g>
+        <g transform="translate(690 358) rotate(8 65 65)">
+          <use href="#stamp" fill="#fdf9ed" filter="url(#lift)"/>
+          {image("github-cat.jpg",10,10,110,110)}
         </g>
-        <ellipse cx="-76" cy="-25" rx="101" ry="70" fill="url(#bloom)" opacity=".38"/>
-        <ellipse cx="86" cy="26" rx="93" ry="60" fill="url(#bloom)" opacity=".27"/>
-        <g transform="rotate(-18)" stroke="url(#silk)" fill="none">
-          <ellipse rx="193" ry="59" opacity=".36" stroke-width=".8"/>
-          <ellipse rx="202" ry="63" opacity=".6" stroke-dasharray=".1 6" stroke-linecap="round" stroke-width="1.4"/>
-          <ellipse rx="144" ry="106" opacity=".3" stroke-width=".6"/>
-          <ellipse rx="132" ry="100" opacity=".44" stroke-dasharray="1 5" stroke-width="1.3"/>
-          <g class="filaments" stroke-width="1">{braid()}</g>
-        </g>
-        <circle r="67" fill="url(#lens)" stroke="url(#rim)" stroke-width="1.6"/>
-        <circle r="60" fill="none" stroke="#89b2d3" stroke-width=".7" opacity=".46"/>
-        <path d="M-52-27Q-31-69 12-57Q-25-54-52-27Z" fill="#8ecdd8" opacity=".25"/>
-        <path d="M-59 16A61 61 0 0 0 51 33" stroke="#6cc5df" stroke-width="2" fill="none" opacity=".43"/>
-        <use href="#sc" y="3" fill="#060f19" stroke="#060f19" stroke-width="3"/>
-        <use href="#sc" y="1" fill="url(#bevel)" stroke="url(#bevel)" stroke-width="1.2"/>
-        <use href="#sc" y="-1" fill="url(#gold)" stroke="#fff2ce" stroke-width=".8"/>
-        <ellipse cx="-60" cy="-30" rx="77" ry="1.7" fill="url(#needle)" opacity=".6" transform="rotate(-10 -60 -30)"/>
-        <use href="#flare" x="-60" y="-30"/>
-        <use href="#flare" x="84" y="42"/>
-        <use href="#flare" transform="translate(-165 75) scale(.64)"/>
-        <use href="#flare" transform="translate(157 -89) scale(.72)"/>
       </g>
     """
 
 
-def build_svg(github, leetcode, static=False):
+def paper_plane():
+    return """
+      <g transform="translate(591 470)" aria-hidden="true">
+        <path d="M-35 10C-22 12-2-11-18-15C-31-19-32 11 4 3" fill="none"
+          stroke="#3874e9" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="2.5 5.5"/>
+        <g class="plane">
+          <path d="M10-4L70-25 47 11 36 4 29 14 28 2Z" fill="#142b51" opacity=".15" transform="translate(1 4)"/>
+          <path d="M10-4L70-25 47 11 36 4 29 14 28 2Z" fill="url(#wing)"/>
+          <path d="M28 2L70-25 34 2 29 14Z" fill="#0b255d"/>
+          <path d="M29 14L34 2 39 5Z" fill="#5c9bff"/>
+          <path d="M34 2L70-25 47 11Z" fill="#1358d2"/>
+          <path d="M10-4L70-25 28 2Z" fill="#3980ef"/>
+          <path d="M34 2L70-25 46 5Z" fill="#8dc5ff" opacity=".65"/>
+        </g>
+      </g>
+    """
+
+
+def activity(github, leetcode):
     streak = count(github, "current_streak")
     streak_label = "GitHub streak"
     if streak is None and count(github, "longest_streak") is not None:
         streak = count(github, "longest_streak")
         streak_label = "Longest streak"
-    metrics = [
-        ("Contributions · 12 mo", metric(count(github, "total")), PINE, "M1 16V9m5 7V4m5 12V7m5 9V1"),
-        (streak_label, metric(streak, "d"), BLUE, "M3 5V12M5 11Q14 11 14 6M1 3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M1 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
-        ("LeetCode solved", metric(count(leetcode.get("solved"), "All")), GOLD, "M5 4 1 9l4 5M13 4l4 5-4 5M11 1 7 17"),
-        ("LeetCode active days", metric(count(leetcode.get("calendar"), "active_days")), GOLD, "M1 4H17V16H1ZM1 8H17M5 2V5M13 2V5M5 11h2m3 0h2"),
-    ]
+    return (
+        ("Contributions · 12 mo", metric(count(github, "total"))),
+        (f"{streak_label} (days)", metric(streak)),
+        ("LeetCode solved", metric(count(leetcode.get("solved"), "All"))),
+        ("LeetCode active days", metric(count(leetcode.get("calendar"), "active_days"))),
+    )
+
+
+def build_svg(github, leetcode, static=False):
+    figures = activity(github, leetcode)
+    summary = ". ".join(f"{label} {value}" for label, value in figures)
+    title = "Soumya Chakraborty · Systems & AI engineer"
+    svg = open_svg(860, HEIGHT, title, "" if static else MOTION, definitions() + figure_style())
     body = f"""
-      {sculpture()}
-      <g transform="translate(34 22)" fill="none" stroke="{PINE}" stroke-width="1.9" stroke-linejoin="round">
-        <path d="M0 7 12 0 24 7 12 14ZM0 13 12 20 24 13"/>
-      </g>
-      {text(70,37,"SYSTEMS & AI ENGINEER",14,PINE,mono=True,weight=600,spacing="1.6")}
-      <text x="29" y="105" font-family="{SANS}" font-size="66" fill="url(#name)" font-weight="700" letter-spacing="-2.8">
-        Soumya <tspan x="29" dy="64">Chakraborty</tspan>
-      </text>
-      {text(34,207,"I build desktop apps and open-source",19,PAPER)}
-      {text(34,232,"developer tools in Kolkata, India.",19,PAPER)}
-      <rect y="260" width="860" height="90" fill="#09111d" opacity=".84"/>
-      <path d="M26 260.5H834" stroke="{RULE}"/>
+      <desc>I build desktop apps and open-source coding tools.
+        A stamp shows my GitHub cat wearing sunglasses and headphones. {summary}.</desc>
+      <g clip-path="url(#postcard)">
+        <rect width="860" height="{HEIGHT}" fill="url(#paper)"/>
+        <rect y="344" width="860" height="263" fill="url(#wash)"/>
+        {portrait()}
+        {image("studio-day.webp",0,0,860,344)}
+        <path transform="translate(29 357)" d="{NAME}" fill="{INK}"><title>Soumya Chakraborty</title></path>
+        <path class="pen" d="M33 455Q119 435 236 441Q159 442 99 455" fill="none" stroke="#2574ee"
+           stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="32" y="487" font-family="{SANS}" font-size="19" font-weight="450" fill="{MUTED}">I build desktop apps and <tspan fill="{BLUE}" font-weight="550">open-source coding tools.</tspan></text>
+        {paper_plane()}
+        <path d="M32 509.5H828" stroke="#c8d7ef"/>
     """
-    for i, (caption, value, tint, icon) in enumerate(metrics):
-        x = (35, 257, 452, 654)[i]
+    for i, (caption, value) in enumerate(figures):
+        x = (34, 257, 453, 658)[i]
         if i:
-            body += f'<path d="M{x-27} 280v50" stroke="{RULE}"/>'
-        body += f'<path d="{icon}" transform="translate({x} 285)" stroke="{tint}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-        body += text(x+29,306,value,32,PAPER,weight=650,spacing="-1.1")
-        body += text(x,331,caption,15,MUTED,weight=500)
-    summary = ". ".join(f"{key} {value}" for key, value, *_ in metrics)
-    return plate(350, "Soumya Chakraborty · Systems & AI Engineer",
-                 "Kolkata, India. Desktop apps, developer tools and open source. "
-                 f"Braided orbits surround an SC monogram. {summary}.",
-                 body, defs=PAINT, motion=MOTION, static=static)
+            body += f'<path d="M{x-25} 524v52" stroke="#d4deed"/>'
+        body += figure(x,550,value,37,INK)
+        body += text(x+1,573,caption,15,MUTED,weight=500)
+    body += f"""
+        <rect x="28" y="593" width="804" height="4" rx="2" fill="url(#airmail)" opacity=".62"/>
+      </g>
+      <rect x=".5" y=".5" width="859" height="{HEIGHT-1}" rx="22.5" fill="none" stroke="#1c4b92" stroke-opacity=".2"/>
+    """
+    return "\n".join(line.rstrip() for line in (svg + body + close_svg()).splitlines() if line.strip()) + "\n"
 
 
 if __name__ == "__main__":

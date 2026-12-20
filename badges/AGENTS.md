@@ -2,7 +2,7 @@
 
 L2 | Parent: [../AGENTS.md](../AGENTS.md)
 
-`make_badges.py` renders the 30px section tabs and 36px external links. README.md supplies the link destinations.
+`make_badges.py` draws 30px navigation tabs and 36px portfolio links. The blue buttons open demos and the portfolio. README.md supplies the link destinations.
 
 - `credow.svg` Credow demo
 - `deepmind-buildathon.svg` Buildathon finalist
