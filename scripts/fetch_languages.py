@@ -1,7 +1,7 @@
 """Fetch current GitHub Linguist byte counts for public profile projects.
 
 [INPUT]: README project cards identify repositories. GitHub supplies each language map.
-[OUTPUT]: data/languages.json contains current public counts and percentages.
+[OUTPUT]: data/languages.json contains the top five languages and the remaining bytes under Other.
 [POS]: The profile language card renders the validated public repository totals.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -9,6 +9,7 @@
 import json
 import os
 import re
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -18,13 +19,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "languages.json"
-GROUPS = {
-    "Rust": ("Rust",),
-    "TypeScript": ("TypeScript",),
-    "Swift": ("Swift",),
-    "Python": ("Python",),
-    "Go / C++": ("Go", "C++"),
-}
+TOP_LANGUAGES = 5
 
 
 def selected_repositories(readme: str) -> list[str]:
@@ -51,30 +46,33 @@ def summarize(repositories: dict[str, dict[str, int]]) -> dict:
     """Build language totals and rounded shares from this fetch's repository maps."""
     if not repositories:
         raise ValueError("No repository records")
+    totals = Counter()
     for name, record in repositories.items():
         if not isinstance(record, dict) or any(
-            type(count) is not int or count < 0 for count in record.values()
+            not isinstance(lang, str) or not lang or type(count) is not int or count < 0
+            for lang, count in record.items()
         ):
             raise ValueError(f"Invalid GitHub language counts for {name}")
-    groups = {
-        group: sum(record.get(lang, 0) for record in repositories.values() for lang in langs)
-        for group, langs in GROUPS.items()
-    }
-    core_bytes = sum(groups.values())
-    percentages = dict.fromkeys(GROUPS, 0)
-    if core_bytes:
-        remainders = {}
-        for group, count in groups.items():
-            percentages[group], remainders[group] = divmod(100 * count, core_bytes)
-        remaining = 100 - sum(percentages.values())
-        for group in sorted(GROUPS, key=remainders.get, reverse=True)[:remaining]:
-            percentages[group] += 1
+        totals.update(record)
+
+    ranked = sorted((lang for lang in totals if totals[lang]), key=lambda lang: (-totals[lang], lang))
+    groups = {lang: totals[lang] for lang in ranked[:TOP_LANGUAGES]}
+    if len(ranked) > TOP_LANGUAGES:
+        groups["Other"] = sum(totals[lang] for lang in ranked[TOP_LANGUAGES:])
+    total = sum(groups.values())
+
+    # --- দশমিকের এক ঘর রেখে সব ভাগের যোগফল ১০০% রাখি ---
+    tenths, remainders = {}, {}
+    for group, count in groups.items():
+        tenths[group], remainders[group] = divmod(1000 * count, total)
+    remaining = 1000 - sum(tenths.values())
+    for group in sorted(groups, key=remainders.get, reverse=True)[:remaining]:
+        tenths[group] += 1
     return {
         "repositories": repositories,
-        "total_bytes": sum(sum(record.values()) for record in repositories.values()),
-        "core_bytes": core_bytes,
+        "total_bytes": total,
         "group_bytes": groups,
-        "percentages": percentages,
+        "percentages": {name: n / 10 for name, n in tenths.items()},
     }
 
 

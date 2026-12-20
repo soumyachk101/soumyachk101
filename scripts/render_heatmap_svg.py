@@ -1,6 +1,6 @@
 """Render a calendar of blue daily cells above a week-aligned GitHub activity trace.
 
-[INPUT]: GitHub records supply dated counts and summaries. main loads them from data/contributions.json.
+[INPUT]: GitHub supplies a yearly total and visible daily counts. Only recorded days feed the mean and weekly trace.
 [OUTPUT]: build_svg returns SVG text with an optional static variant. main writes contrib-heatmap.svg.
 [POS]: The calendar and graph share the portfolio chart palette and Fraunces figures.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -247,9 +247,17 @@ def build_svg(data: dict, static: bool = False) -> str:
 }"""
 
     measured = "Recorded total" if has_missing and data.get("total") is None else "Contributions"
+    overview = f"{total_label} contributions, {active_label} active days over {period}."
+    if observed and total is not None and int(total) != recorded_total:
+        measured = "GitHub total"
+        overview = (
+            f"GitHub reports {total_label} contributions in the last year. "
+            f"The calendar shows {recorded_total:,} contributions over {period}, "
+            f"with {active_label} active days and a daily mean of {mean_day} across recorded days."
+        )
     best_day = f"Best day · {dt.date.fromisoformat(best_date):%b %d}" if best_date else "Best day"
     summary = (
-        f"{total_label} contributions, {active_label} active days over {period}. "
+        f"{overview} "
         f"Best day {best_date} with {best_label} contributions. {best_note} "
         f"Last updated {fetched}. {len(observed)} days recorded."
     )
