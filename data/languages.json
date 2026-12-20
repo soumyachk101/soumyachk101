@@ -2,7 +2,7 @@
   "repositories": {
     "soumyachk101/Ensembyte": {
       "Rust": 21954507,
-      "Swift": 8478873,
+      "Swift": 8482785,
       "Python": 325018,
       "TypeScript": 307433,
       "JavaScript": 177461,
@@ -40,12 +40,12 @@
       "Python": 2730
     }
   },
-  "total_bytes": 35290196,
-  "core_bytes": 33483850,
+  "total_bytes": 35294108,
+  "core_bytes": 33487762,
   "group_bytes": {
     "Rust": 22150724,
     "TypeScript": 2520576,
-    "Swift": 8478873,
+    "Swift": 8482785,
     "Python": 333677,
     "Go / C++": 0
   },
@@ -56,5 +56,5 @@
     "Python": 1,
     "Go / C++": 0
   },
-  "fetched": "2026-12-20T08:00:09+00:00"
+  "fetched": "2026-12-20T14:28:27+00:00"
 }
