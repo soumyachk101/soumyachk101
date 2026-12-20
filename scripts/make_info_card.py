@@ -1,7 +1,7 @@
-"""Set the engineering introduction next to a snapshot of Soumya's hometown.
+"""Set the engineering introduction next to an illustration of the Rasmancha.
 
 [INPUT]: rasmancha supplies the original temple illustration. kolkata and bengal_print share the portfolio style.
-[OUTPUT]: info-card.svg includes the hometown, studies and engineering stack. STATIC=1 leaves the birds still.
+[OUTPUT]: info-card.svg describes Soumya’s work and engineering stack. STATIC=1 leaves the birds still.
 [POS]: README shows this note after the studio panorama and before the selected work.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -51,9 +51,9 @@ def photograph():
 
 def build_svg(static=False):
     notes = (
-        "I’m from Bishnupur and study computer science in Kolkata.",
-        "I use Git worktrees to keep coding agents’ edits separate",
-        "and CRDTs to sync changes across desktop clients.",
+        "I study computer science and build developer tools.",
+        "In Ensembyte, each coding agent gets its own Git worktree.",
+        "I use CRDTs to keep desktop clients in sync.",
     )
     body = f"""
       {backdrop(HEIGHT)}
@@ -71,7 +71,7 @@ def build_svg(static=False):
         body += text(418,y,detail,16,INK,weight=500)
     return plate(
         HEIGHT, "About Soumya Chakraborty · B.Tech CSE",
-        "The Rasmancha in my hometown, Bishnupur. " + " ".join(notes) + " "
+        "An illustration of the Rasmancha accompanies my profile. " + " ".join(notes) + " "
         + ". ".join(value for _, value in STACK) + ".",
         body, defs=field()+PHOTO+blocks(), motion=MOTION, static=static,
     )

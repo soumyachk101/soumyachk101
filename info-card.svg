@@ -66,7 +66,7 @@
         <path d="M5-2Q41-21 67-1Q43-18 5-2Z" fill="#d4ee78"/>
       </g>
     </defs>
-<desc>The Rasmancha in my hometown, Bishnupur. I’m from Bishnupur and study computer science in Kolkata. I use Git worktrees to keep coding agents’ edits separate and CRDTs to sync changes across desktop clients. Rust, Swift, TypeScript, Python, Go, C++ and SQL. GPUI, Tauri v2, Loro CRDT and SQLite. macOS, Linux and Windows.</desc>
+<desc>An illustration of the Rasmancha accompanies my profile. I study computer science and build developer tools. In Ensembyte, each coding agent gets its own Git worktree. I use CRDTs to keep desktop clients in sync. Rust, Swift, TypeScript, Python, Go, C++ and SQL. GPUI, Tauri v2, Loro CRDT and SQLite. macOS, Linux and Windows.</desc>
 <rect width="860" height="272" rx="16" fill="#ffffff"/>
 <g clip-path="url(#page)">
       <rect width="860" height="272" fill="url(#wash)"/>
@@ -175,9 +175,9 @@
         <path d="M0 0H80" stroke="#eda247"/>
         <path d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8" fill="#e99532"/>
       </g>
-      <text x="320" y="86" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#101b34">I’m from Bishnupur and study computer science in Kolkata.</text>
-      <text x="320" y="117" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#475a77">I use Git worktrees to keep coding agents’ edits separate</text>
-      <text x="320" y="141" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#475a77">and CRDTs to sync changes across desktop clients.</text>
+      <text x="320" y="86" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#101b34">I study computer science and build developer tools.</text>
+      <text x="320" y="117" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#475a77">In Ensembyte, each coding agent gets its own Git worktree.</text>
+      <text x="320" y="141" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="400" fill="#475a77">I use CRDTs to keep desktop clients in sync.</text>
       <path d="M320 164.5H828" stroke="#c8d9f0"/>
     <text x="320" y="192" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#1455cb">Languages</text><text x="418" y="192" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#101b34">Rust, Swift, TypeScript, Python, Go, C++ and SQL</text><text x="320" y="218" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#1455cb">Tools</text><text x="418" y="218" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#101b34">GPUI, Tauri v2, Loro CRDT and SQLite</text><text x="320" y="244" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#1455cb">Platforms</text><text x="418" y="244" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#101b34">macOS, Linux and Windows</text></g>
 <rect x=".5" y=".5" width="859" height="271" rx="16" fill="none" stroke="#c8d9f0"/></svg>

@@ -4,7 +4,7 @@
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer from Bishnupur, based in Kolkata. My studio overlooks Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. A Kolkata studio overlooking Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
 <p>
   <a href="#whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
   <a href="#projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
@@ -15,7 +15,7 @@
   <a href="#contact"><img src="./badges/nav-contact.svg" alt="Contact" /></a>
 </p>
 <div><a id="whoami"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="The terracotta arches of the Rasmancha in my hometown, Bishnupur. B.Tech CSE in Kolkata, India. I work on coding agent runtimes, Git worktree isolation and CRDT sync across desktop clients. My languages include Rust, Swift, TypeScript, Python, Go, C++ and SQL." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="I study computer science and build developer tools. In Ensembyte, each coding agent gets its own Git worktree. I use CRDTs to keep desktop clients in sync. My languages include Rust, Swift, TypeScript, Python, Go, C++ and SQL." /></picture></p>
 <div><a id="projects"></a></div>
 <h3 align="left">Selected Projects</h3>
 <p><a href="https://github.com/soumyachk101/Ensembyte"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-ensembyte.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-ensembyte.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-ensembyte.svg#still"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></picture></a></p>

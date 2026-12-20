@@ -132,7 +132,7 @@ def build_svg(github, leetcode, static=False):
     title = "Soumya Chakraborty · Systems & AI engineer"
     svg = open_svg(860, HEIGHT, title, "" if static else MOTION, definitions())
     body = f"""
-      <desc>From Bishnupur to Kolkata. I build desktop apps and open-source coding tools.
+      <desc>I build desktop apps and open-source coding tools.
         My illustrated studio overlooks Howrah Bridge. {summary}.</desc>
       <g clip-path="url(#postcard)">
         <rect width="860" height="{HEIGHT}" fill="url(#paper)"/>
