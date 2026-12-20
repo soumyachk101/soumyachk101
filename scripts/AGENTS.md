@@ -28,6 +28,6 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `render_streak_cards.py` returns GitHub and LeetCode panels through build_github_svg and build_leetcode_svg. The CLI writes their local copies.
 - `requirements.txt` lists the HTTP, HTML parsing and image libraries for GitHub Actions.
 - `theme.py` provides SVG structure, font stacks and still targets. The archived PR art uses its graphite frame.
-- `update_pr_summary.py` derives PR and project totals from the distinct GitHub links in the featured card and archive.
+- `update_pr_summary.py` derives PR and project totals from the distinct GitHub links between user-content-merged-prs and the archive end.
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

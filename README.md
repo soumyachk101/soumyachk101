@@ -1,22 +1,22 @@
 <!-- [INPUT]: Vercel serves seven live portfolio cards, including a separate mobile language layout. The repository holds the illustrations, navigation tabs and offline SVG copies.
-     [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Mobile and still sources share the same data.
+     [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Navigation uses GitHub's rendered section IDs.
      [POS]: scripts/fetch_languages.py reads project repositories. scripts/update_pr_summary.py counts the featured and archived PR links.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/hero-sc.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. I build desktop apps and open-source coding tools. My GitHub cat wears sunglasses and headphones on a stamp beside a view of Howrah Bridge." /></picture></p>
 <p>
-  <a href="#whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
-  <a href="#projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
-  <a href="#open-source"><img src="./badges/nav-prs.svg" alt="PRs · Open source pull requests" /></a>
-  <a href="#hackathons"><img src="./badges/nav-honors.svg" alt="Honors" /></a>
-  <a href="#metrics"><img src="./badges/nav-stats.svg" alt="Stats · GitHub and LeetCode" /></a>
-  <a href="#languages"><img src="./badges/nav-stack.svg" alt="Stack · Languages" /></a>
-  <a href="#contact"><img src="./badges/nav-contact.svg" alt="Contact" /></a>
+  <a href="#user-content-whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
+  <a href="#user-content-projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
+  <a href="#user-content-merged-prs"><img src="./badges/nav-prs.svg" alt="PRs · Open source pull requests" /></a>
+  <a href="#user-content-hackathons"><img src="./badges/nav-honors.svg" alt="Honors" /></a>
+  <a href="#user-content-metrics"><img src="./badges/nav-stats.svg" alt="Stats · GitHub and LeetCode" /></a>
+  <a href="#user-content-languages"><img src="./badges/nav-stack.svg" alt="Stack · Languages" /></a>
+  <a href="#user-content-contact"><img src="./badges/nav-contact.svg" alt="Contact" /></a>
 </p>
-<div><a id="whoami"></a></div>
+<div><a id="user-content-whoami"></a></div>
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="I study computer science and build developer tools. In Ensembyte, each coding agent gets its own Git worktree. I use CRDTs to keep desktop clients in sync. My languages include Rust, Swift, TypeScript, Python, Go, C++ and SQL." /></picture></p>
-<div><a id="projects"></a></div>
+<div><a id="user-content-projects"></a></div>
 <h3 align="left">Selected Projects</h3>
 <p><a href="https://github.com/soumyachk101/Ensembyte"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-ensembyte.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-ensembyte.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-ensembyte.svg#still"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></picture></a></p>
 <p><a href="https://github.com/soumyachk101/Veylqorix"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-veylqorix.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-veylqorix.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-veylqorix.svg#still"><img src="./assets/card-veylqorix.svg" width="860" alt="soumyachk101/Veylqorix: code security and quality gate platform with Rust engine" /></picture></a></p>
@@ -29,7 +29,7 @@
   <a href="https://credow.vercel.app/"><img src="./badges/credow.svg" alt="Credow live demo" /></a>
   <a href="https://drishti-net.vercel.app/"><img src="./badges/drishti.svg" alt="DrishtiNet live demo" /></a>
 </p>
-<div><a id="open-source"></a></div>
+<div><a id="user-content-merged-prs"></a></div>
 <h3 align="left">Open Source</h3>
 <p><a href="https://github.com/pingdotgg/t3code/pull/59932"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-note-alt-text.svg#still"><img src="./assets/card-t3code-word-note-alt-text.svg" width="860" alt="T3 Code: merged PR #59932 keeps picture descriptions in Word footnotes and endnotes" /></picture></a></p>
 <details>
@@ -122,7 +122,7 @@
     </ul>
   </div>
 </details>
-<div><a id="hackathons"></a></div>
+<div><a id="user-content-hackathons"></a></div>
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hackathons-card.svg#still"><img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" /></picture></p>
 <details>
   <summary><strong>Certificates and badges</strong></summary>
@@ -140,7 +140,7 @@
   <p><a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./Google_DeepMind_Buildathon_Card.png" width="860" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist Achievement: Soumya Chakraborty (@soumyachk101)" /></a></p>
   <p><a href="./SWOC_Season_7_Badge_Card.png"><img src="./SWOC_Season_7_Badge_Card.png" width="860" alt="Social Winter of Code Season 7 Contributor Badge Pass: Soumya Chakraborty (@soumyachk101)" /></a></p>
 </details>
-<div><a id="metrics"></a><a id="leetcode"></a></div>
+<div><a id="user-content-metrics"></a><a id="leetcode"></a></div>
 <h3 align="left">Coding Activity</h3>
 <p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/leetcode-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></picture></a></p>
 <p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/leetcode-badges.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a></p>
@@ -165,9 +165,9 @@
     <a href="https://soumya-leetcode.vercel.app/streak.svg?user=soumya-chk101">Streak</a>
   </p>
 </details>
-<div><a id="languages"></a></div>
+<div><a id="user-content-languages"></a></div>
 <p><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-mobile.svg?static=1"><source media="(max-width: 600px)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg" width="860" alt="Language mix by GitHub Linguist byte count. A vinyl record with my GitHub cat on the label shows the share of each language group across selected public repositories." /></picture></p>
-<div><a id="contact"></a></div>
+<div><a id="user-content-contact"></a></div>
 <p>
   <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>
   <a href="https://x.com/soumya_chk"><img src="./badges/x.svg" alt="X / @soumya_chk" /></a>

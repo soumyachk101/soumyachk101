@@ -1,6 +1,6 @@
 """Refresh the open source count from the featured PR and archive links.
 
-[INPUT]: README.md lists merged pull requests as GitHub anchors in the open-source section.
+[INPUT]: README.md lists merged pull requests as GitHub anchors under the user-content-merged-prs anchor.
 [OUTPUT]: update_summary rewrites only the archive summary. main saves changed text.
 [POS]: The profile workflow runs this before committing its refreshed artwork.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -30,7 +30,7 @@ class PullLinks(HTMLParser):
 
 
 def update_summary(readme: str) -> str:
-    start = readme.index('<a id="open-source">')
+    start = readme.index('<a id="user-content-merged-prs">')
     end = readme.index("</details>", start)
     links = PullLinks()
     links.feed(readme[start:end])
