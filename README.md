@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open source contributions</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/60181"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-symbol.svg#still"><img src="./assets/card-t3code-word-symbol.svg" width="860" alt="T3 Code: merged PR #60181 preserves Symbol characters such as alpha and plus-minus in DOCX attachments" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/60793"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-installer-repair.svg#still"><img src="./assets/card-t3code-installer-repair.svg" width="860" alt="T3 Code: merged PR #60793 repairs an incomplete standalone CLI installation when rerun" /></picture></a></p>
 <details>
-  <summary><strong>75 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>76 merged PRs</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60181">#60181 · Preserve Symbol characters in Word attachment text</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/60113">#60113 · Decode DOS code pages in RTF attachment text</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/60047">#60047 · Preserve compound derivative scope in document attachments</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59967">#59967 · Replay explicit terminal scrolling in saved command output</a></li>
