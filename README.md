@@ -1,4 +1,4 @@
-<!-- [INPUT]: Vercel serves seven live portfolio cards. The repository holds the illustrations, navigation tabs and offline SVG copies.
+<!-- [INPUT]: Vercel serves seven live portfolio cards, including a separate mobile language layout. The repository holds the illustrations, navigation tabs and offline SVG copies.
      [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Mobile and still sources share the same data.
      [POS]: scripts/fetch_languages.py reads project repositories. scripts/update_pr_summary.py counts the featured and archived PR links.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
@@ -166,7 +166,7 @@
   </p>
 </details>
 <div><a id="languages"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg" width="860" alt="Language usage across selected public repositories, measured by GitHub Linguist" /></picture></p>
+<p><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-mobile.svg?static=1"><source media="(max-width: 600px)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg" width="860" alt="Language mix by GitHub Linguist byte count. A vinyl record with my GitHub cat on the label shows the share of each language group across selected public repositories." /></picture></p>
 <div><a id="contact"></a></div>
 <p>
   <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>

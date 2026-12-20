@@ -103,7 +103,14 @@ class ProfileSVGWiringTests(unittest.TestCase):
                 self.assertNotIn(filename, seen)
                 self.assertFalse(collapsed)
                 self.assertEqual(src, f"https://{HOST}/portfolio/{filename}")
-                self.assertEqual(sources, [(REDUCED, src + "?static=1")])
+                expected = []
+                if filename == "languages-card.svg":
+                    mobile = f"https://{HOST}/portfolio/languages-mobile.svg"
+                    expected = [(f"{MOBILE} and {REDUCED}", mobile + "?static=1"), (MOBILE, mobile)]
+                    _, mobile_root = self.local_svg("languages-mobile.svg")
+                    self.assertEqual(mobile_root.get("width"), "470")
+                    self.assertEqual(mobile_root.get("id"), "still")
+                self.assertEqual(sources, [*expected, (REDUCED, src + "?static=1")])
                 self.assertTrue(img["alt"].strip())
                 self.assertEqual(img["width"], "860")
                 _, fallback = self.local_svg(filename)

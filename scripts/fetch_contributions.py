@@ -1,7 +1,7 @@
 """Fetch the public GitHub contribution calendar.
 
-[INPUT]: GitHub's public calendar supplies dated cells and contribution counts.
-[OUTPUT]: A complete response replaces data/contributions.json with daily records and their summaries.
+[INPUT]: GitHub's public calendar supplies its contribution headline and dated cells.
+[OUTPUT]: data/contributions.json stores the headline total alongside daily records, peak and streaks.
 [POS]: The profile workflow fetches this snapshot before generating the GitHub artwork.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 
@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "contributions.json"
 def parse_count(text: str) -> int:
     m = re.match(r"(\d+(?:,\d{3})*|No)\s+contributions?\b", text.strip())
     if not m:
-        raise ValueError("GitHub calendar tooltip has no contribution count")
+        raise ValueError("GitHub calendar text has no contribution count")
     return 0 if m.group(1) == "No" else int(m.group(1).replace(",", ""))
 
 
@@ -49,7 +49,11 @@ def contribution_snapshot(html: str) -> dict:
         key=lambda d: d["date"],
     )
 
-    total = sum(d["count"] for d in days)
+    # The headline can include dates outside the visible calendar grid.
+    heading = soup.select_one("#js-contribution-activity-description")
+    if heading is None:
+        raise ValueError("GitHub calendar has no contribution headline")
+    total = parse_count(heading.get_text(" ", strip=True))
     best = max(days, key=lambda d: d["count"])
 
     longest = run = current = 0
