@@ -31,9 +31,9 @@
 </p>
 <div><a id="open-source"></a></div>
 <h3 align="left">Open Source</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/60831"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-linear-reaction.svg#still"><img src="./assets/card-t3code-linear-reaction.svg" width="860" alt="T3 Code: merged PR #60831 reports rate-limited Linear reaction removals instead of false success" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/60872"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-jira-table-headers.svg#still"><img src="./assets/card-t3code-jira-table-headers.svg" width="860" alt="T3 Code: merged PR #60872 prevents Jira Markdown edits from changing table header roles" /></picture></a></p>
 <details>
-  <summary><strong>77 merged pull requests</strong> across 5 projects</summary>
+  <summary><strong>78 merged pull requests</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,7 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60831">#60831 · Report rate-limited Linear reaction removal</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/60793">#60793 · Repair incomplete standalone CLI installs</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/60181">#60181 · Preserve Symbol characters in Word attachment text</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/60113">#60113 · Decode DOS code pages in RTF attachment text</a></li>
