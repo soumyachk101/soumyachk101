@@ -1,6 +1,6 @@
 """Check the profile PR summary without requesting GitHub data.
 
-[INPUT]: Small README fixtures exercise linked cards and archived pull requests.
+[INPUT]: README fixtures start the linked cards and archive at user-content-merged-prs.
 [OUTPUT]: Offline checks for distinct PR and repository totals and exact README preservation.
 [POS]: The profile workflow runs these on pull requests even when the displayed count is stale.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def fixture(archive):
     return f"""<a href="https://github.com/example/unrelated/pull/17">outside</a>
-<div><a id="open-source"></a></div>
+<div><a id="user-content-merged-prs"></a></div>
 <p><a href="https://github.com/example/repo/pull/9"><picture><img src="pr.svg"></picture></a></p>
 <details>
   <summary>stale count</summary>

@@ -1,7 +1,7 @@
 """Check the artwork before the hourly job commits a refresh.
 
 [INPUT]: README.md, standalone SVGs and the set of public card URLs.
-[OUTPUT]: Offline checks for hosted pictures, local fallback SVGs, mobile and still sources, classic links and embedded artwork.
+[OUTPUT]: Offline checks for GitHub section targets, hosted pictures, local fallback SVGs, mobile and still sources, classic links and embedded artwork.
 [POS]: The profile workflow runs this suite after generation. The tests never request live data.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -46,11 +46,17 @@ class ReadmeImages(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.svg = []
         self.links = []
+        self.fragments = []
+        self.targets = []
         self.collapsed = False
         self.sources = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "a" and "id" in attrs:
+            self.targets.append(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("#"):
+            self.fragments.append(attrs["href"][1:])
         if tag == "details":
             self.collapsed = "open" not in attrs
         elif tag == "a" and ".svg" in attrs.get("href", ""):
@@ -71,6 +77,13 @@ class ProfileSVGWiringTests(unittest.TestCase):
     def setUp(self):
         self.readme = ReadmeImages()
         self.readme.feed((ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_navigation_matches_github_section_ids(self):
+        self.assertIn("user-content-languages", self.readme.fragments)
+        for target in self.readme.fragments:
+            with self.subTest(target=target):
+                self.assertTrue(target.startswith("user-content-"))
+                self.assertEqual(self.readme.targets.count(target), 1)
 
     def test_classic_routes_open_separately_for_the_expected_accounts(self):
         saw = {}
