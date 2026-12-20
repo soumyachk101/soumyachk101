@@ -3,24 +3,28 @@
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}</style>
 <defs>
 
-  <linearGradient id="satin" x2=".2" y2="1">
-    <stop stop-color="#243242"/><stop offset="1" stop-color="#0d151e"/>
+  <linearGradient id="face" x2="0" y2="1">
+    <stop stop-color="#f1f6ff"/><stop offset=".16" stop-color="white"/>
+    <stop offset=".68" stop-color="#f5f9ff"/><stop offset="1" stop-color="#d4e3f9"/>
   </linearGradient>
-  <linearGradient id="edge" x2=".85" y2="1">
-    <stop stop-color="#f1d198" stop-opacity=".73"/><stop offset=".48" stop-color="#324457"/>
-    <stop offset="1" stop-color="#46596b"/>
-  </linearGradient>
-  <radialGradient id="tint" cx="0" cy=".5" r="1">
-    <stop stop-color="#f1d198" stop-opacity=".17"/><stop offset="1" stop-color="#f1d198" stop-opacity="0"/>
-  </radialGradient>
 </defs>
-<rect x=".5" y=".5" width="173" height="35" rx="10" fill="url(#satin)" stroke="url(#edge)"/><path d="M10 1.5H164" stroke="#c0deff" stroke-opacity=".09"/>
-  <rect x="1" y="1" width="53" height="34" rx="9" fill="url(#tint)"/>
-  <g transform="translate(10 9)" color="#f1d198" fill="none" stroke="currentColor"
-     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+
+  <rect x=".5" y="2.5" width="173" height="33" rx="16.0" fill="#94aaca"/>
+  <rect x=".5" y=".5" width="173" height="33" rx="16.0" fill="url(#face)" stroke="#95add0"/>
+  <rect x="2.1" y="2" width="169.8" height="30" rx="14.4" fill="none" stroke="#ffffff" stroke-width="1.25"/>
+  <path d="M7 8Q11 3 18.0 3H157.0" stroke="white" stroke-opacity=".77" fill="none"/>
+
+  <g transform="translate(11 8)" color="#a05e00" fill="none" stroke="currentColor"
+     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 1v16M2.1 5l13.8 8M2.1 13 15.9 5M7 3l2 2 2-2M7 15l2-2 2 2" />
   </g>
-  <text x="38" y="22.6" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600"
-        fill="#f3f6fa">SWOC season 7</text>
-<path d="m154 22 8-8m-7 0h7v7" fill="none" stroke="#f1d198" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35" y="21.75" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.75" font-weight="650"
+        fill="#101b34">SWOC season 7</text>
+
+      <g transform="translate(155 17)">
+        <circle r="10" fill="#e1edff" stroke="#bdd2f6"/>
+        <path d="M-4 4 4-4M-3-4H4V3" fill="none" stroke="#1455cb"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
 </svg>

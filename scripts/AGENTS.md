@@ -2,27 +2,31 @@
 
 L2 | Parent: [../AGENTS.md](../AGENTS.md)
 
+- `bengal_print.py` supplies the portfolio colors, dotted background and chart headings. Numeric values use the system sans face.
 - `fetch_contributions.py` parses dated GitHub calendar cells and validates the contribution snapshot.
-- `fetch_leetcode.py` combines GraphQL difficulty counts, badges and calendar activity in the LeetCode snapshot.
 - `fetch_languages.py` follows README links to public project repositories and fetches their current GitHub Linguist bytes. Demo and pull request links stay outside the totals.
-- `make_badges.py` draws seven section tabs and groups the demo and contact links into equal-width rows.
+- `fetch_leetcode.py` combines GraphQL difficulty counts, badges and calendar activity in the LeetCode snapshot.
+- `kolkata.py` draws the serif headings, gold detail and dot field for the illustrated pages.
+- `make_badges.py` draws seven navigation tabs and the blue and white portfolio buttons for projects, certificates and contact links.
 - `make_buildathon_showcase.py` composes the DeepMind award photograph into its showcase PNG.
 - `make_contribution_cards.py` draws the merged PRs listed in MERGES. Standalone SVGs in assets/ cover the remaining PRs.
-- `make_footer_card.py` draws Howrah Bridge and a ferry by moonlight beside the collaboration note.
-- `make_hackathons_card.py` frames the FusioniX cup and Buildathon crystal with laurels above four event entries.
-- `make_hero.py` projects two ribbons around the SC monogram and typesets the current GitHub and LeetCode figures.
-- `make_highlights_card.py` connects four illustrated developer tools and names the two award projects below them.
-- `make_info_card.py` pairs a layered glass processor with the engineer’s background, tools and platforms.
-- `make_languages_card.py` maps validated public byte shares to 100 glass tiles and matching segmented bars.
-- `make_project_cards.py` draws five product examples beside the project summaries on desktop and below them on phones. It also renders the standalone dock buttons.
-- `project_demos.py` supplies the masked Credow treasury and the DrishtiNet route diagram inside the project windows.
+- `make_footer_card.py` draws the portfolio paper plane over the daylight Howrah Bridge panorama.
+- `make_hackathons_card.py` pairs the original Buildathon and SWOC thumbnails with two distinctions and four further events.
+- `make_hero.py` sets the Bishnupur and Kolkata route, signature and avatar over the portfolio studio postcard. The four figures come from GitHub and LeetCode snapshots.
+- `make_highlights_card.py` uses the portfolio tram route to connect four tools above two awards.
+- `make_info_card.py` sets the engineering introduction and stack beside a tipped print of the Rasmancha.
+- `make_languages_card.py` uses public Linguist shares for a single segmented bar and five matching percentages.
+- `make_project_cards.py` composes five book covers with summaries and workflow examples. Each project has a desktop and mobile edition.
 - `make_swoc_showcase.py` frames the contributor badge in the SWOC showcase PNG.
-- `render_heatmap_svg.py` aligns faceted daily contribution cells and weekly totals on the same Sunday columns.
-- `render_leetcode_badges_svg.py` frames the highest milestone with gold laurels beside the badge ledger. It reuses embedded thumbnails by URL.
-- `render_leetcode_svg.py` draws the solved mix on a glass dial. Three bars show progress within each difficulty.
-- `render_streak_cards.py` draws up to 28 daily GitHub columns and the LeetCode record on glass split flaps.
+- `portfolio_art.py` embeds portfolio WebPs from assets/ and reads the outlined Instrument Serif Italic signature.
+- `profile_plate.py` validates snapshot counts and frames the postcard, honors and language panels with escaped copy.
+- `project_demos.py` draws the example UI for each book in the project gallery. The samples contain no live account data.
+- `rasmancha.py` projects the stepped roof and arched galleries of the Rasmancha into the Bishnupur postcard.
+- `render_heatmap_svg.py` aligns the blue daily calendar and weekly totals with one column per Sunday.
+- `render_leetcode_badges_svg.py` presents the highest milestone beside the badge ledger and reuses the embedded PNGs by URL.
+- `render_leetcode_svg.py` uses aligned numerals for solved totals and rank. Three bars compare each solved count to its difficulty catalog.
+- `render_streak_cards.py` draws calendar digits for the LeetCode streak and up to 28 daily GitHub bars.
 - `requirements.txt` lists the HTTP, HTML parsing and image libraries for GitHub Actions.
-- `profile_plate.py` validates snapshot counts and composes clipped panels with escaped text.
-- `theme.py` supplies the graphite frame, palette and fonts. Motion stops on `#still` and the reduced-motion media query.
+- `theme.py` provides SVG structure, font stacks and still targets. The archived PR art uses its graphite frame.
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

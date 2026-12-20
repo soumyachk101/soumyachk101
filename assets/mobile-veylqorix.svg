@@ -1,91 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="494" viewBox="0 0 470 494" role="img" aria-label="Veylqorix · Security &amp; quality" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-<title>Veylqorix · Security &amp; quality</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="470" height="352" viewBox="0 0 470 352" role="img" aria-label="Veylqorix · Release checks" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>Veylqorix · Release checks</title>
 <style>text{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}:root:target *{animation:none !important;transition:none !important;}
   @media (prefers-reduced-motion: no-preference) {
-    .notice {animation:settle .68s cubic-bezier(.21,.76,.26,1) 1}
-    .run {animation:turn 1.2s ease-out 1}
-    .check {animation:brighten .85s ease-out 1}
-    @keyframes settle {from {transform:translateY(5px);opacity:.68} to {transform:translateY(0);opacity:1}}
+    .notice {animation:settle .66s cubic-bezier(.21,.76,.26,1) 1}
+    .spin {animation:turn 1.2s ease-out 1}
+    .pass {animation:trace 1.2s ease-out 1}
+    @keyframes settle {from {transform:translateY(3px);opacity:.78} to {transform:translateY(0);opacity:1}}
     @keyframes turn {from {transform:rotate(-270deg)} to {transform:rotate(0)}}
-    @keyframes brighten {from {opacity:.68} to {opacity:1}}
+    @keyframes trace {from {stroke-dashoffset:30} to {stroke-dashoffset:-314}}
   }
 </style>
 <defs>
-  <linearGradient id="gPlate" x2=".94" y2="1">
-    <stop stop-color="#18232f"/><stop offset=".52" stop-color="#0b1018"/>
-    <stop offset="1" stop-color="#0e1722"/>
+  <clipPath id="cover"><rect width="180" height="240" rx="4"/></clipPath>
+  <clipPath id="interface"><rect width="420" height="74" rx="10"/></clipPath>
+  <linearGradient id="spine">
+    <stop stop-color="#101a34" stop-opacity=".55"/>
+    <stop offset=".016" stop-color="#fff" stop-opacity=".19"/>
+    <stop offset=".028" stop-color="#fff" stop-opacity=".36"/>
+    <stop offset=".045" stop-color="#090c22" stop-opacity=".03"/>
+    <stop offset=".058" stop-color="#0d1532" stop-opacity=".22"/>
+    <stop offset=".068" stop-color="#fff" stop-opacity=".24"/>
+    <stop offset=".082" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".96" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".985" stop-color="#fff" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#132137" stop-opacity=".22"/>
   </linearGradient>
-  <linearGradient id="gRim" x2=".65" y2="1">
-    <stop stop-color="#63788c"/><stop offset=".27" stop-color="#34495d"/>
-    <stop offset=".7" stop-color="#1e2a39"/><stop offset="1" stop-color="#405363"/>
+  <linearGradient id="pages" x2="0" y2="1">
+    <stop stop-color="#c3bac3"/><stop offset=".25" stop-color="#fff9ec"/>
+    <stop offset=".31" stop-color="#cfc7c3"/><stop offset=".5" stop-color="#faf4ee"/>
+    <stop offset=".67" stop-color="#c1bcbe"/><stop offset=".84" stop-color="#f4f0e7"/>
+    <stop offset="1" stop-color="#a19aa2"/>
   </linearGradient>
-  <clipPath id="page"><rect x="1" y="1" width="468" height="492" rx="13"/></clipPath>
-  <radialGradient id="backlight" cx=".78" cy=".1" r=".65">
-    <stop stop-color="#96c7f1" stop-opacity=".27"/>
-    <stop offset=".58" stop-color="#96c7f1" stop-opacity=".07"/>
-    <stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="frame" x2=".36" y2="1">
-    <stop stop-color="#96c7f1" stop-opacity=".65"/>
-    <stop offset=".44" stop-color="#546578"/><stop offset="1" stop-color="#303c4a"/>
-  </linearGradient>
-  <linearGradient id="header">
-    <stop stop-color="#96c7f1" stop-opacity=".12"/>
-    <stop offset="1" stop-color="#9cb1ce" stop-opacity=".07"/>
-  </linearGradient>
-  <linearGradient id="track">
-    <stop stop-color="#96c7f1" stop-opacity=".18"/>
-    <stop offset="1" stop-color="#96c7f1" stop-opacity=".035"/>
-  </linearGradient>
-  <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="33" x2="375">
-    <stop stop-color="#96c7f1" stop-opacity=".36"/>
-    <stop offset="1" stop-color="#96c7f1" stop-opacity="0"/>
-  </linearGradient>
-</defs>
-<desc>Unify findings from multiple scanners. Enforce review rules in Rust. TypeScript  /  Rust. Example gate showing three passed checks.</desc>
-<rect x=".5" y=".5" width="469" height="493" rx="14" fill="url(#gPlate)" stroke="url(#gRim)"/><path d="M14 1.5H456" stroke="#c0deff" stroke-opacity=".09"/>
-<g clip-path="url(#page)">
-<rect width="470" height="494" fill="url(#backlight)"/>
-    <path transform="translate(33 32)" d="M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5" fill="none" stroke="#96c7f1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="61" y="46" fill="#96c7f1" font-size="13" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.25" text-anchor="start">SECURITY &amp; QUALITY</text>
-    <text x="30" y="104" fill="#f3f6fa" font-size="48" font-weight="690" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-1.7" text-anchor="start">Veylqorix</text>
-    <text x="33" y="142" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Unify findings from multiple scanners.</text>
-    <text x="33" y="167" fill="#d4deeb" font-size="18" font-weight="420" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Enforce review rules in Rust.</text>
-    <path d="M33 192.0H375" stroke="url(#rule)"/>
-    <path transform="translate(33 208)" d="M5 4 0 9l5 5m8-10 5 5-5 5M11 1 7 17" fill="none" stroke="#b1bfce" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="61" y="222" fill="#b1bfce" font-size="14" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript  /  Rust</text>
-  <g transform="translate(27 250)" aria-hidden="true" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f3f6fa">
-    <rect x="-6" y="4" width="428" height="226" rx="19" fill="#02060d" opacity=".18"/>
-    <rect x="-2" y="4" width="420" height="218" rx="15" fill="#030711" opacity=".6"/>
-    <rect width="416" height="218" rx="13" fill="#0d121a" stroke="url(#frame)" stroke-width="1.2"/>
-    <path d="M1 44V13Q1 1 13 1H403Q415 1 415 13V44Z" fill="url(#header)"/>
-    <path d="M1 44.5H415" stroke="#334352"/>
-    <path transform="translate(17 13)" d="M9 1 16 4v4q0 6-7 9Q2 14 2 8V4Z M5.5 8.5l2.5 2.5 4.5-5" fill="none" stroke="#96c7f1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="46" y="28" fill="#f3f6fa" font-size="17" font-weight="620" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="-0.25" text-anchor="start">Quality gate</text>
-    <text x="398" y="27" fill="#96c7f1" font-size="13" font-weight="500" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="end">Rust engine</text>
-      <g transform="translate(81 119)">
-        <circle r="54" fill="#18293e" stroke="#334e6d"/>
-        <circle r="48" fill="#0d1725" stroke="#6da6da" stroke-width="4" stroke-dasharray="1.2 3.825"/>
-        <circle r="40" fill="url(#track)"/>
-        <path d="M0-28 24-19V-3Q24 17 0 28Q-24 17-24-3V-19Z"
-          fill="#264668" stroke="#96c7f1" stroke-width="2"/>
-        <path class="check" d="M-10-1-3 6 11-9" stroke="#d7f0ff" stroke-width="4" stroke-linecap="round"
-          stroke-linejoin="round" fill="none"/>
+  <filter id="penumbra" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+  <filter id="near" x="-20%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+      <linearGradient id="paper" x2=".72" y2=".28">
+        <stop stop-color="#d6eeef"/><stop offset=".6" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#f8fbff"/>
+      </linearGradient>
+    </defs>
+      <desc>Catch missing security checks before you ship. A Rust engine applies one policy across scanners. TypeScript · Rust. Example gate and scanner decisions.</desc>
+      <rect x=".75" y=".75" width="468.5" height="350.5" rx="16"
+            fill="url(#paper)" stroke="#c8d9f0" stroke-width="1.5"/>
+      <g transform="translate(26 31) scale(0.78) rotate(4 90 120)" aria-hidden="true">
+        <rect x="3" y="13" width="178" height="237" rx="7" fill="#122449" opacity=".23" filter="url(#penumbra)"/>
+        <rect x="0" y="8" width="179" height="239" rx="6" fill="#0c1630" opacity=".26" filter="url(#near)"/>
+        <rect y="7" width="180" height="240" rx="4" fill="#082e46"/>
+        <path d="M5 236h172v8H12q-7 0-7-4Z" fill="url(#pages)"/>
+        <g clip-path="url(#cover)">
+          <image x="0" y="0" width="180" height="240" preserveAspectRatio="xMidYMid meet" href="data:image/webp;base64,UklGRjQxAABXRUJQVlA4ICgxAAAQswCdASosAZABPlUokUYjoqIjJjJ6SHAKiWdgO6pSb13GZ/N7V6w4dkSSmPDh6fPRfvmuoeGaIlYFA9A/h6oNgPaIGq78qH2xM3vHTZLvS+eP8n3+f+j69P8n6SXRt8xf7X+r56Xf9P6YHpd+sl/PP+97EHnXf+72nf8njyEwxuOAd9ZP1P8jw5+b/0T7C+JHdu7f+5HqNeu/1f/cfcv8TE0f8w1AP8nxuv3X/odMP/d/tv6kPrP9rfgc/mHnY///2++iv+8BVak9mxolAzE/bY23ORHhmHLQe6nafhk7T7k9I1ShYsPtPwknGVUuk+7lEDbGwOxhgHbc0Bv7ZzR5fI2F13iwLgSO/63uDJ2n3j5qlLp36FPZuLr4bUiQB0wEEATOvY23UdGbcoCns2vY23PaCblSI9McJhkhe5POSDRXXwWx30qHjpXf7/SDr24kB9+UtlYlCFyRdy55F89pACWJLsyDZU42Wq0kzvz8tWstUtdawhiNuOFbgMEa6KR05gqyHafiN1QcNjIiLjEAtQVjgcHKufGfV3RjdDEmsaETT2Y8EWvQRpkjsEqgBx2MYD9BjKRHfBZwAUo15N4Q74L9QAXSKEP3PRgF9X1lSzck0JdGM0IKSfPD8FEUC/0sY+5HBF33R6BrJZjAOm1qIH4i0d0EAD63SngxdKIUZd8daL+Oo6H6EAiKIJgOUSUm7lPrFFvM1zQLufsavLiBj7D6aZNNoqJIxF/8RLXtxh2/HIiuTj69CtGwkhq5E7IAhSSYd/6uxd/9db7sac/TGJaC7pGMR3pjGkSXEHuQO50Lk0QiURb6dfydFa7vqHXlbL1X1inC+oQRQa4sPto5WWW0QjesOmqBMRm+4zFwodAFaSuw+nFnQc9VJKi6k7n59Yr/2iMnjP2ClpbQ5NGVGVWzXJTP/3BVkqVlRKoZTBhj9IDqzKWnP8p/y+UUCCAIvJLRB0xPPJOQ0nP1dSwvwgdk4ktv9+BiLH6DFJzjXd3cVgt2WeuI9Kc393hhZ+pQY08p8QIi8vQjVxl4mRIeluOj77QiTjiBqz6HYHFVcZn73K5uC/94u4/Dugo1gktbWKgAuwoEI5fSoL4sCC9EW3DYM6kcBhRHjAe69UV16uprxetZfVnsV/Npcmh8JUO7S7d/H7UdibSw3r22RS+5A6ZZ5FWPrA0i+ovOvzd58UoAEQeQzWc0xEzodsjkT8FFSRqpldhXOVqZmDZZhbXVZGg5mv98eGlXWrI/2ASLrCdCM15MYPa0bKacS7/PX7+N8KnUY91O7FsDcTZx0AGewwSbzKqvH/VP5M2YpHL4NCxlcpSOptTvhHvi4KQXlec5gDdutecFdyPX39ai8YLlFscSCvnftMeAW6LswAYREkIVNi7p2ErxjB8cLj06UGROAEhwIOL0eQWiNluuvtcmEXEKBm4Z5xkt6NfLwCGfqdmxzyzC3X/6TCszEuf7frgkuZWpgutlX3J5yh2cpXu5N7RgOt6WDu1gAU6m3+MjmWrXY1Dlm0ooqnI8NM6vPQUHaVWISDc05AE3VxP2sFXayWppM0cRZiShA1g9KHpu2np1M+F8/dTU6valYyXDcy59LznFGX7CxiwOoJSgulS5ymlKOrGIYqrullbJvL6X5SLbhpvJiZ1XTTB9obm9zn1BKUXqQ9AiuaFACYWw+VPcw2/2Nyx6ySTa9Jstf7QDGgMZjHCuOQqllphN5yn3NWYgHNRs81jbvwO66U+2OEo4Q5AwBjHlA45GqL10S5yjRvrBP21YpPfWm9mxgMoEtS6yS5bgfM7rTujWliB/5Fz/yBLBeRuhJtjSZ3MqdwJ4U13TZkDgKWddVa+lgAW0KYiG6d5QkOWd5qsHeZlYbV1DAlbALTjcvHLa8A68OrKNOVhKk7Z6+IxOmpWcV7l4pnnoAP72qy/4AXOkiIk3/bn3i+RapI0suj1sCz9oCl6JLTExcwGOqaRnrownmU7E6W3dzNnzpRqoayycgBkNaHbn6dkjfWryqDIj6JQTSJTGwm6r5E/SVj47qAXUlhMCbEBnzZ2VjR1v8OdIVvGcWJ/heIJ+MHDshcZLGh0NR7U+3Wph4v91TS3D0B0HF5RXO5HQAOlMeSpw9DZ0qMUzNWqee3dTgWMLW/FgtwSJRxIpcP6VAxajRQc+HiefrQTK63YS3nuKsbBJ5hnHh7mesmuiUDiAwygSbamL+U7w1ad++ynbWpt8JBOEGAkIZ13aqF7d1upnq78PhlrWndv8apRzfDMCINMOmwo4eEK5TldTKGYhjr2W/8/N3WmaOJtDGIBiffPhohAakWDqW7258X8td7txSPMIhN3twIq94u7jSXji2cha/7d5smQloVGTFjMnEhcNov4dDfqOlOvBPqh/j5lf4QvyWscEDCtGbvmFJBEQy9r+KsKggOyywb0IfYUleBw1vEIkq1Cq725FZkfwrlKoEkYU68chAAczYdJO/axFT5f6AGypNNLDCuHJAQD4pBe4eCqhKNxeLp8Z3Wc3CVwofT9I7jYgnQH5h0TYguQLjFghZKIgYz1lW1+6vPyKwQ+IeYUih7yYKOvumVqAfxkbuuInelkB23aKojLMHjCv/TglwlkjnADc1Pj7MBnBZkAxKeR2okEwws+jbapC0IoCSD3OhfA1RnEY/sEekCdRoPWtesItwLcN3UpH69Lf9kdYmLrb8Bapv8m884YSMfutsb7KIZK/PmD7f1qIBvHaJJnjJjV59SSpAyL4QLgEbqSCxbd4oBD0wBfdKSqhNNBoKF7ACylJB2JeHD6sLbkFDcVztX/c6+rUWxUDU7JmfvW999l6zn5BcVcJCRvHfxuLF8x9QOxSWoe9ynJPNMDSqlrpl7+gyA7dNmNIlsXM1QcAXXiT/fvYUjflTc8GWNjlMTzy8i63fjuSR3xn5Kezz8ZHtxzTpt1gCGvpR2DL/BOhwZRSbBGQKWSPMNy5NzrGIU9bkkfnrNrmvEGlRDPZPIJdQzaXySi4l6xi4c/XPq71rc9QwANNrX2K2MMINvG/7NnjIStj/8xGtMNRxiMF87xST4g8Pr04ySISGwDilQzaGa5B4BnkLWhY+2ZCXaEgPSdGYkLY5NnmtPOVMosPbdPfvhdlFqxMMuzy/gRI85K4cucP9th5m4Ff7YyWYdn/1AgfUd0p89ALVM7bOTUPCdJhH9TooCkHL/l/wM0OzilsSvpeXaiHQYKZquVnjbX2TsBJ37+gbELg/nfkIASGELmR/vDicZJ6LP/cibp6pbx/Qqo109SaheITAQCYNQeIMEFCh4yAAvcbZiBfnTM5VP1+kA7j3HFoG2AT9Qzu7QsECOnBmEiti2nA7fXfx9t7Pyeu/Pvah/NJ3R3ApumUgKpGkp2Ch5xAYShlyGv11he76hN8iZ0UNCCLIE0WVwQotKIMsswd/Ylkgz9rJmngpyHCch5xx+s+IewQLp4uYdKF/RmfnMgiJpUeUGDEZdLiGwmEYSEWFQI0c5QuWl1bTiA4/CScFtaOdHSn5kIyFE0w88ObxIuczWDi9yNZSqco1ntoQBJHafxJUQ8kHDJK/rZ4f4Yw7JKOOyu6KXbXOt0y0CZHh5YoZVPf5YBNXCSWDL3QoP4JFO9TrgfWRs6mx35sgO0hiq1y8VCnyePH0v1/6GhMinOPzCwZZ8wZdZ+SPC1k1Cd42eV7AA03K3JJIHWkSxs9LOnYg5RkXrRxDvSYtbftVACPE6NudLbinJ40ETHux/R+5pVJ3bskO3e0qd72ihKfUVUUqHgb1VhprmBJ8LSScsf563jL3BXtHqGcSnTAmIfjReiYSKT79DnW2e35wbFD6v8H9MJeOwzzGPjOJvARoDpfx+jkLJQZXs1hbm5L5M+jvBww3DZ2zpQtd3PvNXcbFPbqNEAo329LjqZs+PZA0h7tyIZad6Y8nN8vhArcyhmRpW+l+CW6jHP2TAoEw0R75qlHRVzBmaXPfHCDiJyx0++l2A2tRVCiOIpcMRjI/Eb4ytpXFzo2jQCBmy3gspC915ScRr+gQpDK96o86fKbpiv/WdlwBbdnsGquN+/rPgi1XFpkkrIXT1Mrm+5BwiGt62EPtUyJMARM0sAZTps1DSlnHCYKwYlF4nb8x1m3yoPDDb1if2fce5+wSy735rWgG9a5Ivn6eEEYehfaRirOGjLTCNGDhNAlJTAD5Sff8Gp04fDvwVHN5zQs7j7utwQygmRW0u8cVkSuzOelJzeuNkP74jPMJOgfyCztyyeIekNzSLMetwETCQ+BYAcAcarSyUR/4zx4D7/GtAtMRmGcbQOeVwv5C9cf9WIMaQkMbG+cWKom0VHJP/f/7m7d9xtIKSmAgDD2xaCo2u6CIBpPUhYOp8op2h6WMOkNAFZxsUYM8qriaS9/fa7Ogf2JyTy84tgWK3192ETNcI2MqjddmKi/fCQSOPcEfssQhd+QiFkI5Twey5uEm3kcxdFHNphUYxMciJqzfj+fhGA8pLriHxqYZStyxzXm14ax7NpVukG0C+LmfDXVI6MYIUmXB6YbQr4qg/rKPxJGJrryANH1YONpwHGN8uyJjnh9/+K1FDeUE5Z9Uqe5lN+ok17zNdexXXVIkjzNQiSLnkQSiFBwHvogmcpCF+C+EcMQOwZZHbEDenIVWBLHVAwtngdFplALecX5yVByMLoRUvcB5l7qynytD1vIAR35SZVfBnySxCattxEj4kjIrDJR9E2yAYoc0HR/ij9VedgMDy6Slb6MkJTL7K1M5K0C07YB5LQOyAWNdCGllFWD+zt8rKeFbxHUI+X0ASOgxYuUGIhD0UWTfFPpgrdsl1Zz7622ByXo/ZvQoOQOQ9gMFLmbbkcD5/0OL+ejPwSlwX59eys/xKYo60MhzJaPGLwZ1j292OPlowQQRbYns3KrK3KloGacXqsIQGwZa5eRdKQHct66Trqrgcz0PPAv9j6n5+vwz4tHR4JXQP5MsTlyVUSBbDhppRtdX0is+TP8/ybr+T/mMUGdZpHnkD5mIfL13seK56WLzMqWbNcUvhOqPxwq6uigHH/LN0lvdY6aAutHRhi5kyr8uS7py8KOCGU/T06WKXKH9txzV9FquR1nGPwAC7LEU56UqhVllwvu8v5RPuyE8Ej8TYScDp47bU4wztYNDdtGpOxDPCEkX17LUQ21iAyjGSWXSxlvr2nuc+235/VZJOgdQlD5xN+OKUqGbb9z9AnDQlmj3BKrlN92EGevZkhI8niJji7R4hcrlu62jemXXQicYeTl5cPqT3OI9uIDqF0sTpmeKCAODPLNab0i1o7h3vKAMcJr9E/DwuEfrwlkb32b0T2WpUUFlede//nbIM7P2NjlawIHIJdS7Tpm8ZoWqDYnTPTc0+XMvl/BA+srHHQJ2j5fbRmmLG9a7qYIl7Ip3mdmI/L+5mA3OsjnQwE/b597yCr83/ohFxaG9THMam9Id4P9GPdxdmCj2A4P1DXV02LDxf7iaIb1v5UprLO2oBNwYTKBYawGqv5nNmN2IBGfyyIF7MnmjDhFzpwe0cf9+90WDdzS4lEgjOvmGYe6mcfsM3gdM2lCTcu5/F2gJ4648Cai1DxwrhAIdn7/HpkHU89ka1nJCiFdB1ASkaW5BttAyRJsbU4wAE0u2f+7fn97ePW6uNYXz/MUC5JaG3aoutiKrDgH6W+MTL9VbVc4HXm5cmAMOx2f64M79jm5PE+15NswutPMHVJg1P682M0C0BEEQFeLu/le7BJo5gbcH1hxJQkK2jcwgx5GktOLRJ0TiTkVPiof3CLgHoDp0TIwjirAlAucLJrvnFf8lV686nfnjyPx5vDRXMNQFhZWNlFK1KBW+NewuCMIT3I+8HqFez1NRvWIQnrostQCA5Ns9/jLtTQs1bmUwinpXs/RNAdW6BZvCW1oU2PXKH51QZrMl8nPBnMtJEPkzQ7pZWEx8RLMtYb1Gv5k/XIqU0vDHNnYb+CVITxM5qTzcuT7M3RO99JljOGQe8TlyWrk0RWuzzKlV5pKKqS7HvX2vTIcpp75EgJoptWoOPfRyXZu+FtPV//4FI1ZRaa5MSRrdWwvv25JrbEY+xrSO7Im6doif6o3LHCMECN97P34ZadSC0b2J6sl3tVO3vRjLDl2qcIevM5lz6DRX0RGjcTFLZ24tmNNUypdF81mecF7oy1ru80CyP+DxT5ZPGmmTZ8RbZl29D52yNqyv8KxSLgCc9fPG1+D6vWF6zDoa8CvFi+L0tjou1BWDiIc/whAx2lqgq1V7vHwKTtJb+lXCNohJgE0p6QoGhKvG7iLXnAOrkAEy1CZUyOg12rvPygvW5FNh+4cCrhczkNisjm85HrB418ES97TQbfw484KD+5iWZijb5VDlxiFzoN+deeoVq1IpizOxf8eSQpsVhH/waA8RtxChxE3r4HNf3aL2qaqHNrnjcqAgmsqiXgCRAK1LbqkaJwRhzyKChHCG8OyJ0FLbgszz4CiecRRQ7UsMLV7fQTOZrAHw5E1PXH9/vi8jZl6ZafPWu195SerSBGlcqf8JN8ulSDau/KN+4aSr7sr9wI9nevTrU3jgqD8ssCHXdm2i9DFYrDbhuN/W3FMpBOoc8jeEG585ZC5HvImxPd1orI156Hslz6FDbBNZ+86/V2qO0B1M8KI31EvWJwWh14O7gDaBNbGfhviQPj84MCU/cK0PKQyTztoQWvurHZjZN09G8/qFHX9WeM3PzqoFzT8BjT1nljcQP7NrA4GpVtz0wjM3blSd88iZigA0fO5pGuss+Sc/0NIJWxT+84p2f3MrSGjNLoXDDxCcdBIV2dJ252XbzhdUHlRUiBai0J4S8m1JVxtFJx76R+/8+Crzr+jI5V18yHmO6StJO1ASg5rZZaf5Pe9swSBfMJuqJstd8kVijCO4FgtQ6CPfcN64pzhb+KHNGvLYkAv5DDiDRdo4/xmxLbiQaYFGMRucTaRqpCEvHY88ADdURhQUT5jTcjGrM3KsnO8J70PI2yqcywQ5mNBct5nY0Sr4ITStJBBrOTGYojacQScOLh7Q+/8Ntp3v0Z4FP2xZ9aaoYBRE65CyC8YnLslHlv/jvaRzFg8eEFPF/Qk3SnOn1ky/P+dGjB+SbJlReEkkuCii+zM6bTkiopxBe55xoLDTf3qB4mVd4GcgwcdIFp55OSHG7m3EFsusAOIAdLr46eazQyzwn46yKxnWq52VZdi/fvVuMuGc43FJsJ8glHIdpd71CSri+zdSrT069zOan52Ta+WJA/47m44NS53nf5mDdu5cfglT0ZxOM+uXKqcSvVEqnqOYRr/HVChJGGT0JHA1FPF0/zYkqJP3xhlyER0ZHK2vxspKY8Z4/8Y9m5XadyqDscJTXwtQYw+vLFS0HuY1X9CTTFaNvfVaBZWp1Czahu5sHlOHOKo017W9SLC8NOQt18Ip7+YfmvnglvMar+RvUNtrw++YBk17Q3p0VA1OyfGC5Qy9I7jiG8NfNzECbS37H/BACJGCg3USpzk6564Y89iXeblvQ1eCZkrXoovwYp1DC4t9rURcMjN7wXt0/UdSKzQQTC28j7kWH4fE0X+ebkqdRJFZiCdWmF3RBBeXIa9Et691EYMBUHGbcTMXF1KycwJIr9P98Sil07v/StRiuMpafWXdaGcJNebPpcBXm3666GrwFzjqmq4YzwmuwOkxUBeMg9nAnc/RlIhfcUjlkfrinbDHanoaymj4Qr/bujZ5sRZtNujZdxnnR+pG6kRFTpusp+kRhUCwJH+ymVJ+SdVy33ydHw6X56iAf62fDUEJnR9/2I4Ww0zxXcyPXIJyWwP7O3m+PGYGI+4er1pUPd7n6mgSP+eP2TAbhxJaz1H7pAFTbMNhHFxtAY0mUldc1fAOZQLEVm+6VWJ2QelcS0MEoeaniayFMNztxol4rfqcdcP+9NEOrI6fw31WCjFiRTgNSTOV6Br/zG+MdSiptyrdR2GLngNeJAwXcWs4h1xp853+hQDQiU/rTU0nvbqKrk+TayICedDcWe4aTUq84bV7Usj69n3xe3P/AfjPFr7P1Lwg9knCQT8QEMcvmkhF0Yibnu/ZwFuAQhNY2tHGo1stkPaKyU3e7es3MwkGmH/AL5dSfb+HHTHGLG0MrOXgcJCdtDtlvWp820WxklsjuZguUT2Cd6rSE0ucLB7gleTgVXwbcbrsCO1UMCXbNt2DBvgxpvST+RdG7bu/AndwnO8vH9U5dWzgPkjk00iSOU56fhzXa/0aAWHvS2dWtnwVuoU8Bbkdw262SZ9Sr5i8CrPnMmOUJ7FH5OqgyD13sMOuQLcnjolSEYE+j8VjUCBxTxoUghhLpn6cPrvxkLCVAKLI3eRt6lYkVWeu58WcU1TIkxf+rqjRxoN8mYkjyTQP5n4t23u8flZR2YbaNQAndfD8DOxXcHv97R0ezT2TvOcVhYrM6YRiAQC8UsgYcvlx3jzR/GHwX+WR63IbdO1/FIRBX5WA3AhClx2Rcu+7IR4eiXSZZCy15fzgpmSZuOJrz6KnQkA0udHBJBHcxqLZXdiIab1LIGwm2k5NOrP9R+i0KAYEEdlHuBh9APpDQAAFk8g+tBW/o0p5PMKpbl4h96QpuuXHCyIMlIF/LrjtpANeD23ujtgiZEG2coCvUMnYf35rjuR1Ql8OCWW2zKecsbtCYgKBeDDUERGScbmiG8f/yeh5i/fB2L44Y86ruW1daT0QsMvWXpXXOmjUr/tk2X/sBnVNuWDg4a8DWKgHpD+Js6iL0W5IKhYkAsA0JlaY84WP9amd8RoNS3vF4BONdFJyr6hNCJDdczrMDLvLJzxvcIS+nL2AH9f+fQ3ZzML7gCcCQMs8Ny2EUmkB6izF0vdNpC9vczXH26fG/7LLjr9+YYJVPcggVUTbotSRXlJ0Ztqu+duoxVuQw4Xo68G4yCE5tFVWCXZ0eNJ7mqotMe4ti+VosMKzwrudnjj59AY+SJjtXbMm9SbY0Ii1UoskedxGnaSYPFQVH7fxP4q6ue+hagqTaq7OHj1zcT13YgyDNouoD/6VmPrk2EjiTO2jYJ6WaxqozNCCu7k6HGZgehFYNI/HZe53og/i0jcv+8gq6TuFYWe+WeKlNWzS+v2u1u5xHeFhIYF/bl/iTfHWz8nn9nzuTFwr6P0yqU9GpumtXniwhMRsJcHYsSH+cF5y+JrNqMxJSxymXH0Pwch+qdxliv1r4Px/WqyvLS9ix6hAlBZsNF4LxgKPAK69dzHYJobcIo/m9RWGclGGH7m6KFCSFOL0J67D3R/K8Nrrg+if5zI4RRMieAjxMJ5g7dQfE4f6YjiHB9+9S38nx4jLizZ1ewpmIa50Erfl4HTEpBIpQy2hsm5Vndijr5OVT7jMwv9fcz5y9Ia9Ob3kwWjddjRk3xOWHupuXI4zRFwhSYDe7VqC6WLnHCs8qGZutNbl0Gw2Nq0DiCkaLEPTXtMHqGT8Nyp2FwEegqiMaYeBOrxBQetF5EYWLCJykw0pIIO28p5vzy5f/dxFTMzvx2daAbniHa+RsZdst6OWvrTuwiIvsq4dBUVAA36XpLua8axB6jnaFpv3OaCOfv6TT01Cbe8FBkceH4ZUtyjQxsZix/mHMBOOqumc4XSQFkKImLt/COQtzZTQtCQAQNz8lxuCbBdeC/74h2ekjHG0jIm0fmUGq3fJ4VcX9GJG47lgsm3L3DaYtwxjNAdGrd5KFu1iT+V6nYusszBEoRWljgOVi70vKTvDBibZ1c8qjGIa1EPK0IgdlVtquGBisS6z210iJ2UcbArAFmjmL024M4ke54M2AemQgaQWBdri7Ya8WnqQn/mJBqOqYAAK04lANwQ8H7tftJjlOPQOBtmfVOG3RjBrm2es3ZZFF5BwkJHyB9yfwgUCTcTdn2E4xhYjwN6+S31N0osSAoRJGoRw9zwpoSkVAkZF7w93S7rj4o5J/867g6EytYP1LfcdFv9FSA1I2n0W9tO1T1YceXAg+c9bhdIjPIy2hMK1jqfnM/RjYKHPavzzB9R7A6dxZnXdcgKOsp96l/C3LLXKf17+xLQPYB911b33XPKTO0u0iEUhPYZ84DnB9ogENXFOmrlcqA8VV4KaUq7jZmfwiiifP1VmYa3aFh6gyeS515zD/l+v+FQhiGf129Du8JfYGVuX5Qvg62RTI4MRD5LkT/NtfMTgclSajKHyFtu5Kp+l1B3gcV/O9dWYONUUP4CsqF1R5xqvwtvD68f9Zy9uqAZylsJRjjrs5liXxIlQpdvKm2XVm8uGHZBy5bIl700puISVcPYNsgpIJ5u9PD0cdcez31xTO4x82J6SzU00BeUTB4U9GWCDYhWES8tNflIWCONenxBsAbNWLB/Ie4FL4eHCGVyWbmT3th22pJw2Pc/2ysyfCi8A4eFqxFduOO4GHu7QsNvoiYpl+t7ZB1ruEGZQelyxDAgrz6rZW0gfOPkE0+IJrWvx7gorzfIblQTby86r0uT87ZI6eJpSZGFIULLh9+kPCekzVo7od6++57oXn1iphPI433WiQbbb/WlJ9XSvAnz9gCfpT0yaSwM7j/uFLodFwUYWKumLJJUQvfr5fPeaUygVWdCdjUxtld3ReVG6I2awm+eWH3wMd74ySUdYoy/BuW0/2LrX+VRRedP5xoI0/4gEa38t4n/HX6O6mQAKLZnFasgzH5hS1rBxd+EF3AJ9ZPi7umhUm+YA5SxItC3vDsev0yWsY8fmjEmkPBaXQvicQarRuT8QUzTzYiZAGwTpHyj/xXwuuLkuUG6j7AeDRMVUK5D5/3GCG9/kUQ4TrdRNK9Jvh1/t+9It3dVfgSXzwfM9+Vz6FDFfQuodIqvxObpfCkyB0IcxcHG2sYPUyKeH5EJV/V8CfRg0bTmqpC3clJRYiPZlh38xW57i/Ai15YVAWvpFkM+RkK2gjERN6R92sTPl35BWOOLP4XxXOVWaoGIW4OvArACm/TuudV1cD3c/o6ZvwkyuIyaog322L/GbFgO/1dkwK+dltzO1uxiB17hmPOXEc8uR0aC6O/U23VYIYxTVkFfyod+47GkhXe8pq1TlpxhwvoAwTWYYgCEficC1EORtBodA0WvpSjEp7OfxntfrjnC34jpfQlhOfdVT2MA1SY1Af/i3q380TCXc863Q0xysup+K0ABkWJEPEvvEMbRDg4crXkj7qbapd/5NwgV1GmhyBWL6x+iAkBz8uL9rOHQQNe/lI/L7Zcvnn/fOrsnenfJP9Yf5J3SwvqHOtuWP5XO8ClrLWFJCTob97s2vAX0QcKsOS6RL9ZYBQTGUraNWTlXgBeCYvAOj+R1aHEAYlBr4n3I3EXoXt++AcJNGlxLpzrO/5lXd2S3/aJ4ZuSkR9gtGLZLbBenJGvxo9pMTHgOZY7cmq5lgD6yU6uG+J1artZo430uDjrWyaDIXQI8K++CYJdvfveIAhfa/+cc1xLprCH+jo+QnKwXb3d7fp1Ve2J7CnYM79lJFUYY8k8XqrT7SQsOf52R8NxGx/aMGu93Nmr5nDANC4C6LJHIQs3QngpNFcpyTMEvIWCAT4gu905CkgOuKn/NqJ3ZDddhJjOgdAz81DBmZAejYDpC4c1MNOvvVPElvuk81zZabagVVEyZiD5ApkYlwluimyZwFcdjZOzEX2VlingP1lpTrxn5oZgIjaLPmAv7kAagv4TDqwxcJTascoNqjbI0zVOKGtJyVzacFlW9GrGOFsNNvI/2OgcCF7gwBYydQG+21j1KXlQHvg9+LA4CCupqQfwRxtXrfWKK3rsgKjNyrbqSFVienXpJwSzCf8aU2+2sXLROOxnS6wj9nXzQ7JJA1Sc4j8qfOBt3sFN142q6iptmpJ1u8RuSiwfnDEaGgU75N3B/o0qXXbibYIsZiQuyxYh8CKzCcWYVazKb3Qd9xdF1tiq/7dqRO543V184Gp6BRxhq2Xt8t7ZY6A6WMsXM4RKRPEYtXRZs4eT/nH69anYOHdtnFBmmT0P5uzNy9/kSD2bESUmlb64bIMgo4iLS5zVKIkt/yaup/d7OBLt7l3AwEWHv+7F+nd8df6vJ0j2ijNF0ytp1WlPDYi8qeJUpQZXA1J4kafFmi7mAeoixHHjy7GaSc5mR68J/t6azcCJ8B21RJ0o8BTfS95vrNpbuMMm5Z6quo6xTXZTVgrr1ix/ATvOBd/9YLOG7cWAqj64hOTjoQQBUmC+o4nr4ixFYNAHQpnDaYxulcP9zltPT5kFAq1oatjskxVbMT7hj7ShqYPYyLlsuQCHSW8cNcJkgTt7Q1jp6H7LOgbSrt7KyEMiCbU8Wu03/yY1dZwZv6UdmNtloSQI6cYmvR49lvaPUIBXJh+4CmdiKQkenh6aAjVsnfjAix3sfbZNHzyF0lOBdB1lgfCIG6713e45uhmsi0VPEaW946Z/JACz2rOoFGjEvSkhea8M53OBmIcsl4/Jx1NnVf7z9jlpUDwiUlY3hIZf9G1nrlOED9b7++LdjQUjDiTHB+XyyOxhzlzCDUCMBTmPxsH7PF06GXvgGvSBhcGVaPUXR8HQpuMT0zkf07BnueVrXFobIpWZGi+9O4Ogq+zJcrtaPHIDfqPVHfg0eHExzr40w/Yaq4/7bn7/HU39OhzVr2BSD1kl6YoU9BTx9f+H4DRso0VglA7ygvpKOwOa7g6CWCFWW7aPZfaopa9DrXAlyXpVe7s/W01iNXo3FbgCoN/IZ4E5czraK+xk6R8R6mi9LqfDYZxj938Brr5kLehVOHf6E8vMLqSgYoxPxII6yTQZSf1D2DXMAw7StdalHlf8AYIibIKwEORXWh89n39g6Q03b8B5AiZCxA5DlMLvlAeK39p7SeW8RkXQvMCDnPVXXcwYIzCVKiqx65jYlYc1tI2mVpD+ueHban7L1AhUP+PFohJ8O2Zad9Fqannwy3Nj2OLpN1w/MwxZWXiC5Q40hTS7xHe/fhAoiUC14ramnwWG5Ui4qdj9kfZxnBE6yyZBgalUDHF99cARYR/JNlubgHH5UTsGITL1RGkaGWVPiS+jjmoPWg9iYSCwjbFijjYliUD1UG6fx9dZQmpkG5kkYMrZUpYdo+6f3PIoIUqWkNjooQpNEVGsrFkvD87KOdVgNR69oa6yUfR7fnkqlqNAaTO22Kl8ThADl9iszLub1ZxdbsDrcPUqpdHzoQsCVIJqEAkdj/XBdkvI9YmcTA4GPevM87OKBJIZPiYRwIkGuDaxwOsAUrfIDSGMJ440kHkCqFCnliczqH8HxgX0P1Pbp3JibZ65IXaHmaMajwvkCJk8u/0VM7jourQr7FxaXs/tv5zCvndRJ9AyLYBjerDvNU/IZ7h/Ln/VxRubSQq231WDnR4Z3nkhkGMeguYRwlOiGEUtzKh51l2cg6e+/vdEGAr0ttD7mKYNcW1DnXIaybbBtnEGdvRC1Y3mRMbz/Bink1SUm4g0QjTS651rE8VLvSvrxZ8llNCFdZ4CbxeOWyIUHbEogKG3lUvAAwPpjagMMLhL28QhkNFBl/E0KfBurXhcKOjP5KlJO4YBZCP6e/cqPMmXRo0CJWo6lpMWcVVj/dAcsA3AunmC+jMWm6wZhwB53LWi2yfD7Hk5NW1AskmucS+A4GC0PXuopFBpfyCTjaBzXSjWiR92XmD3eJLqFdyetew67RquQFzCmdOcY2hJ5yZilXQS8/iy7JtURNz4LJMVnhqBvhE11YFgD2U7grDWP8vh3Zxmq8AMarhRnJeZTchRl2w2VkKI7L/+t1o+iqjHAONkKwltAF30C6lD53VlACY1Z0zdWxqAu7ktvAqgrPWzNU70YLXs7uA7FH3TPwE9FEFd3/OgP7RVwzl0Fujrfjwzq6NBVsqkZtK9iUEMSkaaxfudOxRVkJFD/GuXD8WuWiXVHmgA7TYArxZdoFroPtryzCUVjSeHIIs1Zy2EAgGd+MI7DhRlJvYmCg8TxDhgQHKzg4APxyhGPjpsaK5c/zF2yXy7hBGrw2K2cAuIVHXuXVDw/3GXbvZAhq91anff/xTA8WrZWD8y6jbJbE2A/ikFLi2uFIuo9WpufH4WD+FvPRavlGq6QeFaO4zoJvlhI8iBAnjdK+QZAh+N6gOPoBwZHGU3jWysuk20SVPNHwnGoAiMPHpA7GKIoMRT1tXp/3oNqpUqhz9Uzn9gIVILXBvUVsKgNRQyFAKj/i77do1kBCt2VCSR241MtfYmx12AOMkZi0ktV70JQ/mHcVGIHdkyRbzPpubAYxeGnbegmqN01S79z2PfqoYBsje/96ZC8nkpef5kc159Ho+VOVv0PbJvMyWMF/uZ7VrisejXk7i/bvWplud0wjs0MadSATmft6NgfN/4tlw3Hnbrn/OGwrEm3YCmE/8QoNE74HlIovO0t8u7bJadTmXTg0eLRmZTXi0TxlpVl8cXyDaJGDjpiTEmsh5JLvEzA52kKEqdARYz1REp41pPCpJRI9y3TSjU3hVf7rkkeUTKGzXS10qYrCboj5VqWU3AFcm7wSD/FofuLFaia8L2xwJpWwCHBss/vmd3qSe3mLGF5nsH0ZoZzXBrZDk703qVz3TvJrlvs23BwH77gVOoRjkqEPX35R8FxfSAilzXDrJzqNQlJTIffc4mal9L4Jge1IejJZw6XINd5TsYljsDmeBOO+e+jSgo+Pjnt4hKRYiFNZLxvv8l3gVLdKyrHcWG26/nh3WC69SiRWIcb+4b/HeQ4wwatp7u2kvjqe6raN3Bk5b5EWm/EzuuAS5tQiVaQ5EFz+8TqyAg9qiqHZd1O9pkhp2mS1F3UAF9fVN16QvnqaUarqA724NlKr49ODc0rPx9Q+qJpkU1OQNWGEqyc6q5kBLsHUs7TmIHwirHJMA0hpkEYXIm6lHcHIalDOWUI7wpDRBdxmO+p5/+cG1WjwzBRsQVViIu8lDFOJ7rgQ/VWRjxRJ0NZBPIVJtyjh9+SS3Nioe+J8kn3knts0+Sm27oBUFHkBW3yK89FwrxFyWfXFvjPgU3Dz7He2DzHgUVikus4LBA+fbm0O7hEbPQlxBRXmdZQ2frixT1KIhKHe1EcsAvWf1NlWxGrUq/Gr+UlBmIdsd+RgS3HCTVhfxW5d2i6KzSU3c0k8rcsb5bW5Dkj9guDWwZqIZXugafztDvch9BIYSWb5ZU9hK5WK+Ityz7tqyXKjLZA84h1IXVNrPYbaEd074Jy/jS9MBTwnn3agOiHoU3oehGmd5XgEANeOp+X9lLGe/tvIuoGpR3xWxs6aPtodAEeXe0Zl0qb4kbKfrgHoPj5N5mj72nBg47ycl+n+5kcTsMZk+xJe/M9HMwbq2CxdYhRbbajMocxE0goAsTka6MCurp+sNd702mLrB2eKshS7YsxTI1Ll+kgRPtvp/U5I3tUMi4upXpAfybt3MKjV5nFnS6JTdR/mZ9vvm1cNKvINDan5J9BkjF49nqF0+gnHQJDMkkS1p4ONHvpOlriYxmR0Zpdeg5ZZ4wub4+Vp0kMxtd6iIPjfiBmgxzErk3+kPIhrJ2jh+rqenUCtWqv362frNaywJdtanzByAZP/3TY5ZKgE44r89TXOtkJTESKVFQ+dICh+KwGCdqxYFjTHUbsEhf+g3Q+r2hdWQGZYSNFMoFjDbdTtxbK/CuqeLR+ga3Op0itCTG8tnXDAtGYUjQCMOSIRAMeUjhtn6xcLw6/LF3fkCNW1pugvE2zmrxJAvt6rpROizZQFyjeI90jZrxIBR9nFbEnWfpbilq4yyZSlsvkrVp0pNWBLUwKswFMJ1ZCKvL4QSDYZHYG9U6Fx+pbfLC4ngxFcVtQRwfpQ8cCD4tR9TASBtCmj4vWyLWGuJjcwbwdMs1bupb9OHM6aGJ/mizgN5ozzK8rcgBhmzh/GwzHCUuEPN7Qw0HVr1hac82iiuCGPLNVK9Eo/gzN2/8hc+hbSeQkSf8pHw+soaHBAtwP/4zobuIzO6taaUbDweW9sRAWYWUQh5KlHX4rtZ90Rfc2qCa5vWlWS4ZMSsato5k7N7C5qQ/7RzdUmq4N17Wrnecj16oW9SaLZXoCS95DbqMKBAhYSf0plB23/lzM5q5+Sq6WgDGdi14PAkH3Gqb3NRNj/hWGWMHj0lMLxDBrdHitUofHLakMosTBpgzuei+oFMDO86+BqT3gZURzBcEJ99+rWDaGXYvCynSJq1xbGaVAozv65fZrhwhURW1WEQMw5Etxk5JGMyGNfRoI1BZIkumzuKUdZZeoJH6t2eZiArhgXCViNNbiev6H8hilCmk5MYz+Y6RWy+rcHZ2UX74rq+uVrnDLpO0DkFyN0cYvEWa1t0CIuwWeG8xW5sYlsEh82UaSVLhINNxrg6lMJyX3Ctv2kSnvgBq9sN4FuTanyTynnNsRVkP0+4aYf42CDrfcnfU6DRFv+qedyeA68MmfeC0KRGsdCSI4EFsI7ir9S803DAncX9cTyVD+Rega3mup8YAXSjHpiMIs8BldeMOarB1WhOLntXOEvCacRlIOqUSueVy2/0rhV4rjYpaum1dyo8ql+hX3lr6Do7oKFUjpTt8X5CpIN7s9JOItQXkd7wfhqbnxEAexgT6joNOFkYYOG8ln1zRga857qJwoRqW3ccjUN/oBCqUVCM0YUYPEWoZG7DwTRpZf7QsOvojdTOLSlo7PJLBbqTFwC9MIoh5i6cuWiF1JlTQnrmRwMgDkDBW84O2jB6H+Tb4UA9smgZcw9UQnlB1ZdJPm2l2v/TFBTge8O/NfoasMEUJbqmIo3tcV7N64y/5BSiXZnfxbYiDieUxK6EKQKaG+JW4w3YaVQSDUOKwAAA=="/>
+          <path d="M20 29H166" stroke="#082e46" stroke-width="1" opacity=".85"/>
+          <text x="20" y="23" fill="#082e46" font-size="13.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0.3" text-anchor="start">No. 02</text>
+          <text x="166" y="23" fill="#082e46" font-size="13.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="1.2" text-anchor="end">SC</text>
+          <text x="93" y="57" fill="#082e46" font-size="23" font-weight="700" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="-0.9" text-anchor="middle">Veylqorix</text>
+          <text x="93" y="73" fill="#082e46" font-size="9.75" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0.9" text-anchor="middle">RELEASE CHECKS</text>
+          <rect width="180" height="240" fill="url(#spine)"/>
+        </g>
+        <rect x=".5" y=".5" width="179" height="239" rx="4" fill="none" stroke="#0e2048" opacity=".24"/>
+        <path d="M2 12V4Q2 1 6 1H175" fill="none" stroke="#fff" opacity=".48"/>
       </g>
-      <text x="81" y="198" fill="#96c7f1" font-size="16" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="middle">Gate passed</text>
-      <path d="M156 65V198M177 104.5H397M177 147.5H397" stroke="#253546"/>
-          <circle cx="187" cy="82" r="9" fill="#86ddc2" fill-opacity=".17"/>
-          <path transform="translate(178 73)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="207" y="87" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Source code</text>
-          <text x="394" y="87" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
-          <circle cx="187" cy="125" r="9" fill="#86ddc2" fill-opacity=".17"/>
-          <path transform="translate(178 116)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="207" y="130" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Dependencies</text>
-          <text x="394" y="130" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
-          <circle cx="187" cy="168" r="9" fill="#86ddc2" fill-opacity=".17"/>
-          <path transform="translate(178 159)" d="M3.5 9 7 12.5 14.5 5" fill="none" stroke="#86ddc2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="207" y="173" fill="#f3f6fa" font-size="15.5" font-weight="530" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Secrets</text>
-          <text x="394" y="173" fill="#86ddc2" font-size="14" font-weight="500" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="end">Pass</text>
-  </g>
-</g>
-</svg>
+      <text x="188" y="79" fill="#101b34" font-size="36" font-weight="700" font-family="Georgia, 'Times New Roman', serif" letter-spacing="-1.5" text-anchor="start">Veylqorix</text>
+<text x="189" y="37" fill="#075e73" font-size="11.5" font-weight="630" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.15" text-anchor="start">RELEASE CHECKS</text>
+<text x="189" y="109" fill="#475a77" font-size="17" font-weight="470" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Spot skipped checks before</text>
+<text x="189" y="131" fill="#475a77" font-size="17" font-weight="470" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">you ship. A Rust engine</text>
+<text x="189" y="153" fill="#475a77" font-size="17" font-weight="470" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">applies one security policy</text>
+<text x="189" y="175" fill="#475a77" font-size="17" font-weight="470" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">across all scanners.</text>
+<text x="189" y="206" fill="#075e73" font-size="13.5" font-weight="600" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="0" text-anchor="start">TypeScript · Rust</text>
+      <g transform="translate(25 240) scale(1)" aria-hidden="true">
+        <rect y="3" width="420" height="74" rx="10" fill="#122a50" opacity=".035"/>
+        <rect width="420" height="74" rx="10" fill="#fff" stroke="#cad8eb"/>
+        <g clip-path="url(#interface)">
+        <rect x="17" y="10" width="15" height="15" rx="4" fill="#d1f2e8"/>
+        <path transform="translate(24.5 17.5)" d="M-4 0-1 3 4-3" fill="none" stroke="#087360" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="40" y="22" fill="#101b34" font-size="14.5" font-weight="550" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Code</text>
+        <rect x="104" y="10" width="15" height="15" rx="4" fill="#d1f2e8"/>
+        <path transform="translate(111.5 17.5)" d="M-4 0-1 3 4-3" fill="none" stroke="#087360" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="127" y="22" fill="#101b34" font-size="14.5" font-weight="550" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Dependencies</text>
+        <rect x="250" y="10" width="15" height="15" rx="4" fill="#d1f2e8"/>
+        <path transform="translate(257.5 17.5)" d="M-4 0-1 3 4-3" fill="none" stroke="#087360" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="273" y="22" fill="#101b34" font-size="14.5" font-weight="550" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Secrets</text>
+      <path d="M0 35.5H420" stroke="#cad8eb"/>
+      <path transform="translate(25 55)" d="M0-9 8-6V-1Q8 5 0 9Q-8 5-8-1V-6ZM-3-1 0 2 4-3" fill="none" stroke="#087360" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="60" fill="#101b34" font-size="15.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Release gate</text>
+      <g class="notice">
+        <rect x="334" y="42" width="72" height="25" rx="12" fill="#ddf6ec" stroke="#98d6c3"/>
+        <path transform="translate(350 54)" d="M-5 0-1 4 6-5" fill="none" stroke="#087360" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="364" y="59" fill="#087360" font-size="14.5" font-weight="650" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" letter-spacing="0" text-anchor="start">Pass</text>
+      </g>
+    </g>
+      </g>
+    </svg>

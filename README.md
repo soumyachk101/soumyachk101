@@ -1,10 +1,10 @@
 <!-- [INPUT]: The hourly workflow supplies local cards and linked section tabs. Seven links open the live cards.
-     [OUTPUT]: GitHub profile with separate card paragraphs, mobile project views and reduced-motion variants.
+     [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Mobile and still sources share the same data.
      [POS]: scripts/fetch_languages.py reads project repository links. It skips demos and pull requests.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer in Kolkata. I build desktop apps and developer tools and contribute to open source." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer from Bishnupur, based in Kolkata. My studio overlooks Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
 <p>
   <a href="#whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
   <a href="#projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
@@ -15,9 +15,9 @@
   <a href="#contact"><img src="./badges/nav-contact.svg" alt="Contact" /></a>
 </p>
 <div><a id="whoami"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="B.Tech CSE in Kolkata, India. I work on coding agent runtimes, Git worktree isolation and CRDT sync across desktop clients. My languages include Rust, Swift, TypeScript, Python, Go, C++ and SQL." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./info-card.svg#still"><img src="./info-card.svg" width="860" alt="The terracotta arches of the Rasmancha in my hometown, Bishnupur. B.Tech CSE in Kolkata, India. I work on coding agent runtimes, Git worktree isolation and CRDT sync across desktop clients. My languages include Rust, Swift, TypeScript, Python, Go, C++ and SQL." /></picture></p>
 <div><a id="projects"></a></div>
-<h3 align="left">Selected projects</h3>
+<h3 align="left">Selected Projects</h3>
 <p><a href="https://github.com/soumyachk101/Ensembyte"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-ensembyte.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-ensembyte.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-ensembyte.svg#still"><img src="./assets/card-ensembyte.svg" width="860" alt="soumyachk101/Ensembyte: multi-agent coding client, Swift Hydra and GPUI CRDT" /></picture></a></p>
 <p><a href="https://github.com/soumyachk101/Veylqorix"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-veylqorix.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-veylqorix.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-veylqorix.svg#still"><img src="./assets/card-veylqorix.svg" width="860" alt="soumyachk101/Veylqorix: code security and quality gate platform with Rust engine" /></picture></a></p>
 <p><a href="https://github.com/soumyachk101/VERCODE"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./assets/mobile-vercode.svg#still"><source media="(max-width: 600px)" srcset="./assets/mobile-vercode.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-vercode.svg#still"><img src="./assets/card-vercode.svg" width="860" alt="soumyachk101/VERCODE: deterministic AI PR review combining static analysis and routed LLMs" /></picture></a></p>
@@ -30,10 +30,10 @@
   <a href="https://drishti-net.vercel.app/"><img src="./badges/drishti.svg" alt="DrishtiNet live demo" /></a>
 </p>
 <div><a id="open-source"></a></div>
-<h3 align="left">Open source contributions</h3>
+<h3 align="left">Open Source</h3>
 <p><a href="https://github.com/pingdotgg/t3code/pull/59932"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-note-alt-text.svg#still"><img src="./assets/card-t3code-word-note-alt-text.svg" width="860" alt="T3 Code: merged PR #59932 keeps picture descriptions in Word footnotes and endnotes" /></picture></a></p>
 <details>
-  <summary><strong>71 merged PRs</strong> across 5 projects</summary>
+  <summary><strong>71 merged pull requests</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -125,7 +125,7 @@
 <div><a id="hackathons"></a></div>
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hackathons-card.svg#still"><img src="./hackathons-card.svg" width="860" alt="Hackathon honors including FusioniX '26 Joint Winner, Google DeepMind x Cloud Buildathon '26 Regional Finalist, Innofusion 3.0, ISRO BAH '26, AKI HACKS x Hacktoberfest '26 and SWOC Season 7" /></picture></p>
 <details>
-  <summary><strong>Certificates</strong> · 17 hackathons by 2026</summary>
+  <summary><strong>Certificates and badges</strong> · 17 hackathons by 2026</summary>
   <p>
     <a href="https://github.com/soumyachk101/Credow"><img src="./badges/fusionix.svg" alt="FusioniX winner repo" /></a>
     <a href="./Google_DeepMind_Buildathon_Badge.jpg"><img src="./badges/deepmind-buildathon.svg" alt="Google DeepMind x Cloud Startup Buildathon India 2026 Regional Finalist" /></a>
@@ -141,17 +141,17 @@
   <p><a href="./SWOC_Season_7_Badge_Card.png"><img src="./SWOC_Season_7_Badge_Card.png" width="860" alt="Social Winter of Code Season 7 Contributor Badge Pass: Soumya Chakraborty (@soumyachk101)" /></a></p>
 </details>
 <div><a id="metrics"></a><a id="leetcode"></a></div>
-<h3 align="left">Activity</h3>
+<h3 align="left">Coding Activity</h3>
 <p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-card.svg#still"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></picture></a></p>
 <p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-badges.svg#still"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a></p>
-<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode cadence: active days, max streak and problems solved" /></picture></a></p>
+<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode activity, longest streak and problems solved" /></picture></a></p>
 <div><a id="contributions"></a></div>
-<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./streak-card.svg#still"><img src="./streak-card.svg" width="860" alt="GitHub shipping velocity: total contributions, current streak and longest streak" /></picture></a></p>
+<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./streak-card.svg#still"><img src="./streak-card.svg" width="860" alt="GitHub activity, contribution totals and streaks" /></picture></a></p>
 <p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contributions by day and weekly totals over the last 12 months" /></picture></a></p>
 <div><a id="highlights"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./highlights-card.svg#still"><img src="./highlights-card.svg" width="860" alt="Developer tools include Ensembyte, Orbit, SwarmAI and VERCODE. Credow won jointly at FusioniX ’26. DrishtiNet reached the regional final of the Google DeepMind × Google Cloud Startup Buildathon ’26." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./highlights-card.svg#still"><img src="./highlights-card.svg" width="860" alt="A Kolkata tram accompanies my developer tools, including Ensembyte, Orbit, SwarmAI and VERCODE. Credow won jointly at FusioniX ’26. DrishtiNet reached the regional final of the Google DeepMind × Google Cloud Startup Buildathon ’26." /></picture></p>
 <details>
-  <summary><strong>Open live cards</strong> · Profile updates hourly</summary>
+  <summary><strong>View live stats</strong> · Profile cards refresh hourly</summary>
   <p>
     <strong>GitHub</strong> &nbsp;
     <a href="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101">Profile</a> ·
@@ -166,7 +166,7 @@
   </p>
 </details>
 <div><a id="languages"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="GitHub Linguist byte shares across selected public repositories" /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="Language usage across selected public repositories, measured by GitHub Linguist" /></picture></p>
 <div><a id="contact"></a></div>
 <p>
   <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>
@@ -174,5 +174,5 @@
   <a href="https://leetcode.com/u/soumya-chk101/"><img src="./badges/leetcode.svg" alt="LeetCode profile" /></a>
   <a href="mailto:soumya.chk101@gmail.com"><img src="./badges/email.svg" alt="Email Soumya" /></a>
 </p>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./footer-card.svg#still"><img src="./footer-card.svg" width="860" alt="Howrah Bridge by moonlight in Kolkata, India. Soumya Chakraborty is open to systems and developer tools collaborations." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./footer-card.svg#still"><img src="./footer-card.svg" width="860" alt="A ferry on the Hooghly beneath Howrah Bridge in Kolkata. Soumya Chakraborty is open to systems and developer tools collaborations." /></picture></p>
 </div>
