@@ -1,7 +1,7 @@
 """Render a calendar of blue daily cells above a week-aligned GitHub activity trace.
 
-[INPUT]: data/contributions.json supplies the dated contribution series and summaries.
-[OUTPUT]: build_svg returns SVG text. main writes contrib-heatmap.svg.
+[INPUT]: GitHub records supply dated counts and summaries. main loads them from data/contributions.json.
+[OUTPUT]: build_svg returns SVG text with an optional static variant. main writes contrib-heatmap.svg.
 [POS]: The calendar and graph share the portfolio chart palette and Fraunces figures.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -184,8 +184,7 @@ def _calendar(weeks, first, last, grid_start, best_date, peak) -> str:
     return "\n".join(parts)
 
 
-def build_svg(data: dict) -> str:
-    static = os.environ.get("STATIC") == "1"
+def build_svg(data: dict, static: bool = False) -> str:
     days = sorted(data.get("days") or [], key=lambda day: day["date"])
     observed = [day for day in days if day.get("count") is not None]
     recorded_total = sum(int(day["count"]) for day in observed)
@@ -305,7 +304,8 @@ def build_svg(data: dict) -> str:
 
 def main() -> None:
     data = load_data()
-    OUT_PATH.write_text(build_svg(data), encoding="utf-8")
+    static = os.environ.get("STATIC") == "1"
+    OUT_PATH.write_text(build_svg(data, static=static), encoding="utf-8")
     print(f"Wrote {OUT_PATH}")
 
 

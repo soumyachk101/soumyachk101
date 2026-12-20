@@ -1,10 +1,10 @@
-<!-- [INPUT]: The hourly workflow supplies local cards and linked section tabs. Seven links open the live cards.
+<!-- [INPUT]: Vercel serves seven live portfolio cards. The repository holds the illustrations, navigation tabs and offline SVG copies.
      [OUTPUT]: Bishnupur and Kolkata illustrations frame the engineering portfolio. Mobile and still sources share the same data.
      [POS]: scripts/fetch_languages.py reads project repositories. scripts/update_pr_summary.py counts the featured and archived PR links.
      [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 
 <div align="center">
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./hero-sc.svg#still"><img src="./hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. My GitHub cat in a postage stamp beside a view of Howrah Bridge. I build desktop apps and open-source coding tools." /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/hero-sc.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/hero-sc.svg" width="860" alt="Soumya Chakraborty, systems and AI engineer. I build desktop apps and open-source coding tools. My GitHub cat wears sunglasses and headphones on a stamp beside a view of Howrah Bridge." /></picture></p>
 <p>
   <a href="#whoami"><img src="./badges/nav-about.svg" alt="About" /></a>
   <a href="#projects"><img src="./badges/nav-work.svg" alt="Work · Selected projects" /></a>
@@ -142,16 +142,16 @@
 </details>
 <div><a id="metrics"></a><a id="leetcode"></a></div>
 <h3 align="left">Coding Activity</h3>
-<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-card.svg#still"><img src="./leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></picture></a></p>
-<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-badges.svg#still"><img src="./leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a></p>
-<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./leetcode-streak.svg#still"><img src="./leetcode-streak.svg" width="860" alt="LeetCode activity, longest streak and problems solved" /></picture></a></p>
+<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/leetcode-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/leetcode-card.svg" width="860" alt="LeetCode: solved count, difficulty split, ranking and max streak" /></picture></a></p>
+<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/leetcode-badges.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/leetcode-badges.svg" width="860" alt="Earned LeetCode badges and activity milestones" /></picture></a></p>
+<p><a href="https://leetcode.com/u/soumya-chk101/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/leetcode-streak.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/leetcode-streak.svg" width="860" alt="LeetCode activity, longest streak and problems solved" /></picture></a></p>
 <div><a id="contributions"></a></div>
-<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./streak-card.svg#still"><img src="./streak-card.svg" width="860" alt="GitHub activity, contribution totals and streaks" /></picture></a></p>
-<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><img src="./contrib-heatmap.svg" width="860" alt="GitHub contributions by day and weekly totals over the last 12 months" /></picture></a></p>
+<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/streak-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/streak-card.svg" width="860" alt="GitHub activity, contribution totals and streaks" /></picture></a></p>
+<p><a href="https://github.com/soumyachk101"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/contrib-heatmap.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/contrib-heatmap.svg" width="860" alt="GitHub contributions by day and weekly totals over the last 12 months" /></picture></a></p>
 <div><a id="highlights"></a></div>
 <p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./highlights-card.svg#still"><img src="./highlights-card.svg" width="860" alt="A Kolkata tram accompanies my developer tools, including Ensembyte, Orbit, SwarmAI and VERCODE. Credow won jointly at FusioniX ’26. DrishtiNet reached the regional final of the Google DeepMind × Google Cloud Startup Buildathon ’26." /></picture></p>
 <details>
-  <summary><strong>View live stats</strong> · Profile cards refresh hourly</summary>
+  <summary><strong>Open the classic GitHub and LeetCode cards</strong></summary>
   <p>
     <strong>GitHub</strong> &nbsp;
     <a href="https://soumya-leetcode.vercel.app/info-card.svg?gh_user=soumyachk101">Profile</a> ·
@@ -166,7 +166,7 @@
   </p>
 </details>
 <div><a id="languages"></a></div>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="./languages-card.svg#still"><img src="./languages-card.svg" width="860" alt="Language usage across selected public repositories, measured by GitHub Linguist" /></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg?static=1"><img src="https://soumya-leetcode.vercel.app/portfolio/languages-card.svg" width="860" alt="Language usage across selected public repositories, measured by GitHub Linguist" /></picture></p>
 <div><a id="contact"></a></div>
 <p>
   <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>

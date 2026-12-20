@@ -1,7 +1,7 @@
 """Check the artwork before the hourly job commits a refresh.
 
 [INPUT]: README.md, standalone SVGs and the set of public card URLs.
-[OUTPUT]: Offline checks for ordered mobile and still sources, live links, embedded PNG, JPEG and WebP artwork and SVG references.
+[OUTPUT]: Offline checks for hosted pictures, local fallback SVGs, mobile and still sources, classic links and embedded artwork.
 [POS]: The profile workflow runs this suite after generation. The tests never request live data.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = "soumya-leetcode.vercel.app"
 LC = {"user": ["soumya-chk101"]}
 GH = {"gh_user": ["soumyachk101"]}
-LIVE = {
+CLASSIC = {
     "/card.svg": LC,
     "/badges.svg": LC,
     "/streak.svg": LC,
@@ -33,9 +33,9 @@ PROJECTS = {
     f"assets/card-{slug}.svg": f"./assets/mobile-{slug}.svg"
     for slug in ("ensembyte", "veylqorix", "vercode", "credow", "drishtinet")
 }
-PANELS = {
-    "hero-sc.svg", "info-card.svg", "hackathons-card.svg", "highlights-card.svg",
-    "languages-card.svg", "footer-card.svg", "contrib-heatmap.svg", "streak-card.svg",
+PANELS = {"info-card.svg", "hackathons-card.svg", "highlights-card.svg", "footer-card.svg"}
+HOSTED = {
+    "hero-sc.svg", "languages-card.svg", "contrib-heatmap.svg", "streak-card.svg",
     "leetcode-card.svg", "leetcode-badges.svg", "leetcode-streak.svg",
 }
 SVG = "{http://www.w3.org/2000/svg}"
@@ -72,7 +72,7 @@ class ProfileSVGWiringTests(unittest.TestCase):
         self.readme = ReadmeImages()
         self.readme.feed((ROOT / "README.md").read_text(encoding="utf-8"))
 
-    def test_live_routes_open_separately_for_the_expected_accounts(self):
+    def test_classic_routes_open_separately_for_the_expected_accounts(self):
         saw = {}
         for url, collapsed in self.readme.links:
             if url.netloc:
@@ -80,7 +80,7 @@ class ProfileSVGWiringTests(unittest.TestCase):
                 self.assertEqual((url.scheme, url.netloc), ("https", HOST))
                 self.assertNotIn(url.path, saw)
                 saw[url.path] = parse_qs(url.query)
-        self.assertEqual(saw, LIVE)
+        self.assertEqual(saw, CLASSIC)
 
     def local_svg(self, src):
         url = urlsplit(src)
@@ -91,12 +91,36 @@ class ProfileSVGWiringTests(unittest.TestCase):
         self.assertEqual(root.tag, SVG + "svg")
         return path.relative_to(ROOT).as_posix(), root
 
-    def test_default_artwork_is_local_in_both_motion_modes(self):
+    def test_hosted_pictures_and_local_fallbacks(self):
+        seen = set()
+        for img, sources, collapsed in self.readme.svg:
+            src = img["src"]
+            if not urlsplit(src).netloc:
+                continue
+            with self.subTest(src=src):
+                filename = urlsplit(src).path.rsplit("/", 1)[-1]
+                self.assertIn(filename, HOSTED)
+                self.assertNotIn(filename, seen)
+                self.assertFalse(collapsed)
+                self.assertEqual(src, f"https://{HOST}/portfolio/{filename}")
+                self.assertEqual(sources, [(REDUCED, src + "?static=1")])
+                self.assertTrue(img["alt"].strip())
+                self.assertEqual(img["width"], "860")
+                _, fallback = self.local_svg(filename)
+                self.assertEqual(fallback.get("width"), "860")
+                self.assertEqual(fallback.get("id"), "still")
+                seen.add(filename)
+        self.assertEqual(seen, HOSTED)
+
+    def test_local_artwork_in_both_motion_modes(self):
         visible = set()
         for img, sources, collapsed in self.readme.svg:
+            if urlsplit(img["src"]).netloc:
+                continue
             with self.subTest(src=img["src"]):
                 self.assertTrue(img["alt"].strip())
                 filename, root = self.local_svg(img["src"])
+                self.assertNotIn(filename, HOSTED)
                 if not collapsed:
                     visible.add(filename)
                 expected = []
