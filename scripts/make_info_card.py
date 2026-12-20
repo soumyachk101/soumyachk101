@@ -7,7 +7,7 @@
 """
 import os
 
-from bengal_print import BLUE, INK, MUTED, RULE, SERIF
+from bengal_print import BLUE, INK, MUTED, RULE
 from kolkata import backdrop, field, rule, title
 from profile_plate import plate, text, write
 from rasmancha import blocks, landscape
@@ -37,12 +37,10 @@ PHOTO = """
 
 def photograph():
     return f"""
-      <g transform="translate(38 46) rotate(-4 120 80)" aria-hidden="true">
-        <rect x="-10" y="-10" width="260" height="210" rx="2" fill="#fffdf8" filter="url(#lift)"/>
+      <g transform="translate(38 56) rotate(-4 120 80)" aria-hidden="true">
+        <rect x="-10" y="-10" width="260" height="180" rx="2" fill="#fffdf8" filter="url(#lift)"/>
         <g clip-path="url(#view)">{landscape()}</g>
         <rect width="240" height="160" rx="2" fill="none" stroke="#172047" stroke-opacity=".1"/>
-        <text x="120" y="186" text-anchor="middle" font-family="{SERIF}" font-size="17"
-              font-style="italic" fill="#2c477b">Rasmancha, Bishnupur</text>
         <path transform="rotate(8 120 0)" d="M79-23H166l-1 4 1 4-2 4 2 5-2 5 2 4H79l2-4-2-6 2-5-2-4 2-3Z"
               fill="url(#tape)" fill-opacity=".75"/>
       </g>
@@ -71,7 +69,7 @@ def build_svg(static=False):
         body += text(418,y,detail,16,INK,weight=500)
     return plate(
         HEIGHT, "About Soumya Chakraborty · B.Tech CSE",
-        "An illustration of the Rasmancha accompanies my profile. " + " ".join(notes) + " "
+        "Illustration of the Rasmancha in Bishnupur. " + " ".join(notes) + " "
         + ". ".join(value for _, value in STACK) + ".",
         body, defs=field()+PHOTO+blocks(), motion=MOTION, static=static,
     )

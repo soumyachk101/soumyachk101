@@ -12,9 +12,9 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `make_contribution_cards.py` draws the merged PRs listed in MERGES. Standalone SVGs in assets/ cover the remaining PRs.
 - `make_footer_card.py` draws the portfolio paper plane over the daylight Howrah Bridge panorama.
 - `make_hackathons_card.py` pairs the original Buildathon and SWOC thumbnails with two distinctions and four further events.
-- `make_hero.py` sets the Bishnupur and Kolkata route, signature and avatar over the portfolio studio postcard. The four figures come from GitHub and LeetCode snapshots.
+- `make_hero.py` sets the signature and avatar below the portfolio studio panorama. The four figures come from GitHub and LeetCode snapshots.
 - `make_highlights_card.py` uses the portfolio tram route to connect four tools above two awards.
-- `make_info_card.py` pairs the Ensembyte worktree and sync description with a Rasmancha postcard.
+- `make_info_card.py` pairs the Ensembyte worktree and sync description with an uncaptioned Rasmancha illustration.
 - `make_languages_card.py` uses public Linguist shares for a single segmented bar and five matching percentages.
 - `make_project_cards.py` composes five book covers with summaries and workflow examples. Each project has a desktop and mobile edition.
 - `make_swoc_showcase.py` frames the contributor badge in the SWOC showcase PNG.

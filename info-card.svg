@@ -66,13 +66,13 @@
         <path d="M5-2Q41-21 67-1Q43-18 5-2Z" fill="#d4ee78"/>
       </g>
     </defs>
-<desc>An illustration of the Rasmancha accompanies my profile. I study computer science and build developer tools. In Ensembyte, each coding agent gets its own Git worktree. I use CRDTs to keep desktop clients in sync. Rust, Swift, TypeScript, Python, Go, C++ and SQL. GPUI, Tauri v2, Loro CRDT and SQLite. macOS, Linux and Windows.</desc>
+<desc>Illustration of the Rasmancha in Bishnupur. I study computer science and build developer tools. In Ensembyte, each coding agent gets its own Git worktree. I use CRDTs to keep desktop clients in sync. Rust, Swift, TypeScript, Python, Go, C++ and SQL. GPUI, Tauri v2, Loro CRDT and SQLite. macOS, Linux and Windows.</desc>
 <rect width="860" height="272" rx="16" fill="#ffffff"/>
 <g clip-path="url(#page)">
       <rect width="860" height="272" fill="url(#wash)"/>
       <rect width="860" height="272" fill="url(#points)" opacity=".25"/>
-      <g transform="translate(38 46) rotate(-4 120 80)" aria-hidden="true">
-        <rect x="-10" y="-10" width="260" height="210" rx="2" fill="#fffdf8" filter="url(#lift)"/>
+      <g transform="translate(38 56) rotate(-4 120 80)" aria-hidden="true">
+        <rect x="-10" y="-10" width="260" height="180" rx="2" fill="#fffdf8" filter="url(#lift)"/>
         <g clip-path="url(#view)">
       <defs>
         <linearGradient id="sky" x2="0" y2="1">
@@ -164,8 +164,6 @@
       </g>
     </g>
         <rect width="240" height="160" rx="2" fill="none" stroke="#172047" stroke-opacity=".1"/>
-        <text x="120" y="186" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17"
-              font-style="italic" fill="#2c477b">Rasmancha, Bishnupur</text>
         <path transform="rotate(8 120 0)" d="M79-23H166l-1 4 1 4-2 4 2 5-2 5 2 4H79l2-4-2-6 2-5-2-4 2-3Z"
               fill="url(#tape)" fill-opacity=".75"/>
       </g>

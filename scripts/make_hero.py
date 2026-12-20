@@ -1,4 +1,4 @@
-"""Compose the portfolio's Kolkata studio and the Bishnupur route as a postcard.
+"""Compose the portfolio studio and signature as a postcard.
 
 [INPUT]: portfolio_art embeds the studio and portrait WebPs and supplies the outlined name.
 [OUTPUT]: hero-sc.svg combines the studio panorama, postage stamp and four activity figures.
@@ -12,8 +12,7 @@ from profile_plate import ROOT, count, metric, snapshot, text, write
 from theme import SANS, close_svg, open_svg
 
 INK, MUTED, BLUE = "#10192c", "#465469", "#164ebe"
-BENGALI = "'Kohinoor Bangla', 'Noto Serif Bengali', 'Bangla MN', 'Nirmala UI', sans-serif"
-HEIGHT = 646
+HEIGHT = 607
 
 MOTION = """
   @media (prefers-reduced-motion:no-preference) {
@@ -30,9 +29,9 @@ def perforations():
     """Cut a semicircle from each ten-pixel interval around the stamp."""
     sides = (
         "h2.5a2.5 2.5 0 0 0 5 0h2.5" * 13,
-        "v2.5a2.5 2.5 0 0 0 0 5v2.5" * 15,
+        "v2.5a2.5 2.5 0 0 0 0 5v2.5" * 13,
         "h-2.5a2.5 2.5 0 0 0-5 0h-2.5" * 13,
-        "v-2.5a2.5 2.5 0 0 0 0-5v-2.5" * 15,
+        "v-2.5a2.5 2.5 0 0 0 0-5v-2.5" * 13,
     )
     return "M0 0" + "".join(sides) + "Z"
 
@@ -69,11 +68,9 @@ def portrait():
     return f"""
       <g aria-hidden="true">
         <g stroke="#376baf" fill="none">{rings}</g>
-        <g transform="translate(690 372) rotate(8 65 75)">
+        <g transform="translate(690 358) rotate(8 65 65)">
           <use href="#stamp" fill="#fdf9ed" filter="url(#lift)"/>
           {image("studio-avatar.webp",10,10,110,110)}
-          <path d="M11 133H30M100 133H119" stroke="#17336d" stroke-width="1.4"/>
-          {text(65,137,"KOLKATA",11.5,"#17336d",mono=True,weight=700,spacing=1.1,anchor="middle")}
         </g>
       </g>
     """
@@ -81,7 +78,7 @@ def portrait():
 
 def paper_plane():
     return """
-      <g transform="translate(591 504)" aria-hidden="true">
+      <g transform="translate(591 470)" aria-hidden="true">
         <path d="M-35 10C-22 12-2-11-18-15C-31-19-32 11 4 3" fill="none"
           stroke="#3874e9" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="2.5 5.5"/>
         <g class="plane">
@@ -94,21 +91,6 @@ def paper_plane():
           <path d="M34 2L70-25 46 5Z" fill="#8dc5ff" opacity=".65"/>
         </g>
       </g>
-    """
-
-
-def route():
-    return f"""
-      <g transform="translate(32 369)" fill="none" stroke="{BLUE}" stroke-width="1.7">
-        <path d="M8.5 19S1 12.5 1 7.5a7.5 7.5 0 1 1 15 0C16 12.5 8.5 19 8.5 19Z"/>
-        <circle cx="8.5" cy="7.5" r="2.5"/>
-      </g>
-      {text(58,384,"Bishnupur",17,INK,weight=600)}
-      <text x="166" y="384" font-family="{BENGALI}" font-size="17" fill="{MUTED}">বিষ্ণুপুর</text>
-      <path d="M242 378H285m-6-5 6 5-6 5" fill="none" stroke="#4973b8" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round"/>
-      {text(301,384,"Kolkata",17,INK,weight=600)}
-      <text x="388" y="384" font-family="{BENGALI}" font-size="17" fill="{MUTED}">কলকাতা</text>
     """
 
 
@@ -136,25 +118,24 @@ def build_svg(github, leetcode, static=False):
         My illustrated studio overlooks Howrah Bridge. {summary}.</desc>
       <g clip-path="url(#postcard)">
         <rect width="860" height="{HEIGHT}" fill="url(#paper)"/>
-        <rect y="344" width="860" height="302" fill="url(#wash)"/>
+        <rect y="344" width="860" height="263" fill="url(#wash)"/>
         {portrait()}
         {image("studio-day.webp",0,0,860,344)}
-        {route()}
-        <path transform="translate(29 391)" d="{NAME}" fill="{INK}"><title>Soumya Chakraborty</title></path>
-        <path class="pen" d="M33 489Q119 469 236 475Q159 476 99 489" fill="none" stroke="#2574ee"
+        <path transform="translate(29 357)" d="{NAME}" fill="{INK}"><title>Soumya Chakraborty</title></path>
+        <path class="pen" d="M33 455Q119 435 236 441Q159 442 99 455" fill="none" stroke="#2574ee"
            stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-        <text x="32" y="521" font-family="{SANS}" font-size="19" font-weight="450" fill="{MUTED}">I build desktop apps and <tspan fill="{BLUE}" font-weight="550">open-source coding tools.</tspan></text>
+        <text x="32" y="487" font-family="{SANS}" font-size="19" font-weight="450" fill="{MUTED}">I build desktop apps and <tspan fill="{BLUE}" font-weight="550">open-source coding tools.</tspan></text>
         {paper_plane()}
-        <path d="M32 544.5H828" stroke="#c8d7ef"/>
+        <path d="M32 509.5H828" stroke="#c8d7ef"/>
     """
     for i, (caption, value) in enumerate(figures):
         x = (34, 257, 453, 658)[i]
         if i:
-            body += f'<path d="M{x-25} 561v52" stroke="#d4deed"/>'
-        body += text(x,588,value,32,INK,weight=650,spacing="-1.15")
-        body += text(x+1,610,caption,15,MUTED,weight=500)
+            body += f'<path d="M{x-25} 524v52" stroke="#d4deed"/>'
+        body += text(x,550,value,32,INK,weight=650,spacing="-1.15")
+        body += text(x+1,573,caption,15,MUTED,weight=500)
     body += f"""
-        <rect x="28" y="632" width="804" height="4" rx="2" fill="url(#airmail)" opacity=".62"/>
+        <rect x="28" y="593" width="804" height="4" rx="2" fill="url(#airmail)" opacity=".62"/>
       </g>
       <rect x=".5" y=".5" width="859" height="{HEIGHT-1}" rx="22.5" fill="none" stroke="#1c4b92" stroke-opacity=".2"/>
     """
