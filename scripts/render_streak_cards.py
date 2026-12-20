@@ -1,8 +1,8 @@
 """Draw the LeetCode streak on a calendar and GitHub activity in daily blue bars.
 
-[INPUT]: bengal_print sets the chart palette and Fraunces figures. Two local snapshots supply streaks, solve totals and recent dated contributions.
-[OUTPUT]: render_card writes one 860px SVG. STATIC=1 omits the single chart accent.
-[POS]: The profile workflow runs both renders after refreshing the snapshots.
+[INPUT]: GitHub and LeetCode records supply activity. bengal_print sets the palette and Fraunces figures.
+[OUTPUT]: build_github_svg and build_leetcode_svg return SVG strings. The static argument omits the accent.
+[POS]: The live service passes data directly. Only main reads local snapshots and writes cards.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 
@@ -106,8 +106,7 @@ def _chart(days: list[dict], annual_peak: str) -> str:
 </g>"""
 
 
-def render_card(
-    out_path: Path,
+def _render_card(
     hdr_left: str,
     hdr_right: str,
     left: tuple,
@@ -115,7 +114,7 @@ def render_card(
     right: tuple,
     static: bool,
     days: list[dict] | None = None,
-) -> None:
+) -> str:
     calendar = hdr_left.upper().startswith("LEETCODE")
     title = f"{hdr_left}: {center[1]}, {center[0]}"
     summary = ". ".join(f"{label}: {value}, {note}" if note else f"{label}: {value}" for value, label, note in (left, center, right))
@@ -147,8 +146,7 @@ def render_card(
   <path class="reflect" d="M{start-54} {y}h45" stroke="{GOLD}" stroke-width="2"/>
 </g>""")
     parts.extend(["</g>", close_svg()])
-    Path(out_path).write_text("\n".join(parts), encoding="utf-8")
-    print(f"wrote {Path(out_path).name} ({W}x{H})")
+    return "\n".join(parts)
 
 
 def _count(data: dict, key: str, *, grouped: bool = False) -> str:
@@ -158,36 +156,44 @@ def _count(data: dict, key: str, *, grouped: bool = False) -> str:
     return f"{value:,}" if grouped else str(value)
 
 
-def main() -> None:
-    static = os.environ.get("STATIC") == "1"
-    contrib_path = ROOT / "data" / "contributions.json"
-    if contrib_path.exists():
-        gh = json.loads(contrib_path.read_text(encoding="utf-8"))
-        best_count = _count(gh.get("best_day") or {}, "count", grouped=True)
-        longest = _count(gh, "longest_streak")
-        render_card(
-            ROOT / "streak-card.svg",
-            "GitHub activity",
-            f"@{gh.get('username', 'soumyachk101')}",
-            (_count(gh, "total", grouped=True), "Contributions", "Last 12 months"),
-            (_count(gh, "current_streak"), "Current streak in days", f"Best streak · {longest} days"),
-            (best_count, "Best day", "Last 12 months"),
-            static,
-            days=gh.get("days"),
-        )
+def build_github_svg(data: dict, static: bool = False) -> str:
+    best_count = _count(data.get("best_day") or {}, "count", grouped=True)
+    longest = _count(data, "longest_streak")
+    return _render_card(
+        "GitHub activity",
+        f"@{data.get('username', 'soumyachk101')}",
+        (_count(data, "total", grouped=True), "Contributions", "Last 12 months"),
+        (_count(data, "current_streak"), "Current streak in days", f"Best streak · {longest} days"),
+        (best_count, "Best day", "Last 12 months"),
+        static,
+        days=data.get("days"),
+    )
 
-    lc = json.loads((ROOT / "data" / "leetcode.json").read_text(encoding="utf-8"))
-    calendar = lc.get("calendar") or {}
-    solved = lc.get("solved") or {}
-    render_card(
-        ROOT / "leetcode-streak.svg",
+
+def build_leetcode_svg(data: dict, static: bool = False) -> str:
+    calendar = data.get("calendar") or {}
+    solved = data.get("solved") or {}
+    return _render_card(
         "LeetCode activity",
-        f"@{lc.get('username', 'soumya-chk101')}",
+        f"@{data.get('username', 'soumya-chk101')}",
         (_count(calendar, "active_days"), "Active days", "Days with submissions"),
         (_count(calendar, "max_streak"), "Longest streak in days", ""),
         (_count(solved, "All"), "Problems solved", f"{_count(solved, 'Medium')} medium · {_count(solved, 'Hard')} hard"),
         static,
     )
+
+
+def main() -> None:
+    static = os.environ.get("STATIC") == "1"
+    contrib_path = ROOT / "data" / "contributions.json"
+    if contrib_path.exists():
+        gh = json.loads(contrib_path.read_text(encoding="utf-8"))
+        (ROOT / "streak-card.svg").write_text(build_github_svg(gh, static=static), encoding="utf-8")
+        print(f"wrote streak-card.svg ({W}x{H})")
+
+    lc = json.loads((ROOT / "data" / "leetcode.json").read_text(encoding="utf-8"))
+    (ROOT / "leetcode-streak.svg").write_text(build_leetcode_svg(lc, static=static), encoding="utf-8")
+    print(f"wrote leetcode-streak.svg ({W}x{H})")
 
 
 if __name__ == "__main__":

@@ -22,10 +22,10 @@ L2 | Parent: [../AGENTS.md](../AGENTS.md)
 - `profile_plate.py` validates snapshot counts and frames the postcard, honors and language panels with escaped copy.
 - `project_demos.py` draws the example UI for each book in the project gallery. The samples contain no live account data.
 - `rasmancha.py` projects the stepped roof and arched galleries of the Rasmancha into the Bishnupur postcard.
-- `render_heatmap_svg.py` aligns the blue daily calendar and weekly totals with one column per Sunday.
+- `render_heatmap_svg.py` exposes build_svg for the live GitHub calendar and writes the offline version from the saved snapshot.
 - `render_leetcode_badges_svg.py` presents the highest milestone beside the badge ledger and reuses the embedded PNGs by URL.
 - `render_leetcode_svg.py` uses aligned numerals for solved totals and rank. Three bars compare each solved count to its difficulty catalog.
-- `render_streak_cards.py` draws calendar digits for the LeetCode streak and up to 28 daily GitHub bars.
+- `render_streak_cards.py` returns GitHub and LeetCode panels through build_github_svg and build_leetcode_svg. The CLI writes their local copies.
 - `requirements.txt` lists the HTTP, HTML parsing and image libraries for GitHub Actions.
 - `theme.py` provides SVG structure, font stacks and still targets. The archived PR art uses its graphite frame.
 - `update_pr_summary.py` derives PR and project totals from the distinct GitHub links in the featured card and archive.
