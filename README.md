@@ -33,10 +33,11 @@
 <h3 align="left">Open Source</h3>
 <p><a href="https://github.com/pingdotgg/t3code/pull/60872"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-jira-table-headers.svg#still"><img src="./assets/card-t3code-jira-table-headers.svg" width="860" alt="T3 Code: merged PR #60872 prevents Jira Markdown edits from changing table header roles" /></picture></a></p>
 <details>
-  <summary><strong>78 merged pull requests</strong> across 5 projects</summary>
+  <summary><strong>81 merged pull requests</strong> across 6 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/1151">#1151 · Preserve distinct Unicode filenames outside macOS</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1110">#1110 · Keep dotenv suggestions when a source disappears</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1051">#1051 · Stop packaging hangs when native addons lack binding.gyp</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/656">#656 · Complete dotted and dashed dotenv keys in quotes</a></li>
@@ -115,6 +116,10 @@
       <li><a href="https://github.com/pingdotgg/t3code/pull/53386">#53386 · CLI launcher and service installation</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/53302">#53302 · OpenTelemetry guide link</a></li>
     </ul>
+    <h4>Node.js</h4>
+    <ul>
+      <li><a href="https://github.com/nodejs/node/pull/68215">#68215 · Restore scheduler.wait after resetting mock timers</a></li>
+    </ul>
     <h4>Promptfoo</h4>
     <ul>
       <li><a href="https://github.com/promptfoo/promptfoo/pull/13168">#13168 · Fail loudly on unreadable eval results</a></li>
@@ -125,6 +130,7 @@
     </ul>
     <h4>Apache ShenYu</h4>
     <ul>
+      <li><a href="https://github.com/apache/shenyu-website/pull/1199">#1199 · Match readme prerequisites to the website build</a></li>
       <li><a href="https://github.com/apache/shenyu-website/pull/1196">#1196 · Contributor Guide link</a></li>
     </ul>
   </div>
