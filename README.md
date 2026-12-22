@@ -31,9 +31,9 @@
 </p>
 <div><a id="user-content-merged-prs"></a></div>
 <h3 align="left">Open Source</h3>
-<p><a href="https://github.com/pingdotgg/t3code/pull/59932"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-note-alt-text.svg#still"><img src="./assets/card-t3code-word-note-alt-text.svg" width="860" alt="T3 Code: merged PR #59932 keeps picture descriptions in Word footnotes and endnotes" /></picture></a></p>
+<p><a href="https://github.com/pingdotgg/t3code/pull/60872"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-jira-table-headers.svg#still"><img src="./assets/card-t3code-jira-table-headers.svg" width="860" alt="T3 Code: merged PR #60872 prevents Jira Markdown edits from changing table header roles" /></picture></a></p>
 <details>
-  <summary><strong>71 merged pull requests</strong> across 5 projects</summary>
+  <summary><strong>78 merged pull requests</strong> across 5 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
@@ -45,6 +45,13 @@
     </ul>
     <h4>T3 Code</h4>
     <ul>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60831">#60831 · Report rate-limited Linear reaction removal</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60793">#60793 · Repair incomplete standalone CLI installs</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60181">#60181 · Preserve Symbol characters in Word attachment text</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60113">#60113 · Decode DOS code pages in RTF attachment text</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/60047">#60047 · Preserve compound derivative scope in document attachments</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59967">#59967 · Replay explicit terminal scrolling in saved command output</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code/pull/59932">#59932 · Keep picture descriptions in Word footnotes and endnotes</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59910">#59910 · Keep selected-file commits working with newline Git metadata paths</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59680">#59680 · Keep edited intervals on schedule during Run now</a></li>
       <li><a href="https://github.com/pingdotgg/t3code/pull/59572">#59572 · Keep literal percent escapes in download filenames</a></li>
