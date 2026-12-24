@@ -33,10 +33,11 @@
 <h3 align="left">Open Source</h3>
 <p><a href="https://github.com/pingdotgg/t3code/pull/59932"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/card-t3code-word-note-alt-text.svg#still"><img src="./assets/card-t3code-word-note-alt-text.svg" width="860" alt="T3 Code: merged PR #59932 keeps picture descriptions in Word footnotes and endnotes" /></picture></a></p>
 <details>
-  <summary><strong>81 merged pull requests</strong> across 6 projects</summary>
+  <summary><strong>83 merged pull requests</strong> across 7 projects</summary>
   <div align="left">
     <h4>RSCode</h4>
     <ul>
+      <li><a href="https://github.com/rokartur/rscode/pull/1235">#1235 · Keep built-in extension cache target-specific</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1151">#1151 · Preserve distinct Unicode filenames outside macOS</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1110">#1110 · Keep dotenv suggestions when a source disappears</a></li>
       <li><a href="https://github.com/rokartur/rscode/pull/1051">#1051 · Stop packaging hangs when native addons lack binding.gyp</a></li>
@@ -132,6 +133,10 @@
     <ul>
       <li><a href="https://github.com/apache/shenyu-website/pull/1199">#1199 · Match readme prerequisites to the website build</a></li>
       <li><a href="https://github.com/apache/shenyu-website/pull/1196">#1196 · Contributor Guide link</a></li>
+    </ul>
+    <h4>Orca</h4>
+    <ul>
+      <li><a href="https://github.com/stablyai/orca/pull/63942">#63942 · Clarify when docs CI runs</a></li>
     </ul>
   </div>
 </details>
