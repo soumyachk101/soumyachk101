@@ -51,94 +51,91 @@
 </g>
 <g>
   <text x="506" y="89" font-size="16">Daily contributions</text>
-  <text x="839" y="89" text-anchor="end" font-size="13" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#475a77">Nov 27 – Dec 24</text>
+  <text x="839" y="89" text-anchor="end" font-size="13" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" fill="#475a77">Nov 28 – Dec 25</text>
   <path d="M506 100H839M506 132H839" stroke="#c8d9f0" stroke-dasharray="2 5"/>
   <path d="M505 166H839" stroke="#c8d9f0"/>
   <g transform="translate(506 165)">
-  <title>2026-11-27: 45 contributions</title>
-  <rect y="-15.74" width="8" height="15.74" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(518 165)">
   <title>2026-11-28: 30 contributions</title>
   <rect y="-10.49" width="8" height="10.49" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(530 165)">
+</g><g transform="translate(518 165)">
   <title>2026-11-29: 30 contributions</title>
   <rect y="-10.49" width="8" height="10.49" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(542 165)">
+</g><g transform="translate(530 165)">
   <title>2026-11-30: 31 contributions</title>
   <rect y="-10.84" width="8" height="10.84" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(554 165)">
+</g><g transform="translate(542 165)">
   <title>2026-12-01: 38 contributions</title>
   <rect y="-13.29" width="8" height="13.29" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(566 165)">
+</g><g transform="translate(554 165)">
   <title>2026-12-02: 45 contributions</title>
   <rect y="-15.74" width="8" height="15.74" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(578 165)">
+</g><g transform="translate(566 165)">
   <title>2026-12-03: 106 contributions</title>
   <rect y="-37.07" width="8" height="37.07" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(590 165)">
+</g><g transform="translate(578 165)">
   <title>2026-12-04: 143 contributions</title>
   <rect y="-50.01" width="8" height="50.01" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(602 165)">
+</g><g transform="translate(590 165)">
   <title>2026-12-05: 183 contributions</title>
   <rect y="-64.00" width="8" height="64.00" rx="3" fill="#103a9c"/>
-</g><g transform="translate(614 165)">
+</g><g transform="translate(602 165)">
   <title>2026-12-06: 90 contributions</title>
   <rect y="-31.48" width="8" height="31.48" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(626 165)">
+</g><g transform="translate(614 165)">
   <title>2026-12-07: 54 contributions</title>
   <rect y="-18.89" width="8" height="18.89" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(638 165)">
+</g><g transform="translate(626 165)">
   <title>2026-12-08: 53 contributions</title>
   <rect y="-18.54" width="8" height="18.54" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(650 165)">
+</g><g transform="translate(638 165)">
   <title>2026-12-09: 47 contributions</title>
   <rect y="-16.44" width="8" height="16.44" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(662 165)">
+</g><g transform="translate(650 165)">
   <title>2026-12-10: 60 contributions</title>
   <rect y="-20.98" width="8" height="20.98" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(674 165)">
+</g><g transform="translate(662 165)">
   <title>2026-12-11: 119 contributions</title>
   <rect y="-41.62" width="8" height="41.62" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(686 165)">
+</g><g transform="translate(674 165)">
   <title>2026-12-12: 117 contributions</title>
   <rect y="-40.92" width="8" height="40.92" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(698 165)">
+</g><g transform="translate(686 165)">
   <title>2026-12-13: 132 contributions</title>
   <rect y="-46.16" width="8" height="46.16" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(710 165)">
+</g><g transform="translate(698 165)">
   <title>2026-12-14: 90 contributions</title>
   <rect y="-31.48" width="8" height="31.48" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(722 165)">
+</g><g transform="translate(710 165)">
   <title>2026-12-15: 111 contributions</title>
   <rect y="-38.82" width="8" height="38.82" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(734 165)">
+</g><g transform="translate(722 165)">
   <title>2026-12-16: 165 contributions</title>
   <rect y="-57.70" width="8" height="57.70" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(746 165)">
+</g><g transform="translate(734 165)">
   <title>2026-12-17: 81 contributions</title>
   <rect y="-28.33" width="8" height="28.33" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(758 165)">
+</g><g transform="translate(746 165)">
   <title>2026-12-18: 136 contributions</title>
   <rect y="-47.56" width="8" height="47.56" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(770 165)">
+</g><g transform="translate(758 165)">
   <title>2026-12-19: 68 contributions</title>
   <rect y="-23.78" width="8" height="23.78" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(782 165)">
+</g><g transform="translate(770 165)">
   <title>2026-12-20: 61 contributions</title>
   <rect y="-21.33" width="8" height="21.33" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(794 165)">
+</g><g transform="translate(782 165)">
   <title>2026-12-21: 8 contributions</title>
   <rect y="-2.80" width="8" height="2.80" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(806 165)">
+</g><g transform="translate(794 165)">
   <title>2026-12-22: 34 contributions</title>
   <rect y="-11.89" width="8" height="11.89" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(818 165)">
+</g><g transform="translate(806 165)">
   <title>2026-12-23: 19 contributions</title>
   <rect y="-6.64" width="8" height="6.64" rx="3" fill="url(#sky-blue)"/>
-</g><g transform="translate(830 165)">
+</g><g transform="translate(818 165)">
   <title>2026-12-24: 45 contributions</title>
   <rect y="-15.74" width="8" height="15.74" rx="3" fill="url(#sky-blue)"/>
-</g>
+</g><path transform="translate(830 165)" d="M0 0h8" stroke="#475a77"><title>2026-12-25: 0 contributions</title></path>
   <text x="506" y="191" font-size="15" fill="#475a77">Period peak <tspan fill="#1455cb">183</tspan></text>
   <text x="839" y="191" text-anchor="end" font-size="15" fill="#475a77">12-month peak <tspan fill="#101b34">769</tspan></text>
 </g>
