@@ -44,26 +44,26 @@
 <g transform="translate(264 101)">
 <circle cx="5" cy="-6" r="4.5" fill="#19834a"/>
 <text x="19" font-weight="600" font-size="17">Easy</text>
-<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">174<tspan fill="#475a77" font-size="14"> / 982</tspan></text>
+<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">174<tspan fill="#475a77" font-size="14"> / 983</tspan></text>
 <text x="294" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#19834a">17.7%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#d3e2f8"/>
-<rect class="completion" y="11" width="52.094" height="8" rx="4" fill="#19834a"/>
+<rect class="completion" y="11" width="52.041" height="8" rx="4" fill="#19834a"/>
 </g>
 <g transform="translate(264 153)">
 <circle cx="5" cy="-6" r="4.5" fill="#9a6000"/>
 <text x="19" font-weight="600" font-size="17">Medium</text>
-<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">214<tspan fill="#475a77" font-size="14"> / 2166</tspan></text>
+<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">214<tspan fill="#475a77" font-size="14"> / 2168</tspan></text>
 <text x="294" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9a6000">9.9%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#d3e2f8"/>
-<rect class="completion" y="11" width="29.047" height="8" rx="4" fill="#9a6000"/>
+<rect class="completion" y="11" width="29.020" height="8" rx="4" fill="#9a6000"/>
 </g>
 <g transform="translate(264 205)">
 <circle cx="5" cy="-6" r="4.5" fill="#bd3f43"/>
 <text x="19" font-weight="600" font-size="17">Hard</text>
-<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">95<tspan fill="#475a77" font-size="14"> / 1004</tspan></text>
+<text x="216" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15">95<tspan fill="#475a77" font-size="14"> / 1005</tspan></text>
 <text x="294" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#bd3f43">9.5%</text>
 <rect y="11" width="294" height="8" rx="4" fill="#d3e2f8"/>
-<rect class="completion" y="11" width="27.819" height="8" rx="4" fill="#bd3f43"/>
+<rect class="completion" y="11" width="27.791" height="8" rx="4" fill="#bd3f43"/>
 </g>
 <text x="610" y="89" font-weight="600" font-size="16" fill="#475a77">Global rank</text>
 <text class="figure" x="608" y="130" fill="#101b34" font-size="39" text-anchor="start">#239,608</text>
