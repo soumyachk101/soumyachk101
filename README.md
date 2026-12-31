@@ -188,7 +188,7 @@
 <div><a id="user-content-contact"></a></div>
 <p>
   <a href="https://soumyachakraborty.dev"><img src="./badges/portfolio.svg" alt="Portfolio" /></a>
-  <a href="https://x.com/soumya_chk"><img src="./badges/x.svg" alt="X / @soumya_chk" /></a>
+  <a href="https://x.com/soumya__chk"><img src="./badges/x.svg" alt="X / @soumya__chk" /></a>
   <a href="https://leetcode.com/u/soumya-chk101/"><img src="./badges/leetcode.svg" alt="LeetCode profile" /></a>
   <a href="mailto:soumya.chk101@gmail.com"><img src="./badges/email.svg" alt="Email Soumya" /></a>
 </p>
